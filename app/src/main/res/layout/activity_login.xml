@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/plutoBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="28dp">
+
+        <!-- PlutoMemo Logo -->
+        <ImageView
+            android:layout_width="153dp"
+            android:layout_height="155dp"
+            android:layout_marginTop="30dp"
+            android:contentDescription="PlutoMemo Logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/plutomemo_logo" />
+
+        <!-- App Name -->
+
+        <!-- Login Heading -->
+        <TextView
+            android:id="@+id/loginTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Welcome Back!"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="?attr/plutoText"
+            android:layout_marginTop="30dp"/>
+
+        <TextView
+            android:id="@+id/loginSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Log in to continue your journey."
+            android:textSize="14sp"
+            android:textColor="?attr/plutoTextSecondary"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Email -->
+        <EditText
+            android:id="@+id/emailInput"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Email address"
+            android:inputType="textEmailAddress"
+            android:maxLines="1"
+            android:imeOptions="actionNext"
+            android:padding="15dp"
+            android:backgroundTint="?attr/plutoPrimary"
+            android:layout_marginTop="35dp"/>
+
+        <!-- Password -->
+        <EditText
+            android:id="@+id/passwordInput"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Password"
+            android:inputType="textPassword"
+            android:maxLines="1"
+            android:imeOptions="actionDone"
+            android:padding="15dp"
+            android:backgroundTint="?attr/plutoPrimary"
+            android:layout_marginTop="15dp"/>
+
+        <!-- Forgot Password -->
+        <TextView
+            android:id="@+id/forgotPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Forgot Password?"
+            android:textColor="?attr/plutoPrimary"
+            android:textSize="13sp"
+            android:gravity="end"
+            android:padding="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="5dp"/>
+
+        <!-- Login Button -->
+        <Button
+            android:id="@+id/loginButton"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Log In"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:textColor="@color/pluto_white"
+            android:backgroundTint="?attr/plutoPrimary"
+            android:layout_marginTop="15dp"/>
+
+        <!-- Sign Up Navigation -->
+        <TextView
+            android:id="@+id/goToSignup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Don't have an account? Sign Up"
+            android:textColor="?attr/plutoPrimary"
+            android:textSize="14sp"
+            android:padding="12dp"
+            android:layout_marginTop="20dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

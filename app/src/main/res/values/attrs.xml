@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="plutoBackground" format="color"/>
+    <attr name="plutoCard" format="color"/>
+    <attr name="plutoBorder" format="color"/>
+    <attr name="plutoText" format="color"/>
+    <attr name="plutoTextSecondary" format="color"/>
+    <attr name="plutoPrimary" format="color"/>
+    <attr name="plutoAccent1" format="color"/>
+    <attr name="plutoAccent2" format="color"/>
+    <attr name="plutoAccent3" format="color"/>
+</resources>

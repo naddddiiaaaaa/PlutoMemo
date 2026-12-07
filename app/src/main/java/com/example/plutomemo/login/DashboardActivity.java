@@ -1,0 +1,133 @@
+package com.example.plutomemo;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.plutomemo.budget.BudgetActivity;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
+public class DashboardActivity extends AppCompatActivity {
+
+    private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
+    private TextView welcomeUsername;
+    private String appliedTheme;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.apply(this);
+        super.onCreate(savedInstanceState);
+        appliedTheme = ThemeManager.getSaved(this);
+        setContentView(R.layout.activity_dashboard);
+
+        mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+
+        // Not logged in -> send to Login (not just finish(), which could land on a stale screen)
+        if (mAuth.getCurrentUser() == null) {
+            goToLogin();
+            return;
+        }
+
+        welcomeUsername = findViewById(R.id.welcomeUsername);
+
+        TextView dashboardDate = findViewById(R.id.dashboardDate);
+        dashboardDate.setText(new SimpleDateFormat(
+                "EEEE, dd MMMM yyyy", Locale.getDefault()).format(new Date()));
+
+        Button notesButton = findViewById(R.id.notesButton);
+        Button financeButton = findViewById(R.id.financeButton);
+        Button calendarButton = findViewById(R.id.calendarButton);
+        Button profileButton = findViewById(R.id.profileButton);
+        ImageButton settingsButton = findViewById(R.id.settingsButton);
+        EditText searchBar = findViewById(R.id.dashboardSearch);
+
+        // Search isn't built yet: don't pop the keyboard up for nothing
+        searchBar.setFocusable(false);
+        searchBar.setOnClickListener(v -> comingSoon("Search"));
+
+        // Open Notes module
+        notesButton.setOnClickListener(v ->
+                startActivity(new Intent(DashboardActivity.this, NotesActivity.class)));
+
+        // Open Budget module
+        financeButton.setOnClickListener(v ->
+                startActivity(new Intent(DashboardActivity.this, BudgetActivity.class)));
+
+        // Calendar module is not included in this project yet
+        calendarButton.setOnClickListener(v -> comingSoon("Calendar"));
+
+        settingsButton.setOnClickListener(v ->
+                startActivity(new Intent(DashboardActivity.this, SettingsActivity.class)));
+
+        profileButton.setOnClickListener(v ->
+                startActivity(new Intent(DashboardActivity.this, ProfileActivity.class)));
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // Theme was changed in Settings -> rebuild this screen with the new colours
+        if (appliedTheme != null && !appliedTheme.equals(ThemeManager.getSaved(this))) {
+            recreate();
+            return;
+        }
+
+        // Refresh the greeting every time the user comes back to the dashboard
+        if (mAuth != null && mAuth.getCurrentUser() != null) {
+            loadUserProfile();
+        }
+    }
+
+    private void comingSoon(String name) {
+        Toast.makeText(this, name + " module coming soon!", Toast.LENGTH_SHORT).show();
+    }
+
+    private void goToLogin() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+
+    private void loadUserProfile() {
+
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser == null) {
+            goToLogin();
+            return;
+        }
+
+        db.collection("users")
+                .document(currentUser.getUid())
+                .get()
+                .addOnSuccessListener(document -> {
+
+                    String username = document.exists() ? document.getString("username") : null;
+
+                    if (username != null && !username.isEmpty()) {
+                        welcomeUsername.setText("Hello, " + username + "!");
+                    } else {
+                        welcomeUsername.setText("Hello!");
+                    }
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this,
+                                "Could not load profile. Check your internet connection.",
+                                Toast.LENGTH_LONG).show());
+    }
+}

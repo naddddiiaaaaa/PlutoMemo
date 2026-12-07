@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "437314674331",
+    "project_id": "plutomemo",
+    "storage_bucket": "plutomemo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:437314674331:android:7d64041b1262f8122c703e",
+        "android_client_info": {
+          "package_name": "com.example.plutomemo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqbsKbqn0oI75rMX_jx2NN29foP89Ofks"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

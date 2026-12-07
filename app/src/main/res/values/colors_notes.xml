@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="note_primary">#6B4FBB</color>
+    <color name="note_primary_end">#9A7BE6</color>
+    <color name="note_primary_light">#EEE8FB</color>
+    <color name="note_surface">#FFFFFF</color>
+    <color name="note_ink">#2A2540</color>
+    <color name="note_ink_soft">#6E6A7C</color>
+    <color name="note_danger">#D64550</color>
+</resources>

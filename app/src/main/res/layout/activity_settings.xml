@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settingsScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/plutoBackground">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="20dp">
+
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:src="@drawable/ic_home"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Back to dashboard"
+                android:tint="?attr/plutoPrimary"
+                android:padding="10dp"
+                android:scaleType="centerInside"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Settings"
+                android:textColor="?attr/plutoText"
+                android:textSize="25sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- Account Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ACCOUNT"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingBottom="10dp"/>
+
+        <LinearLayout
+            android:id="@+id/accountCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Profile Settings"
+                android:textColor="?attr/plutoText"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Manage your personal information"
+                android:textColor="?attr/plutoTextSecondary"
+                android:textSize="13sp"/>
+        </LinearLayout>
+
+        <!-- Appearance Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="APPEARANCE"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingTop="24dp"
+            android:paddingBottom="10dp"/>
+
+        <LinearLayout
+            android:id="@+id/appearanceCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Theme Customization"
+                android:textColor="?attr/plutoText"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Personalize your PlutoMemo colors"
+                android:textColor="?attr/plutoTextSecondary"
+                android:textSize="13sp"/>
+
+
+            <!-- Theme Options -->
+            <RadioGroup
+                android:id="@+id/themeRadioGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="16dp">
+
+                <!-- Pluto Purple -->
+                <RadioButton
+                    android:id="@+id/themePurple"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="?attr/plutoPrimary"
+                    android:padding="8dp"
+                    android:text="Pluto Purple"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <!-- Soft Pink -->
+                <RadioButton
+                    android:id="@+id/themePink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D982A8"
+                    android:padding="8dp"
+                    android:text="Soft Pink"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <!-- Ocean Blue -->
+                <RadioButton
+                    android:id="@+id/themeBlue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#5489B8"
+                    android:padding="8dp"
+                    android:text="Ocean Blue"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <!-- Midnight -->
+                <RadioButton
+                    android:id="@+id/themeMidnight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#41445E"
+                    android:padding="8dp"
+                    android:text="Midnight"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Notifications Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NOTIFICATIONS"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingTop="24dp"
+            android:paddingBottom="10dp"/>
+
+        <LinearLayout
+            android:id="@+id/notificationsCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Notification Preferences"
+                android:textColor="?attr/plutoText"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Manage your reminders and alerts"
+                android:textColor="?attr/plutoTextSecondary"
+                android:textSize="13sp"/>
+        </LinearLayout>
+
+        <!-- About Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ABOUT"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingTop="24dp"
+            android:paddingBottom="10dp"/>
+
+        <LinearLayout
+            android:id="@+id/aboutCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="About PlutoMemo"
+                android:textColor="?attr/plutoText"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your personal organiser"
+                android:textColor="?attr/plutoTextSecondary"
+                android:textSize="13sp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

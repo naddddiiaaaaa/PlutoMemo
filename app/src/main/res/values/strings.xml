@@ -1,0 +1,13 @@
+<resources>
+
+    <string name="app_name">PlutoMemo</string>
+    <string-array name="transaction_categories">
+        <item>Food</item>
+        <item>Transportation</item>
+        <item>Shopping</item>
+        <item>Education</item>
+        <item>Entertainment</item>
+        <item>Health</item>
+        <item>Other</item>
+    </string-array>
+</resources>

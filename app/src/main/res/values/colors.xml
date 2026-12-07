@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#8465B5</color>
+    <color name="primary_dark">#62458F</color>
+    <color name="primary_light">#EDE5F7</color>
+
+    <color name="background">#FAF8FD</color>
+    <color name="white">#FFFFFF</color>
+
+    <color name="text_primary">#352A45</color>
+    <color name="text_secondary">#898092</color>
+
+    <color name="soft_pink">#F6E8F2</color>
+    <color name="soft_blue">#E8EFFB</color>
+    <color name="soft_yellow">#FFF3DC</color>
+
+    <color name="pluto_background">#FAF8FD</color>
+    <color name="pluto_text">#352A45</color>
+    <color name="pluto_purple">#8465B5</color>
+    <color name="pluto_white">#FFFFFF</color>
+
+    <color name="border">#EAE4F1</color>
+</resources>

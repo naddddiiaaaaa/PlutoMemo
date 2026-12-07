@@ -1,0 +1,91 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base theme = Pluto Purple (default). Light parent so text is always readable. -->
+    <style name="Base.Theme.PlutoMemo" parent="Theme.Material3.Light.NoActionBar">
+        <item name="plutoBackground">#DCDAFD</item>
+        <item name="plutoCard">#FFFFFF</item>
+        <item name="plutoBorder">#EAE4F1</item>
+        <item name="plutoText">#352A45</item>
+        <item name="plutoTextSecondary">#898092</item>
+        <item name="plutoPrimary">#8465B5</item>
+        <item name="plutoAccent1">#F6E8F2</item>
+        <item name="plutoAccent2">#E8EFFB</item>
+        <item name="plutoAccent3">#FFF3DC</item>
+
+        <item name="colorPrimary">#8465B5</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#352A45</item>
+        <item name="android:windowBackground">#FAF8FD</item>
+        <item name="editTextColor">#352A45</item>
+        <item name="android:textColorPrimary">#352A45</item>
+        <item name="android:textColorSecondary">#898092</item>
+        <item name="android:textColorHint">#A79FB0</item>
+    </style>
+
+    <style name="Theme.PlutoMemo" parent="Base.Theme.PlutoMemo" />
+
+    <!-- The four user-selectable themes -->
+    <style name="Theme.PlutoMemo.Purple" parent="Theme.PlutoMemo" />
+
+    <style name="Theme.PlutoMemo.Pink" parent="Theme.PlutoMemo">
+        <item name="plutoBackground">#FFF7FA</item>
+        <item name="plutoCard">#FFFFFF</item>
+        <item name="plutoBorder">#F3DDE6</item>
+        <item name="plutoText">#4A2B3A</item>
+        <item name="plutoTextSecondary">#94808A</item>
+        <item name="plutoPrimary">#D982A8</item>
+        <item name="plutoAccent1">#FCE4EE</item>
+        <item name="plutoAccent2">#F3E8F8</item>
+        <item name="plutoAccent3">#FFF0E0</item>
+
+        <item name="colorPrimary">#D982A8</item>
+        <item name="colorOnSurface">#4A2B3A</item>
+        <item name="android:windowBackground">#FFF7FA</item>
+        <item name="editTextColor">#4A2B3A</item>
+        <item name="android:textColorPrimary">#4A2B3A</item>
+        <item name="android:textColorSecondary">#94808A</item>
+        <item name="android:textColorHint">#B7A3AC</item>
+    </style>
+
+    <style name="Theme.PlutoMemo.Blue" parent="Theme.PlutoMemo">
+        <item name="plutoBackground">#F4F8FC</item>
+        <item name="plutoCard">#FFFFFF</item>
+        <item name="plutoBorder">#DCE7F2</item>
+        <item name="plutoText">#1F3347</item>
+        <item name="plutoTextSecondary">#6F8296</item>
+        <item name="plutoPrimary">#5489B8</item>
+        <item name="plutoAccent1">#E3EEF9</item>
+        <item name="plutoAccent2">#E0F2F1</item>
+        <item name="plutoAccent3">#FFF3DC</item>
+
+        <item name="colorPrimary">#5489B8</item>
+        <item name="colorOnSurface">#1F3347</item>
+        <item name="android:windowBackground">#F4F8FC</item>
+        <item name="editTextColor">#1F3347</item>
+        <item name="android:textColorPrimary">#1F3347</item>
+        <item name="android:textColorSecondary">#6F8296</item>
+        <item name="android:textColorHint">#94A5B6</item>
+    </style>
+
+    <style name="Theme.PlutoMemo.Midnight" parent="Theme.PlutoMemo">
+        <item name="plutoBackground">#202233</item>
+        <item name="plutoCard">#2D3045</item>
+        <item name="plutoBorder">#3C3F57</item>
+        <item name="plutoText">#F2F0FA</item>
+        <item name="plutoTextSecondary">#A9A7BD</item>
+        <item name="plutoPrimary">#A58BDB</item>
+        <item name="plutoAccent1">#3B3350</item>
+        <item name="plutoAccent2">#2F3B52</item>
+        <item name="plutoAccent3">#4A4033</item>
+
+        <item name="colorPrimary">#A58BDB</item>
+        <item name="colorSurface">#2D3045</item>
+        <item name="colorOnSurface">#F2F0FA</item>
+        <item name="android:windowBackground">#202233</item>
+        <item name="editTextColor">#F2F0FA</item>
+        <item name="android:textColorPrimary">#F2F0FA</item>
+        <item name="android:textColorSecondary">#A9A7BD</item>
+        <item name="android:textColorHint">#8583A0</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
