@@ -1,5 +1,6 @@
-package com.example.plutomemo;
+package com.example.plutomemo.login;
 
+import com.example.plutomemo.R;
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthInvalidUserException;

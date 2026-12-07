@@ -1,8 +1,9 @@
-package com.example.plutomemo;
+package com.example.plutomemo.login;
 
 import android.app.Activity;
 import android.content.Context;
 
+import com.example.plutomemo.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;

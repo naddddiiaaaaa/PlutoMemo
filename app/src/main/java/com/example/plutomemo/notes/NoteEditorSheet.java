@@ -1,4 +1,4 @@
-package com.example.plutomemo;
+package com.example.plutomemo.notes;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SwitchCompat;
 
+import com.example.plutomemo.R;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;

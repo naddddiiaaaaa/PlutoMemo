@@ -1,4 +1,4 @@
-package com.example.plutomemo;
+package com.example.plutomemo.notes;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -18,6 +18,11 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
+
+import com.example.plutomemo.R;
+import com.example.plutomemo.login.LoginActivity;
+import com.example.plutomemo.login.DashboardActivity;
+import com.example.plutomemo.login.ThemeManager;
 
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;

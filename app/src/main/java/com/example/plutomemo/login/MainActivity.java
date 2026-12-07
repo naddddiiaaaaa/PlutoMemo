@@ -1,5 +1,4 @@
-
-package com.example.plutomemo;
+package com.example.plutomemo.login;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,6 +10,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.plutomemo.R;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends AppCompatActivity {

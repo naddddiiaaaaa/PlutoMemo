@@ -1,4 +1,4 @@
-package com.example.plutomemo;
+package com.example.plutomemo.notes;
 
 import android.graphics.Color;
 import android.view.LayoutInflater;
@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.plutomemo.R;
 import com.google.android.material.card.MaterialCardView;
 
 import java.text.SimpleDateFormat;

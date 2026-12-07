@@ -1,4 +1,4 @@
-package com.example.plutomemo;
+package com.example.plutomemo.notes;
 
 import com.google.firebase.firestore.DocumentId;
 
