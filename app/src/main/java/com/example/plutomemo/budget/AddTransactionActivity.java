@@ -20,11 +20,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.plutomemo.R;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 public class AddTransactionActivity extends AppCompatActivity {
 
@@ -40,7 +43,6 @@ public class AddTransactionActivity extends AppCompatActivity {
     private String selectedCategory = "";
     private String transactionType = "Expense";
 
-    // -1 means a new transaction; otherwise, this is the transaction being edited.
     private int editIndex = -1;
 
     private final String[] expenseNames = {
@@ -66,6 +68,10 @@ public class AddTransactionActivity extends AppCompatActivity {
     private final ArrayList<String> customCategories = new ArrayList<>();
     private final ArrayList<String> hiddenCategories = new ArrayList<>();
 
+    // Stores renamed default category names.
+    private final HashMap<String, String> defaultCategoryNames =
+            new HashMap<>();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -84,19 +90,21 @@ public class AddTransactionActivity extends AppCompatActivity {
         btnClose.setOnClickListener(v -> finish());
         etDate.setOnClickListener(v -> openDatePicker());
 
-        // Check whether this page is opened in edit mode.
         editIndex = getIntent().getIntExtra("transaction_index", -1);
-        boolean isEditMode = getIntent().getBooleanExtra("edit_mode", false);
+        boolean isEditMode =
+                getIntent().getBooleanExtra("edit_mode", false);
 
         if (isEditMode
                 && editIndex >= 0
                 && editIndex < BudgetActivity.transactions.size()) {
 
             loadTransactionForEditing();
+
         } else {
             editIndex = -1;
 
             Calendar today = Calendar.getInstance();
+
             SimpleDateFormat dateFormat =
                     new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
 
@@ -104,18 +112,15 @@ public class AddTransactionActivity extends AppCompatActivity {
             etDate.setText(selectedDate);
         }
 
-        // Set the correct radio button before attaching the listener.
         if (transactionType.equals("Income")) {
             rgTransactionType.check(R.id.rbIncome);
         } else {
             rgTransactionType.check(R.id.rbExpense);
         }
 
-        loadCustomCategories();
-        loadHiddenCategories();
+        loadAllCategories();
         displayCategories();
 
-        // Change categories when transaction type changes.
         rgTransactionType.setOnCheckedChangeListener((group, checkedId) -> {
 
             if (checkedId == R.id.rbIncome) {
@@ -126,13 +131,16 @@ public class AddTransactionActivity extends AppCompatActivity {
 
             selectedCategory = "";
 
-            loadCustomCategories();
-            loadHiddenCategories();
+            loadAllCategories();
             displayCategories();
         });
 
         btnSaveTransaction.setOnClickListener(v -> saveTransaction());
     }
+
+    // -----------------------------------------
+    // LOAD TRANSACTION FOR EDITING
+    // -----------------------------------------
 
     private void loadTransactionForEditing() {
 
@@ -152,6 +160,176 @@ public class AddTransactionActivity extends AppCompatActivity {
         btnSaveTransaction.setText("Update Transaction");
     }
 
+    // -----------------------------------------
+    // LOAD CATEGORY DATA
+    // -----------------------------------------
+
+    private void loadAllCategories() {
+        loadCustomCategories();
+        loadHiddenCategories();
+        loadDefaultCategoryNames();
+    }
+
+    private void loadCustomCategories() {
+
+        customCategories.clear();
+
+        SharedPreferences preferences =
+                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
+
+        String key = transactionType.equals("Expense")
+                ? "expense_categories"
+                : "income_categories";
+
+        String savedCategories = preferences.getString(key, "[]");
+
+        try {
+            JSONArray array = new JSONArray(savedCategories);
+
+            for (int i = 0; i < array.length(); i++) {
+                customCategories.add(array.getString(i));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void saveCustomCategories() {
+
+        SharedPreferences preferences =
+                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
+
+        String key = transactionType.equals("Expense")
+                ? "expense_categories"
+                : "income_categories";
+
+        JSONArray array = new JSONArray();
+
+        for (String category : customCategories) {
+            array.put(category);
+        }
+
+        preferences.edit()
+                .putString(key, array.toString())
+                .apply();
+    }
+
+    private void loadHiddenCategories() {
+
+        hiddenCategories.clear();
+
+        SharedPreferences preferences =
+                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
+
+        String key = transactionType.equals("Expense")
+                ? "hidden_expense_categories"
+                : "hidden_income_categories";
+
+        String savedCategories = preferences.getString(key, "[]");
+
+        try {
+            JSONArray array = new JSONArray(savedCategories);
+
+            for (int i = 0; i < array.length(); i++) {
+                hiddenCategories.add(array.getString(i));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void saveHiddenCategories() {
+
+        SharedPreferences preferences =
+                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
+
+        String key = transactionType.equals("Expense")
+                ? "hidden_expense_categories"
+                : "hidden_income_categories";
+
+        JSONArray array = new JSONArray();
+
+        for (String category : hiddenCategories) {
+            array.put(category);
+        }
+
+        preferences.edit()
+                .putString(key, array.toString())
+                .apply();
+    }
+
+    // Save renamed default categories using their original names as keys.
+    private void loadDefaultCategoryNames() {
+
+        defaultCategoryNames.clear();
+
+        SharedPreferences preferences =
+                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
+
+        String key = transactionType.equals("Expense")
+                ? "renamed_expense_categories"
+                : "renamed_income_categories";
+
+        String savedNames = preferences.getString(key, "{}");
+
+        try {
+            JSONObject object = new JSONObject(savedNames);
+
+            java.util.Iterator<String> keys = object.keys();
+
+            while (keys.hasNext()) {
+                String originalName = keys.next();
+                defaultCategoryNames.put(
+                        originalName,
+                        object.getString(originalName)
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void saveDefaultCategoryNames() {
+
+        SharedPreferences preferences =
+                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
+
+        String key = transactionType.equals("Expense")
+                ? "renamed_expense_categories"
+                : "renamed_income_categories";
+
+        JSONObject object = new JSONObject();
+
+        try {
+            for (Map.Entry<String, String> entry
+                    : defaultCategoryNames.entrySet()) {
+
+                object.put(entry.getKey(), entry.getValue());
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        preferences.edit()
+                .putString(key, object.toString())
+                .apply();
+    }
+
+    private String getDefaultCategoryName(String originalName) {
+        return defaultCategoryNames.getOrDefault(
+                originalName,
+                originalName
+        );
+    }
+
+    // -----------------------------------------
+    // DISPLAY CATEGORIES
+    // -----------------------------------------
+
     private void displayCategories() {
 
         categoryGrid.removeAllViews();
@@ -167,43 +345,62 @@ public class AddTransactionActivity extends AppCompatActivity {
             icons = incomeIcons;
         }
 
-        // Display default categories unless they have been hidden.
+        // Display default categories using their current names.
         for (int i = 0; i < names.length; i++) {
 
-            if (!hiddenCategories.contains(names[i])) {
-                addCategoryCard(names[i], icons[i], false);
+            String originalName = names[i];
+            String displayName = getDefaultCategoryName(originalName);
+
+            if (!hiddenCategories.contains(originalName)) {
+                addCategoryCard(
+                        displayName,
+                        icons[i],
+                        false,
+                        originalName
+                );
             }
         }
 
         // Display custom categories.
         for (String category : customCategories) {
-            addCategoryCard(category, "✨", false);
+            addCategoryCard(category, "✨", false, null);
         }
 
-        // Keep the previously selected category visible when editing,
-        // even if the user has since hidden or removed that category.
+        // Keep a previously selected category visible when editing.
         if (!selectedCategory.isEmpty()
                 && !categoryIsCurrentlyDisplayed(selectedCategory)) {
-            addCategoryCard(selectedCategory, "✨", false);
+
+            String originalName = findDefaultOriginalName(selectedCategory);
+
+            addCategoryCard(
+                    selectedCategory,
+                    "✨",
+                    false,
+                    originalName
+            );
         }
 
-        addCategoryCard("Add category", "＋", true);
+        // Add category button.
+        addCategoryCard("Add category", "＋", true, null);
     }
 
     private boolean categoryIsCurrentlyDisplayed(String category) {
 
-        String[] defaults = transactionType.equals("Expense")
+        String[] names = transactionType.equals("Expense")
                 ? expenseNames : incomeNames;
 
-        for (String name : defaults) {
-            if (name.equalsIgnoreCase(category)
-                    && !hiddenCategories.contains(name)) {
+        for (String originalName : names) {
+
+            String displayName = getDefaultCategoryName(originalName);
+
+            if (displayName.equalsIgnoreCase(category)
+                    && !hiddenCategories.contains(originalName)) {
                 return true;
             }
         }
 
-        for (String name : customCategories) {
-            if (name.equalsIgnoreCase(category)) {
+        for (String custom : customCategories) {
+            if (custom.equalsIgnoreCase(category)) {
                 return true;
             }
         }
@@ -211,10 +408,32 @@ public class AddTransactionActivity extends AppCompatActivity {
         return false;
     }
 
+    // Finds the original name of a renamed default category.
+    private String findDefaultOriginalName(String displayName) {
+
+        String[] names = transactionType.equals("Expense")
+                ? expenseNames : incomeNames;
+
+        for (String originalName : names) {
+
+            if (getDefaultCategoryName(originalName)
+                    .equalsIgnoreCase(displayName)) {
+                return originalName;
+            }
+        }
+
+        return null;
+    }
+
+    // -----------------------------------------
+    // CATEGORY CARDS
+    // -----------------------------------------
+
     private void addCategoryCard(
             String category,
             String icon,
-            boolean isAddButton) {
+            boolean isAddButton,
+            String originalDefaultName) {
 
         TextView card = new TextView(this);
 
@@ -228,8 +447,14 @@ public class AddTransactionActivity extends AppCompatActivity {
         boolean isSelected = category.equals(selectedCategory)
                 && !isAddButton;
 
-        card.setTypeface(null, isSelected ? Typeface.BOLD : Typeface.NORMAL);
-        card.setBackground(createCardBackground(isSelected, isAddButton));
+        card.setTypeface(
+                null,
+                isSelected ? Typeface.BOLD : Typeface.NORMAL
+        );
+
+        card.setBackground(
+                createCardBackground(isSelected, isAddButton)
+        );
 
         GridLayout.LayoutParams params = new GridLayout.LayoutParams();
 
@@ -242,65 +467,252 @@ public class AddTransactionActivity extends AppCompatActivity {
         params.setMargins(dp(4), dp(4), dp(4), dp(4));
         card.setLayoutParams(params);
 
+        // Single tap selects a category.
         card.setOnClickListener(v -> {
 
             if (isAddButton) {
                 showAddCategoryDialog();
+
             } else {
                 selectedCategory = category;
                 displayCategories();
             }
         });
 
-        // Long-press a category to remove it from the category list.
+        // Long press opens edit/delete options for ALL categories.
         if (!isAddButton) {
 
             card.setOnLongClickListener(v -> {
-
-                new AlertDialog.Builder(this)
-                        .setTitle("Delete Category")
-                        .setMessage(
-                                "Are you sure you want to remove \""
-                                        + category
-                                        + "\" from your categories?"
-                        )
-                        .setNegativeButton("Cancel", null)
-                        .setPositiveButton("Delete", (dialog, which) -> {
-
-                            if (isDefaultCategory(category)) {
-
-                                if (!hiddenCategories.contains(category)) {
-                                    hiddenCategories.add(category);
-                                }
-
-                                saveHiddenCategories();
-
-                            } else {
-
-                                customCategories.remove(category);
-                                saveCustomCategories();
-                            }
-
-                            if (selectedCategory.equals(category)) {
-                                selectedCategory = "";
-                            }
-
-                            displayCategories();
-
-                            Toast.makeText(
-                                    this,
-                                    "Category deleted successfully!",
-                                    Toast.LENGTH_SHORT
-                            ).show();
-                        })
-                        .show();
-
+                showCategoryOptions(category, originalDefaultName);
                 return true;
             });
         }
 
         categoryGrid.addView(card);
     }
+
+    // -----------------------------------------
+    // EDIT AND DELETE CATEGORY
+    // -----------------------------------------
+
+    private void showCategoryOptions(
+            String category,
+            String originalDefaultName) {
+
+        String[] options = {
+                "Edit Category",
+                "Delete Category",
+                "Cancel"
+        };
+
+        new AlertDialog.Builder(this)
+                .setTitle(category)
+                .setItems(options, (dialog, which) -> {
+
+                    if (which == 0) {
+                        showEditCategoryDialog(
+                                category,
+                                originalDefaultName
+                        );
+
+                    } else if (which == 1) {
+                        showDeleteCategoryConfirmation(
+                                category,
+                                originalDefaultName
+                        );
+                    }
+                })
+                .show();
+    }
+
+    private void showEditCategoryDialog(
+            String oldCategory,
+            String originalDefaultName) {
+
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(oldCategory);
+        input.setSelection(input.getText().length());
+        input.setPadding(dp(14), dp(10), dp(14), dp(10));
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Edit Category")
+                .setMessage("Enter the new category name.")
+                .setView(input)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Save", null)
+                .create();
+
+        dialog.setOnShowListener(d -> {
+
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setOnClickListener(v -> {
+
+                        String newCategory = input.getText()
+                                .toString().trim();
+
+                        if (newCategory.isEmpty()) {
+                            input.setError("Please enter a category name");
+                            return;
+                        }
+
+                        if (newCategory.equalsIgnoreCase(oldCategory)) {
+                            dialog.dismiss();
+                            return;
+                        }
+
+                        if (categoryExistsExcept(newCategory, oldCategory)) {
+                            input.setError("This category already exists");
+                            return;
+                        }
+
+                        // Rename a default category.
+                        if (originalDefaultName != null) {
+
+                            defaultCategoryNames.put(
+                                    originalDefaultName,
+                                    newCategory
+                            );
+
+                            saveDefaultCategoryNames();
+
+                        } else {
+
+                            // Rename a custom category.
+                            int index = customCategories.indexOf(oldCategory);
+
+                            if (index == -1) {
+                                return;
+                            }
+
+                            customCategories.set(index, newCategory);
+                            saveCustomCategories();
+                        }
+
+                        // Update the selected category.
+                        if (selectedCategory.equals(oldCategory)) {
+                            selectedCategory = newCategory;
+                        }
+
+                        // Update existing transactions using the old name.
+                        updateTransactionCategory(
+                                oldCategory,
+                                newCategory
+                        );
+
+                        displayCategories();
+                        dialog.dismiss();
+
+                        Toast.makeText(
+                                this,
+                                "Category updated successfully!",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    });
+        });
+
+        dialog.show();
+    }
+
+    private void showDeleteCategoryConfirmation(
+            String category,
+            String originalDefaultName) {
+
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Category")
+                .setMessage(
+                        "Are you sure you want to remove \""
+                                + category
+                                + "\" from your categories?"
+                )
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Delete", (dialog, which) -> {
+
+                    if (originalDefaultName != null) {
+
+                        if (!hiddenCategories.contains(originalDefaultName)) {
+                            hiddenCategories.add(originalDefaultName);
+                        }
+
+                        saveHiddenCategories();
+
+                    } else {
+
+                        customCategories.remove(category);
+                        saveCustomCategories();
+                    }
+
+                    if (selectedCategory.equals(category)) {
+                        selectedCategory = "";
+                    }
+
+                    displayCategories();
+
+                    Toast.makeText(
+                            this,
+                            "Category deleted successfully!",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                })
+                .show();
+    }
+
+    private boolean categoryExistsExcept(
+            String newCategory,
+            String oldCategory) {
+
+        String[] names = transactionType.equals("Expense")
+                ? expenseNames : incomeNames;
+
+        for (String originalName : names) {
+
+            String displayName = getDefaultCategoryName(originalName);
+
+            if (displayName.equalsIgnoreCase(newCategory)
+                    && !displayName.equalsIgnoreCase(oldCategory)) {
+                return true;
+            }
+        }
+
+        for (String custom : customCategories) {
+
+            if (custom.equalsIgnoreCase(newCategory)
+                    && !custom.equalsIgnoreCase(oldCategory)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void updateTransactionCategory(
+            String oldCategory,
+            String newCategory) {
+
+        for (int i = 0; i < BudgetActivity.transactions.size(); i++) {
+
+            Transaction transaction =
+                    BudgetActivity.transactions.get(i);
+
+            if (transaction.getType().equals(transactionType)
+                    && transaction.getCategory().equals(oldCategory)) {
+
+                Transaction updatedTransaction = new Transaction(
+                        transaction.getType(),
+                        transaction.getAmount(),
+                        newCategory,
+                        transaction.getDescription(),
+                        transaction.getDate()
+                );
+
+                BudgetActivity.transactions.set(i, updatedTransaction);
+            }
+        }
+    }
+
+    // -----------------------------------------
+    // CATEGORY CARD DESIGN
+    // -----------------------------------------
 
     private GradientDrawable createCardBackground(
             boolean selected,
@@ -315,6 +727,7 @@ public class AddTransactionActivity extends AppCompatActivity {
                     dp(1),
                     Color.rgb(190, 170, 225)
             );
+
             return background;
         }
 
@@ -335,6 +748,10 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         return background;
     }
+
+    // -----------------------------------------
+    // ADD NEW CATEGORY
+    // -----------------------------------------
 
     private void showAddCategoryDialog() {
 
@@ -370,7 +787,7 @@ public class AddTransactionActivity extends AppCompatActivity {
                             return;
                         }
 
-                        if (categoryExists(newCategory)) {
+                        if (categoryExistsExcept(newCategory, "")) {
                             input.setError("This category already exists");
                             return;
                         }
@@ -394,132 +811,9 @@ public class AddTransactionActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    private boolean categoryExists(String category) {
-
-        String[] defaults = transactionType.equals("Expense")
-                ? expenseNames : incomeNames;
-
-        for (String name : defaults) {
-            if (name.equalsIgnoreCase(category)) {
-                return true;
-            }
-        }
-
-        for (String name : customCategories) {
-            if (name.equalsIgnoreCase(category)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private void loadCustomCategories() {
-
-        customCategories.clear();
-
-        SharedPreferences preferences =
-                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
-
-        String key = transactionType.equals("Expense")
-                ? "expense_categories"
-                : "income_categories";
-
-        String savedCategories = preferences.getString(key, "[]");
-
-        try {
-            JSONArray jsonArray = new JSONArray(savedCategories);
-
-            for (int i = 0; i < jsonArray.length(); i++) {
-                customCategories.add(jsonArray.getString(i));
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void saveCustomCategories() {
-
-        SharedPreferences preferences =
-                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
-
-        String key = transactionType.equals("Expense")
-                ? "expense_categories"
-                : "income_categories";
-
-        JSONArray jsonArray = new JSONArray();
-
-        for (String category : customCategories) {
-            jsonArray.put(category);
-        }
-
-        preferences.edit()
-                .putString(key, jsonArray.toString())
-                .apply();
-    }
-
-    private void loadHiddenCategories() {
-
-        hiddenCategories.clear();
-
-        SharedPreferences preferences =
-                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
-
-        String key = transactionType.equals("Expense")
-                ? "hidden_expense_categories"
-                : "hidden_income_categories";
-
-        String savedCategories = preferences.getString(key, "[]");
-
-        try {
-            JSONArray jsonArray = new JSONArray(savedCategories);
-
-            for (int i = 0; i < jsonArray.length(); i++) {
-                hiddenCategories.add(jsonArray.getString(i));
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void saveHiddenCategories() {
-
-        SharedPreferences preferences =
-                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
-
-        String key = transactionType.equals("Expense")
-                ? "hidden_expense_categories"
-                : "hidden_income_categories";
-
-        JSONArray jsonArray = new JSONArray();
-
-        for (String category : hiddenCategories) {
-            jsonArray.put(category);
-        }
-
-        preferences.edit()
-                .putString(key, jsonArray.toString())
-                .apply();
-    }
-
-    private boolean isDefaultCategory(String category) {
-
-        for (String name : expenseNames) {
-            if (name.equals(category)) {
-                return true;
-            }
-        }
-
-        for (String name : incomeNames) {
-            if (name.equals(category)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
+    // -----------------------------------------
+    // DATE PICKER
+    // -----------------------------------------
 
     private void openDatePicker() {
 
@@ -549,6 +843,10 @@ public class AddTransactionActivity extends AppCompatActivity {
         datePickerDialog.show();
     }
 
+    // -----------------------------------------
+    // SAVE TRANSACTION
+    // -----------------------------------------
+
     private void saveTransaction() {
 
         String amountText = etAmount.getText().toString().trim();
@@ -564,6 +862,7 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         try {
             amount = Double.parseDouble(amountText);
+
         } catch (NumberFormatException e) {
             etAmount.setError("Please enter a valid amount");
             etAmount.requestFocus();
@@ -582,6 +881,7 @@ public class AddTransactionActivity extends AppCompatActivity {
                     "Please select a category",
                     Toast.LENGTH_SHORT
             ).show();
+
             return;
         }
 
@@ -596,7 +896,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         if (editIndex >= 0
                 && editIndex < BudgetActivity.transactions.size()) {
 
-            // Replace the existing transaction instead of adding a duplicate.
             BudgetActivity.transactions.set(editIndex, updatedTransaction);
 
             Toast.makeText(
