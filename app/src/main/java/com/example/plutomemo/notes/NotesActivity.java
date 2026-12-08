@@ -23,6 +23,8 @@ import com.example.plutomemo.R;
 import com.example.plutomemo.login.LoginActivity;
 import com.example.plutomemo.login.DashboardActivity;
 import com.example.plutomemo.login.ThemeManager;
+import com.example.plutomemo.budget.BudgetActivity;
+import com.example.plutomemo.reminder.ReminderActivity;
 
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
@@ -171,9 +173,14 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
             startActivity(new Intent(this, DashboardActivity.class));
             finish();
         });
-        View.OnClickListener soon = v -> Toast.makeText(this, "Coming soon", Toast.LENGTH_SHORT).show();
-        findViewById(R.id.navExpense).setOnClickListener(soon);
-        findViewById(R.id.navReminder).setOnClickListener(soon);
+        findViewById(R.id.navExpense).setOnClickListener(v -> {
+            startActivity(new Intent(this, BudgetActivity.class));
+            finish();
+        });
+        findViewById(R.id.navReminder).setOnClickListener(v -> {
+            startActivity(new Intent(this, ReminderActivity.class));
+            finish();
+        });
     }
 
     /** Edge-to-edge: keep header and nav clear of status / gesture bars. */
