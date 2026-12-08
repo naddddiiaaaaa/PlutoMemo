@@ -41,7 +41,9 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
     private final List<Note> allNotes = new ArrayList<>();
     private NotesAdapter adapter;
     private CollectionReference notesRef;
-    private ListenerRegistration registration;
+    private ListenerRegistration registration, categoryRegistration;
+    private com.google.firebase.firestore.DocumentReference userRef;
+    private final java.util.Set<String> savedCategories = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
 
     private TextView tvSubtitle;
     private View emptyState;
@@ -63,8 +65,8 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
             finish();
             return;
         }
-        notesRef = FirebaseFirestore.getInstance()
-                .collection("users").document(user.getUid()).collection("notes");
+        userRef = FirebaseFirestore.getInstance().collection("users").document(user.getUid());
+        notesRef = userRef.collection("notes");
 
         root = findViewById(R.id.notesRoot);
         tvSubtitle = findViewById(R.id.tvNotesSubtitle);
@@ -96,6 +98,15 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
     protected void onStart() {
         super.onStart();
         if (notesRef == null) return;
+        categoryRegistration = userRef.addSnapshotListener((snap, e) -> {
+            if (e != null || snap == null) return;
+            savedCategories.clear();
+            Object raw = snap.get("noteCategories");
+            if (raw instanceof java.util.List<?>) for (Object value : (java.util.List<?>) raw)
+                if (value instanceof String && !((String)value).trim().isEmpty()) savedCategories.add((String)value);
+            rebuildCategoryFilters();
+            refresh();
+        });
         // Real-time updates straight from Firestore
         registration = notesRef.addSnapshotListener((snap, e) -> {
             if (e != null || snap == null) {
@@ -113,6 +124,7 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
     protected void onStop() {
         super.onStop();
         if (registration != null) { registration.remove(); registration = null; }
+        if (categoryRegistration != null) { categoryRegistration.remove(); categoryRegistration = null; }
     }
 
     // ---------- UI setup ----------
@@ -158,6 +170,7 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
             }
         });
 
+        findViewById(R.id.btnAddCategory).setOnClickListener(v -> showAddCategory());
         ChipGroup filters = findViewById(R.id.chipGroupFilter);
         filters.setOnCheckedStateChangeListener((group, ids) -> {
             filterId = ids.isEmpty() ? R.id.chipAll : ids.get(0);
@@ -172,9 +185,43 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
     public java.util.List<String> categories() {
         java.util.Set<String> values = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         values.add(Note.CAT_STUDY); values.add(Note.CAT_PERSONAL);
+        values.addAll(savedCategories);
         for (Note n : allNotes) if (n.getCategory() != null && !n.getCategory().trim().isEmpty()) values.add(n.getCategory());
         return new java.util.ArrayList<>(values);
     }
+    private void showAddCategory() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint("e.g. FYP");
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        int pad = (int)(24 * getResources().getDisplayMetrics().density);
+        frame.setPadding(pad, 0, pad, 0);
+        frame.addView(input, new android.widget.FrameLayout.LayoutParams(-1, -2));
+        androidx.appcompat.app.AlertDialog dialog = new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Add category").setView(frame).setNegativeButton("Cancel", null)
+                .setPositiveButton("Add", null).create();
+        dialog.setOnShowListener(d -> dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String name = input.getText().toString().trim();
+            if (name.isEmpty() || name.equalsIgnoreCase("All") || name.equalsIgnoreCase("Pinned")) {
+                input.setError("Enter a valid category name"); return;
+            }
+            for (String existing : categories()) if (existing.equalsIgnoreCase(name)) {
+                input.setError("Category already exists"); return;
+            }
+            persistCategory(name);
+            dialog.dismiss();
+        }));
+        dialog.show();
+    }
+
+    private void persistCategory(String name) {
+        if (name == null || name.trim().isEmpty()) return;
+        java.util.Map<String,Object> data = new java.util.HashMap<>();
+        data.put("noteCategories", com.google.firebase.firestore.FieldValue.arrayUnion(name));
+        userRef.set(data, com.google.firebase.firestore.SetOptions.merge())
+                .addOnFailureListener(e -> Toast.makeText(this, "Category save failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+    }
+
     private final java.util.Map<Integer,String> customFilters = new java.util.HashMap<>();
     private void rebuildCategoryFilters() {
         ChipGroup group = findViewById(R.id.chipGroupFilter);
@@ -187,6 +234,11 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
             if (Note.CAT_STUDY.equalsIgnoreCase(name) || Note.CAT_PERSONAL.equalsIgnoreCase(name)) continue;
             com.google.android.material.chip.Chip chip = new com.google.android.material.chip.Chip(this);
             chip.setId(View.generateViewId()); chip.setText(name); chip.setCheckable(true); chip.setCheckedIconVisible(false);
+            float density = getResources().getDisplayMetrics().density;
+            chip.setChipCornerRadius(18 * density);
+            chip.setChipMinHeight(36 * density);
+            chip.setChipStrokeWidth(0f);
+            chip.setTextSize(13f);
             chip.setChipBackgroundColor(androidx.appcompat.content.res.AppCompatResources.getColorStateList(this,R.color.chip_bg));
             chip.setTextColor(androidx.appcompat.content.res.AppCompatResources.getColorStateList(this,R.color.chip_text));
             customFilters.put(chip.getId(),name); group.addView(chip);
@@ -256,6 +308,8 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
 
     @Override
     public void onNoteSaved(Note note) {
+        if (note.getCategory() != null && !Note.CAT_STUDY.equalsIgnoreCase(note.getCategory())
+                && !Note.CAT_PERSONAL.equalsIgnoreCase(note.getCategory())) persistCategory(note.getCategory());
         if (note.getId() == null) {
             notesRef.add(note).addOnFailureListener(e ->
                     Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show());

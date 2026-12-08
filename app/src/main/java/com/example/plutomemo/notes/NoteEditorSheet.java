@@ -86,7 +86,10 @@ public class NoteEditorSheet extends BottomSheetDialogFragment {
         java.util.List<String> choices = ((NotesActivity) requireActivity()).categories();
         category.setAdapter(new android.widget.ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line, choices));
         category.setThreshold(1);
-        category.setOnClickListener(x -> category.showDropDown());
+        category.setOnClickListener(x -> {
+            category.setAdapter(new android.widget.ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line, ((NotesActivity) requireActivity()).categories()));
+            category.showDropDown();
+        });
         SwitchCompat swPin = v.findViewById(R.id.switchPin);
         MaterialButton btnSave = v.findViewById(R.id.btnSave);
         MaterialButton btnDelete = v.findViewById(R.id.btnDelete);
@@ -125,8 +128,8 @@ public class NoteEditorSheet extends BottomSheetDialogFragment {
             out.setTitle(title.isEmpty() ? "Untitled" : title);
             out.setContent(content);
             String categoryName = category.getText().toString().trim();
-            if (categoryName.isEmpty()) { category.setError("Enter a category"); return; }
-            for (String choice : choices) if (choice.equalsIgnoreCase(categoryName)) { categoryName = choice; break; }
+            if (categoryName.isEmpty() || categoryName.equalsIgnoreCase("All") || categoryName.equalsIgnoreCase("Pinned")) { category.setError("Enter a valid category"); return; }
+            for (String choice : ((NotesActivity) requireActivity()).categories()) if (choice.equalsIgnoreCase(categoryName)) { categoryName = choice; break; }
             out.setCategory(categoryName);
             out.setColor(selectedColor);
             out.setPinned(swPin.isChecked());
