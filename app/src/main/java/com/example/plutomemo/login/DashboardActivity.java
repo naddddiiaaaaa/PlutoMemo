@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.plutomemo.R;
 import com.example.plutomemo.budget.BudgetActivity;
 import com.example.plutomemo.notes.NotesActivity;
+import com.example.plutomemo.reminder.ReminderActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -70,8 +71,9 @@ public class DashboardActivity extends AppCompatActivity {
         financeButton.setOnClickListener(v ->
                 startActivity(new Intent(DashboardActivity.this, BudgetActivity.class)));
 
-        // Calendar module is not included in this project yet
-        calendarButton.setOnClickListener(v -> comingSoon("Calendar"));
+        // Open Calendar and Reminder module
+        calendarButton.setOnClickListener(v ->
+                startActivity(new Intent(DashboardActivity.this, ReminderActivity.class)));
 
         settingsButton.setOnClickListener(v ->
                 startActivity(new Intent(DashboardActivity.this, SettingsActivity.class)));
@@ -92,7 +94,28 @@ public class DashboardActivity extends AppCompatActivity {
         // Refresh the greeting every time the user comes back to the dashboard
         if (mAuth != null && mAuth.getCurrentUser() != null) {
             loadUserProfile();
+            loadTodayReminders();
         }
+    }
+
+    private void loadTodayReminders() {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null) return;
+        TextView summary = findViewById(R.id.todayReminderSummary);
+        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+        db.collection("users").document(user.getUid()).collection("reminders")
+                .whereEqualTo("date", today).get().addOnSuccessListener(snapshot -> {
+                    if (mAuth.getCurrentUser() == null || !user.getUid().equals(mAuth.getCurrentUser().getUid())) return;
+                    java.util.List<com.google.firebase.firestore.DocumentSnapshot> items = new java.util.ArrayList<>(snapshot.getDocuments());
+                    items.sort(java.util.Comparator.comparing(d -> { String time = d.getString("time"); return time == null ? "" : time; }));
+                    StringBuilder result = new StringBuilder();
+                    for (com.google.firebase.firestore.DocumentSnapshot item : items) {
+                        if (Boolean.TRUE.equals(item.getBoolean("isCompleted"))) continue;
+                        if (result.length() > 0) result.append("\n");
+                        result.append(item.getString("time")).append("  •  ").append(item.getString("title"));
+                    }
+                    summary.setText(result.length() == 0 ? "📅 No pending reminders today" : result.toString());
+                }).addOnFailureListener(e -> summary.setText("Could not load today's reminders"));
     }
 
     private void comingSoon(String name) {
