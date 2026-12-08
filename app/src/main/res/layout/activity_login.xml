@@ -57,18 +57,36 @@
             android:backgroundTint="?attr/plutoPrimary"
             android:layout_marginTop="35dp"/>
 
-        <!-- Password -->
-        <EditText
-            android:id="@+id/passwordInput"
+        <!-- Password with eye visibility toggle -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:hint="Password"
-            android:inputType="textPassword"
-            android:maxLines="1"
-            android:imeOptions="actionDone"
-            android:padding="15dp"
-            android:backgroundTint="?attr/plutoPrimary"
-            android:layout_marginTop="15dp"/>
+            android:layout_marginTop="15dp">
+
+            <EditText
+                android:id="@+id/passwordInput"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:imeOptions="actionDone"
+                android:paddingStart="15dp"
+                android:paddingEnd="52dp"
+                android:backgroundTint="?attr/plutoPrimary"/>
+
+            <ImageButton
+                android:id="@+id/togglePasswordVisibility"
+                android:layout_width="48dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="end|center_vertical"
+                android:src="@drawable/ic_eye_closed"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Show password"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:tint="?attr/plutoTextSecondary"/>
+        </FrameLayout>
 
         <!-- Forgot Password -->
         <TextView

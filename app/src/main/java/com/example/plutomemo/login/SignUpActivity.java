@@ -2,10 +2,13 @@ package com.example.plutomemo.login;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.text.TextUtils;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,6 +41,11 @@ public class SignUpActivity extends AppCompatActivity {
         passwordInput = findViewById(R.id.passwordInput);
         confirmPasswordInput = findViewById(R.id.confirmPasswordInput);
 
+        ImageButton togglePasswordVisibility = findViewById(R.id.togglePasswordVisibility);
+        ImageButton toggleConfirmPasswordVisibility = findViewById(R.id.toggleConfirmPasswordVisibility);
+        setPasswordToggle(passwordInput, togglePasswordVisibility, "password");
+        setPasswordToggle(confirmPasswordInput, toggleConfirmPasswordVisibility, "confirm password");
+
         signupButton = findViewById(R.id.signupButton);
         TextView goToLogin = findViewById(R.id.goToLogin);
 
@@ -57,6 +65,24 @@ public class SignUpActivity extends AppCompatActivity {
         goToLogin.setOnClickListener(v -> {
             startActivity(new Intent(SignUpActivity.this, LoginActivity.class));
             finish();
+        });
+    }
+
+    private void setPasswordToggle(EditText passwordField, ImageButton toggle, String fieldName) {
+        toggle.setOnClickListener(v -> {
+            boolean isHidden = passwordField.getTransformationMethod()
+                    instanceof PasswordTransformationMethod;
+            int cursor = passwordField.getSelectionStart();
+            if (isHidden) {
+                passwordField.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+                toggle.setImageResource(R.drawable.ic_eye_open);
+                toggle.setContentDescription("Hide " + fieldName);
+            } else {
+                passwordField.setTransformationMethod(PasswordTransformationMethod.getInstance());
+                toggle.setImageResource(R.drawable.ic_eye_closed);
+                toggle.setContentDescription("Show " + fieldName);
+            }
+            passwordField.setSelection(Math.max(cursor, 0));
         });
     }
 
