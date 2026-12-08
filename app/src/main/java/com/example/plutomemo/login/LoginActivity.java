@@ -3,12 +3,15 @@ package com.example.plutomemo.login;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.text.TextUtils;
 import android.util.Patterns;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -32,6 +35,22 @@ public class LoginActivity extends AppCompatActivity {
 
         emailInput = findViewById(R.id.emailInput);
         passwordInput = findViewById(R.id.passwordInput);
+        ImageButton togglePasswordVisibility = findViewById(R.id.togglePasswordVisibility);
+        togglePasswordVisibility.setOnClickListener(v -> {
+            boolean isHidden = passwordInput.getTransformationMethod()
+                    instanceof PasswordTransformationMethod;
+            int cursor = passwordInput.getSelectionStart();
+            if (isHidden) {
+                passwordInput.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+                togglePasswordVisibility.setImageResource(R.drawable.ic_eye_open);
+                togglePasswordVisibility.setContentDescription("Hide password");
+            } else {
+                passwordInput.setTransformationMethod(PasswordTransformationMethod.getInstance());
+                togglePasswordVisibility.setImageResource(R.drawable.ic_eye_closed);
+                togglePasswordVisibility.setContentDescription("Show password");
+            }
+            passwordInput.setSelection(Math.max(cursor, 0));
+        });
         loginButton = findViewById(R.id.loginButton);
 
         TextView goToSignup = findViewById(R.id.goToSignup);

@@ -23,7 +23,7 @@
                 android:id="@+id/backButton"
                 android:layout_width="45dp"
                 android:layout_height="45dp"
-                android:src="@drawable/ic_home"
+                android:src="@drawable/ic_back"
                 android:tint="?attr/plutoPrimary"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Back to dashboard"
