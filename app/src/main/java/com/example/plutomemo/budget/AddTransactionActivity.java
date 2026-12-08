@@ -3,7 +3,8 @@ package com.example.plutomemo.budget;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.content.SharedPreferences;
-import android.graphics.Color;
+import android.util.TypedValue;
+import com.example.plutomemo.login.ThemeManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -74,6 +75,7 @@ public class AddTransactionActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_transaction);
 
@@ -439,7 +441,7 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         card.setText(icon + "\n" + category);
         card.setTextSize(13);
-        card.setTextColor(Color.rgb(73, 53, 111));
+        card.setTextColor(themeColor(R.attr.plutoText));
         card.setGravity(Gravity.CENTER);
         card.setPadding(dp(5), dp(10), dp(5), dp(10));
         card.setMinHeight(dp(92));
@@ -721,11 +723,11 @@ public class AddTransactionActivity extends AppCompatActivity {
         GradientDrawable background = new GradientDrawable();
 
         if (isAddButton) {
-            background.setColor(Color.rgb(248, 245, 255));
+            background.setColor(themeColor(R.attr.plutoBackground));
             background.setCornerRadius(dp(16));
             background.setStroke(
                     dp(1),
-                    Color.rgb(190, 170, 225)
+                    themeColor(R.attr.plutoPrimary)
             );
 
             return background;
@@ -733,8 +735,8 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         background.setColor(
                 selected
-                        ? Color.rgb(233, 223, 255)
-                        : Color.WHITE
+                        ? themeColor(R.attr.plutoAccent2)
+                        : themeColor(R.attr.plutoCard)
         );
 
         background.setCornerRadius(dp(16));
@@ -742,8 +744,8 @@ public class AddTransactionActivity extends AppCompatActivity {
         background.setStroke(
                 selected ? dp(2) : dp(1),
                 selected
-                        ? Color.rgb(146, 116, 200)
-                        : Color.rgb(233, 223, 255)
+                        ? themeColor(R.attr.plutoPrimary)
+                        : themeColor(R.attr.plutoAccent2)
         );
 
         return background;
@@ -916,6 +918,12 @@ public class AddTransactionActivity extends AppCompatActivity {
         }
 
         finish();
+    }
+
+    private int themeColor(int attribute) {
+        TypedValue value = new TypedValue();
+        getTheme().resolveAttribute(attribute, value, true);
+        return value.data;
     }
 
     private int dp(int value) {

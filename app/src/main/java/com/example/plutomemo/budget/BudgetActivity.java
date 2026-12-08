@@ -15,6 +15,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.plutomemo.R;
+import com.example.plutomemo.login.ThemeManager;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ public class BudgetActivity extends AppCompatActivity {
     // Temporary storage for transactions
     public static ArrayList<Transaction> transactions = new ArrayList<>();
 
+    private String appliedTheme;
     private TextView tvBalance, tvIncome, tvExpenses;
     private ImageButton btnBack;
     private LinearLayout transactionList;
@@ -32,7 +34,8 @@ public class BudgetActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        com.example.plutomemo.login.ThemeManager.apply(this);
+        ThemeManager.apply(this);
+        appliedTheme = ThemeManager.getSaved(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_budget);
         com.example.plutomemo.login.BottomNavigation.bind(this, 3, true);
@@ -60,6 +63,10 @@ public class BudgetActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (!ThemeManager.getSaved(this).equals(appliedTheme)) {
+            recreate();
+            return;
+        }
         updateBudget();
     }
 
