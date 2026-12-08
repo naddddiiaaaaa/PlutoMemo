@@ -82,13 +82,7 @@ public class ReminderActivity extends AppCompatActivity {
         super.onCreate(state);
         appliedTheme = ThemeManager.getSaved(this);
         setContentView(R.layout.activity_reminder);
-        com.example.plutomemo.login.BottomNavigation.bind(this, 2, false);
-        View root = findViewById(R.id.reminderRoot);
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
-            androidx.core.graphics.Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return insets;
-        });
+        com.example.plutomemo.login.BottomNavigation.bind(this, 2, true);
         if (state != null) {
             selected.setTimeInMillis(state.getLong("selected", selected.getTimeInMillis()));
             month.setTimeInMillis(state.getLong("month", selected.getTimeInMillis()));
