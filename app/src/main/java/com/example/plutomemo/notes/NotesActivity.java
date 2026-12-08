@@ -6,7 +6,6 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,10 +20,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.example.plutomemo.R;
 import com.example.plutomemo.login.LoginActivity;
-import com.example.plutomemo.login.DashboardActivity;
 import com.example.plutomemo.login.ThemeManager;
-import com.example.plutomemo.budget.BudgetActivity;
-import com.example.plutomemo.reminder.ReminderActivity;
 
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
@@ -80,6 +76,7 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
         setupList();
         setupSearchAndFilters();
         setupNav();
+        if (getIntent().getBooleanExtra("showPinned", false)) ((ChipGroup)findViewById(R.id.chipGroupFilter)).check(R.id.chipPinned);
 
         ExtendedFloatingActionButton fab = findViewById(R.id.fabAddNote);
         fab.setOnClickListener(v -> NoteEditorSheet.newInstance(null)
@@ -107,6 +104,7 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
             }
             allNotes.clear();
             allNotes.addAll(snap.toObjects(Note.class));
+            rebuildCategoryFilters();
             refresh();
         });
     }
@@ -168,19 +166,33 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
     }
 
     private void setupNav() {
-        LinearLayout navHome = findViewById(R.id.navHome);
-        navHome.setOnClickListener(v -> {
-            startActivity(new Intent(this, DashboardActivity.class));
-            finish();
-        });
-        findViewById(R.id.navExpense).setOnClickListener(v -> {
-            startActivity(new Intent(this, BudgetActivity.class));
-            finish();
-        });
-        findViewById(R.id.navReminder).setOnClickListener(v -> {
-            startActivity(new Intent(this, ReminderActivity.class));
-            finish();
-        });
+        com.example.plutomemo.login.BottomNavigation.bind(this, 1, false);
+    }
+
+    public java.util.List<String> categories() {
+        java.util.Set<String> values = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        values.add(Note.CAT_STUDY); values.add(Note.CAT_PERSONAL);
+        for (Note n : allNotes) if (n.getCategory() != null && !n.getCategory().trim().isEmpty()) values.add(n.getCategory());
+        return new java.util.ArrayList<>(values);
+    }
+    private final java.util.Map<Integer,String> customFilters = new java.util.HashMap<>();
+    private void rebuildCategoryFilters() {
+        ChipGroup group = findViewById(R.id.chipGroupFilter);
+        String selected = customFilters.get(filterId);
+        for (Integer id : new java.util.ArrayList<>(customFilters.keySet())) {
+            View old = group.findViewById(id); if (old != null) group.removeView(old);
+        }
+        customFilters.clear();
+        for (String name : categories()) {
+            if (Note.CAT_STUDY.equalsIgnoreCase(name) || Note.CAT_PERSONAL.equalsIgnoreCase(name)) continue;
+            com.google.android.material.chip.Chip chip = new com.google.android.material.chip.Chip(this);
+            chip.setId(View.generateViewId()); chip.setText(name); chip.setCheckable(true); chip.setCheckedIconVisible(false);
+            chip.setChipBackgroundColor(androidx.appcompat.content.res.AppCompatResources.getColorStateList(this,R.color.chip_bg));
+            chip.setTextColor(androidx.appcompat.content.res.AppCompatResources.getColorStateList(this,R.color.chip_text));
+            customFilters.put(chip.getId(),name); group.addView(chip);
+            if (name.equals(selected)) group.check(chip.getId());
+        }
+        if (group.getCheckedChipId() == View.NO_ID) group.check(R.id.chipAll);
     }
 
     /** Edge-to-edge: keep header and nav clear of status / gesture bars. */
@@ -206,6 +218,7 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
         int pinnedCount = 0;
         for (Note n : allNotes) {
             if (n.isPinned()) pinnedCount++;
+            if (customFilters.containsKey(filterId) && !customFilters.get(filterId).equalsIgnoreCase(n.getCategory())) continue;
             if (filterId == R.id.chipPinned && !n.isPinned()) continue;
             if (filterId == R.id.chipStudy && !Note.CAT_STUDY.equals(n.getCategory())) continue;
             if (filterId == R.id.chipPersonal && !Note.CAT_PERSONAL.equals(n.getCategory())) continue;

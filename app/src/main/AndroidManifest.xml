@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
-
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -14,43 +16,43 @@
 
         <activity
             android:name=".budget.AddTransactionActivity"
-            android:exported="false" />
-
+            android:exported="false"/>
         <activity
             android:name=".budget.BudgetActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".login.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
         <activity
             android:name=".login.SignUpActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".login.LoginActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".login.DashboardActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".login.ProfileActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".login.SettingsActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".notes.NotesActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".reminder.ReminderActivity"
             android:exported="false"/>
+        <receiver
+            android:name=".reminder.ReminderAlertReceiver"
+            android:exported="false"/>
     </application>
-
 </manifest>

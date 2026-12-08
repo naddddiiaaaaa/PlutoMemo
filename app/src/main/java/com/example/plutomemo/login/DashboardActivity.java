@@ -36,6 +36,7 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         appliedTheme = ThemeManager.getSaved(this);
         setContentView(R.layout.activity_dashboard);
+        com.example.plutomemo.login.BottomNavigation.bind(this, 0, true);
 
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
@@ -95,7 +96,29 @@ public class DashboardActivity extends AppCompatActivity {
         if (mAuth != null && mAuth.getCurrentUser() != null) {
             loadUserProfile();
             loadTodayReminders();
+            loadPinnedNotes();
         }
+    }
+
+    private void loadPinnedNotes() {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null) return;
+        TextView summary = findViewById(R.id.pinnedNotesSummary);
+        summary.setOnClickListener(v -> startActivity(new Intent(this, NotesActivity.class).putExtra("showPinned", true)));
+        db.collection("users").document(user.getUid()).collection("notes")
+            .whereEqualTo("pinned", true).get().addOnSuccessListener(snapshot -> {
+                if (mAuth.getCurrentUser() == null || !user.getUid().equals(mAuth.getCurrentUser().getUid())) return;
+                java.util.List<com.example.plutomemo.notes.Note> notes = snapshot.toObjects(com.example.plutomemo.notes.Note.class);
+                notes.sort((a,b) -> Long.compare(b.getUpdatedAt()==null?0:b.getUpdatedAt().getTime(), a.getUpdatedAt()==null?0:a.getUpdatedAt().getTime()));
+                StringBuilder result = new StringBuilder();
+                for (com.example.plutomemo.notes.Note n : notes) {
+                    if (result.length() > 0) result.append("\n\n");
+                    result.append("📌 ").append(n.getTitle()).append("  •  ").append(n.getCategory());
+                    String body = n.getContent();
+                    if (body != null && !body.trim().isEmpty()) result.append("\n").append(body.length()>100?body.substring(0,100)+"…":body);
+                }
+                summary.setText(result.length()==0?"📌 No pinned notes yet":result.toString());
+            }).addOnFailureListener(e -> summary.setText("Could not load pinned notes. Tap to open Notes."));
     }
 
     private void loadTodayReminders() {

@@ -1,0 +1,57 @@
+package com.example.plutomemo.reminder;
+
+import android.app.AlarmManager;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import androidx.core.app.NotificationCompat;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
+public class ReminderAlertReceiver extends BroadcastReceiver {
+    private static final String CHANNEL = "pluto_reminder_alerts";
+    private static Intent alarmIntent(Context c, String uid, String id) {
+        return new Intent(c, ReminderAlertReceiver.class)
+                .setData(Uri.parse("plutomemo://reminders/" + Uri.encode(uid) + "/" + Uri.encode(id)))
+                .putExtra("uid", uid).putExtra("id", id);
+    }
+    public static void cancel(Context c, String uid, String id) {
+        PendingIntent p = PendingIntent.getBroadcast(c, 0, alarmIntent(c,uid,id), PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
+        if (p != null) { c.getSystemService(AlarmManager.class).cancel(p); p.cancel(); }
+    }
+    public static void schedule(Context c, String uid, String id, String title, long at) {
+        cancel(c,uid,id);
+        if (at <= System.currentTimeMillis()) return;
+        PendingIntent p = PendingIntent.getBroadcast(c, 0, alarmIntent(c,uid,id).putExtra("title",title), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        AlarmManager manager = c.getSystemService(AlarmManager.class);
+        try {
+            if (Build.VERSION.SDK_INT < 31 || manager.canScheduleExactAlarms()) {
+                manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
+                return;
+            }
+        } catch (SecurityException ignored) { }
+        manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
+    }
+    @Override public void onReceive(Context c, Intent intent) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !user.getUid().equals(intent.getStringExtra("uid"))) return;
+        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(new NotificationChannel(CHANNEL,"Reminder alerts",NotificationManager.IMPORTANCE_HIGH));
+        Intent open = new Intent(c, ReminderActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent tap = PendingIntent.getActivity(c,0,open,PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        NotificationCompat.Builder notification = new NotificationCompat.Builder(c,CHANNEL)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("PlutoMemo Reminder")
+                .setContentText(intent.getStringExtra("title"))
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .setAutoCancel(true).setContentIntent(tap);
+        nm.notify(intent.getStringExtra("id"),1,notification.build());
+    }
+}

@@ -30,8 +30,10 @@ public class BudgetActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        com.example.plutomemo.login.ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_budget);
+        com.example.plutomemo.login.BottomNavigation.bind(this, 3, true);
 
         btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> finish());

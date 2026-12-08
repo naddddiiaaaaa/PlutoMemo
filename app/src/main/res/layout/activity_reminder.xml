@@ -1,240 +1,38 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/reminderRoot"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="?attr/plutoBackground">
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical">
-
-                <Button
-                    android:id="@+id/reminderBack"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:text="‹"
-                    android:textSize="24sp"
-                    android:contentDescription="Back"
-                    android:backgroundTint="?attr/plutoCard"
-                    android:textColor="?attr/plutoText"
-                    android:padding="0dp"/>
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="My Reminders"
-                    android:textColor="?attr/plutoText"
-                    android:textStyle="bold"
-                    android:textSize="26sp"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/reminderRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/plutoBackground">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <Button android:id="@+id/reminderBack" android:layout_width="48dp" android:layout_height="48dp" android:text="‹" android:textSize="24sp" android:contentDescription="Back" android:backgroundTint="?attr/plutoCard" android:textColor="?attr/plutoText" android:padding="0dp"/>
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="My Reminders" android:textColor="?attr/plutoText" android:textStyle="bold" android:textSize="26sp"/>
             </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Plan your days, one event at a time."
-                android:textColor="?attr/plutoTextSecondary"
-                android:textSize="14sp"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="18dp"/>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp"
-                android:background="@drawable/bg_card">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical">
-
-                    <Button
-                        android:id="@+id/reminderPrev"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:text="‹"
-                        android:textSize="22sp"
-                        android:contentDescription="Previous month"
-                        android:padding="0dp"
-                        android:backgroundTint="?attr/plutoAccent2"
-                        android:textColor="?attr/plutoText"/>
-
-                    <TextView
-                        android:id="@+id/reminderMonth"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:textStyle="bold"
-                        android:textSize="19sp"
-                        android:textColor="?attr/plutoText"/>
-
-                    <Button
-                        android:id="@+id/reminderNext"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:text="›"
-                        android:textSize="22sp"
-                        android:contentDescription="Next month"
-                        android:padding="0dp"
-                        android:backgroundTint="?attr/plutoAccent2"
-                        android:textColor="?attr/plutoText"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Plan your days, one event at a time." android:textColor="?attr/plutoTextSecondary" android:textSize="14sp" android:layout_marginTop="4dp" android:layout_marginBottom="18dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/bg_card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <Button android:id="@+id/reminderPrev" android:layout_width="48dp" android:layout_height="48dp" android:text="‹" android:textSize="22sp" android:contentDescription="Previous month" android:padding="0dp" android:backgroundTint="?attr/plutoAccent2" android:textColor="?attr/plutoText"/>
+                    <TextView android:id="@+id/reminderMonth" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textStyle="bold" android:textSize="19sp" android:textColor="?attr/plutoText"/>
+                    <Button android:id="@+id/reminderNext" android:layout_width="48dp" android:layout_height="48dp" android:text="›" android:textSize="22sp" android:contentDescription="Next month" android:padding="0dp" android:backgroundTint="?attr/plutoAccent2" android:textColor="?attr/plutoText"/>
                 </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:layout_marginTop="8dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="32dp"
-                        android:gravity="center"
-                        android:text="Mon"
-                        android:textSize="12sp"
-                        android:textColor="?attr/plutoTextSecondary"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="32dp"
-                        android:gravity="center"
-                        android:text="Tue"
-                        android:textSize="12sp"
-                        android:textColor="?attr/plutoTextSecondary"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="32dp"
-                        android:gravity="center"
-                        android:text="Wed"
-                        android:textSize="12sp"
-                        android:textColor="?attr/plutoTextSecondary"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="32dp"
-                        android:gravity="center"
-                        android:text="Thu"
-                        android:textSize="12sp"
-                        android:textColor="?attr/plutoTextSecondary"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="32dp"
-                        android:gravity="center"
-                        android:text="Fri"
-                        android:textSize="12sp"
-                        android:textColor="?attr/plutoTextSecondary"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="32dp"
-                        android:gravity="center"
-                        android:text="Sat"
-                        android:textSize="12sp"
-                        android:textColor="?attr/plutoTextSecondary"/>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="32dp"
-                        android:gravity="center"
-                        android:text="Sun"
-                        android:textSize="12sp"
-                        android:textColor="?attr/plutoTextSecondary"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="8dp">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" android:gravity="center" android:text="Mon" android:textSize="12sp" android:textColor="?attr/plutoTextSecondary"/>
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" android:gravity="center" android:text="Tue" android:textSize="12sp" android:textColor="?attr/plutoTextSecondary"/>
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" android:gravity="center" android:text="Wed" android:textSize="12sp" android:textColor="?attr/plutoTextSecondary"/>
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" android:gravity="center" android:text="Thu" android:textSize="12sp" android:textColor="?attr/plutoTextSecondary"/>
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" android:gravity="center" android:text="Fri" android:textSize="12sp" android:textColor="?attr/plutoTextSecondary"/>
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" android:gravity="center" android:text="Sat" android:textSize="12sp" android:textColor="?attr/plutoTextSecondary"/>
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" android:gravity="center" android:text="Sun" android:textSize="12sp" android:textColor="?attr/plutoTextSecondary"/>
                 </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/reminderDays"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" android:orientation="vertical"/>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:text="• Date with events"
-                        android:textColor="?attr/plutoTextSecondary"
-                        android:textSize="12sp"/>
-
-                    <Button
-                        android:id="@+id/reminderToday"
-                        android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:text="Today"
-                        android:backgroundTint="?attr/plutoAccent2"
-                        android:textColor="?attr/plutoText"/>
+                <LinearLayout android:id="@+id/reminderDays" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="• Date with events" android:textColor="?attr/plutoTextSecondary" android:textSize="12sp"/>
+                    <Button android:id="@+id/reminderToday" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Today" android:backgroundTint="?attr/plutoAccent2" android:textColor="?attr/plutoText"/>
                 </LinearLayout>
             </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Reminders List"
-                android:textColor="?attr/plutoText"
-                android:textStyle="bold"
-                android:textSize="21sp"
-                android:layout_marginTop="24dp"/>
-
-            <TextView
-                android:id="@+id/reminderDate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="?attr/plutoTextSecondary"
-                android:textSize="14sp"
-                android:layout_marginTop="4dp"/>
-
-            <Button
-                android:id="@+id/reminderAdd"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="+ Add event"
-                android:backgroundTint="?attr/plutoPrimary"
-                android:textColor="?attr/plutoCard"
-                android:layout_marginTop="12dp"/>
-
-            <TextView
-                android:id="@+id/reminderStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="?attr/plutoTextSecondary"
-                android:textSize="12sp"/>
-
-            <LinearLayout
-                android:id="@+id/reminderEvents"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="10dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Reminders List" android:textColor="?attr/plutoText" android:textStyle="bold" android:textSize="21sp" android:layout_marginTop="24dp"/>
+            <TextView android:id="@+id/reminderDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/plutoTextSecondary" android:textSize="14sp" android:layout_marginTop="4dp"/>
+            <Button android:id="@+id/reminderAdd" android:layout_width="match_parent" android:layout_height="52dp" android:text="+ Add event" android:backgroundTint="?attr/plutoPrimary" android:textColor="?attr/plutoCard" android:layout_marginTop="12dp"/>
+            <TextView android:id="@+id/reminderStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/plutoTextSecondary" android:textSize="12sp"/>
+            <LinearLayout android:id="@+id/reminderEvents" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="10dp"/>
         </LinearLayout>
     </ScrollView>
+    <include layout="@layout/shared_bottom_nav" android:layout_width="match_parent" android:layout_height="wrap_content"/>
 </LinearLayout>

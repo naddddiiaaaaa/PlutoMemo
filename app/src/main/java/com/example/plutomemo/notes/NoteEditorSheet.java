@@ -82,7 +82,11 @@ public class NoteEditorSheet extends BottomSheetDialogFragment {
         EditText etTitle = v.findViewById(R.id.etTitle);
         EditText etContent = v.findViewById(R.id.etContent);
         TextView counter = v.findViewById(R.id.tvCounter);
-        ChipGroup cg = v.findViewById(R.id.chipGroupCategory);
+        android.widget.AutoCompleteTextView category = v.findViewById(R.id.noteCategoryInput);
+        java.util.List<String> choices = ((NotesActivity) requireActivity()).categories();
+        category.setAdapter(new android.widget.ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line, choices));
+        category.setThreshold(1);
+        category.setOnClickListener(x -> category.showDropDown());
         SwitchCompat swPin = v.findViewById(R.id.switchPin);
         MaterialButton btnSave = v.findViewById(R.id.btnSave);
         MaterialButton btnDelete = v.findViewById(R.id.btnDelete);
@@ -92,12 +96,12 @@ public class NoteEditorSheet extends BottomSheetDialogFragment {
             heading.setText("Edit note");
             etTitle.setText(note.getTitle());
             etContent.setText(note.getContent());
-            cg.check(Note.CAT_PERSONAL.equals(note.getCategory()) ? R.id.chipPersonal : R.id.chipStudy);
+            category.setText(note.getCategory(), false);
             swPin.setChecked(note.isPinned());
             selectedColor = note.getColor();
             btnDelete.setVisibility(View.VISIBLE);
         } else {
-            cg.check(R.id.chipStudy);
+            category.setText(Note.CAT_STUDY, false);
         }
 
         int len = etContent.getText().length();
@@ -120,7 +124,10 @@ public class NoteEditorSheet extends BottomSheetDialogFragment {
             Note out = note != null ? note : new Note();
             out.setTitle(title.isEmpty() ? "Untitled" : title);
             out.setContent(content);
-            out.setCategory(cg.getCheckedChipId() == R.id.chipPersonal ? Note.CAT_PERSONAL : Note.CAT_STUDY);
+            String categoryName = category.getText().toString().trim();
+            if (categoryName.isEmpty()) { category.setError("Enter a category"); return; }
+            for (String choice : choices) if (choice.equalsIgnoreCase(categoryName)) { categoryName = choice; break; }
+            out.setCategory(categoryName);
             out.setColor(selectedColor);
             out.setPinned(swPin.isChecked());
             Date now = new Date();
@@ -160,7 +167,7 @@ public class NoteEditorSheet extends BottomSheetDialogFragment {
             g.setColor(Color.parseColor(hex));
             boolean sel = hex.equalsIgnoreCase(selectedColor);
             g.setStroke((int) ((sel ? 3 : 1) * d),
-                    sel ? requireContext().getColor(R.color.note_primary) : Color.parseColor("#22000000"));
+                    sel ? androidx.core.content.ContextCompat.getColor(requireContext(), R.color.primary) : Color.parseColor("#22000000"));
             dot.setBackground(g);
             dot.setScaleX(sel ? 1.15f : 1f);
             dot.setScaleY(sel ? 1.15f : 1f);

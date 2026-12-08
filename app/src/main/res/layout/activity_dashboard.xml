@@ -1,267 +1,49 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?attr/plutoBackground"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="22dp">
-
-        <!--  Header  -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="✦ PlutoMemo"
-                    android:textColor="?attr/plutoPrimary"
-                    android:textSize="25sp"
-                    android:textStyle="bold"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="YOUR PERSONAL ORGANISER"
-                    android:textColor="?attr/plutoTextSecondary"
-                    android:textSize="10sp" android:letterSpacing="0.12"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/plutoBackground">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="?attr/plutoBackground" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+            <!--   Header   -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✦ PlutoMemo" android:textColor="?attr/plutoPrimary" android:textSize="25sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="YOUR PERSONAL ORGANISER" android:textColor="?attr/plutoTextSecondary" android:textSize="10sp" android:letterSpacing="0.12"/>
+                </LinearLayout>
+                <ImageButton android:id="@+id/settingsButton" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/ic_settings" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Settings" android:tint="?attr/plutoPrimary" android:scaleType="centerInside" android:padding="10dp"/>
+                <Button android:id="@+id/profileButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Profile" android:textColor="?attr/plutoPrimary" android:backgroundTint="?attr/plutoCard"/>
             </LinearLayout>
-
-            <ImageButton
-                android:id="@+id/settingsButton"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:src="@drawable/ic_settings"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Settings"
-                android:tint="?attr/plutoPrimary"
-                android:scaleType="centerInside"
-                android:padding="10dp"/>
-
-            <Button
-                android:id="@+id/profileButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Profile"
-                android:textColor="?attr/plutoPrimary"
-                android:backgroundTint="?attr/plutoCard"/>
+            <!--   Greeting   -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="20dp" android:layout_marginTop="25dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WELCOME BACK 👋" android:textColor="?attr/plutoPrimary" android:textSize="11sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/welcomeUsername" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hello!" android:textColor="?attr/plutoText" android:textSize="24sp" android:textStyle="bold" android:layout_marginTop="8dp"/>
+                <TextView android:id="@+id/dashboardDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your day starts here." android:textColor="?attr/plutoTextSecondary" android:textSize="13sp" android:layout_marginTop="5dp"/>
+            </LinearLayout>
+            <!--   Search Bar   -->
+            <EditText android:id="@+id/dashboardSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Search notes, reminders..." android:drawableStart="@android:drawable/ic_menu_search" android:drawablePadding="10dp" android:padding="14dp" android:singleLine="true" android:background="@drawable/bg_card" android:layout_marginTop="22dp"/>
+            <!--   Quick Actions   -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quick Actions" android:textColor="?attr/plutoText" android:textSize="19sp" android:textStyle="bold" android:layout_marginTop="25dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+                <Button android:id="@+id/notesButton" android:layout_width="0dp" android:layout_height="76dp" android:paddingStart="0dp" android:paddingEnd="0dp" android:minWidth="0dp" android:gravity="center" android:singleLine="false" android:layout_weight="1" android:text="📝\nNotes" android:textSize="12sp" android:backgroundTint="?attr/plutoAccent1" android:textColor="?attr/plutoText"/>
+                <Button android:id="@+id/calendarButton" android:layout_width="0dp" android:layout_height="76dp" android:paddingStart="0dp" android:paddingEnd="0dp" android:minWidth="0dp" android:gravity="center" android:singleLine="false" android:layout_weight="1" android:layout_marginStart="6dp" android:text="🔔\nReminder" android:textSize="12sp" android:backgroundTint="?attr/plutoAccent2" android:textColor="?attr/plutoText"/>
+                <Button android:id="@+id/financeButton" android:layout_width="0dp" android:layout_height="76dp" android:paddingStart="0dp" android:paddingEnd="0dp" android:minWidth="0dp" android:gravity="center" android:singleLine="false" android:layout_weight="1" android:layout_marginStart="6dp" android:text="💰\nExpense" android:textSize="12sp" android:backgroundTint="?attr/plutoAccent3" android:textColor="?attr/plutoText"/>
+            </LinearLayout>
+            <!--   Today's Reminder   -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Today's Reminder" android:textColor="?attr/plutoText" android:textSize="19sp" android:textStyle="bold" android:layout_marginTop="28dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="18dp" android:layout_marginTop="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/todayReminderSummary" android:text="📅 No reminders yet" android:textColor="?attr/plutoText" android:textSize="15sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your upcoming tasks and reminders will appear here." android:textColor="?attr/plutoTextSecondary" android:textSize="13sp" android:layout_marginTop="6dp"/>
+            </LinearLayout>
+            <!--   Pinned Notes   -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pinned Notes" android:textColor="?attr/plutoText" android:textSize="19sp" android:textStyle="bold" android:layout_marginTop="25dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="18dp" android:layout_marginTop="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/pinnedNotesSummary" android:text="📌 No pinned notes yet" android:textColor="?attr/plutoText" android:textSize="15sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tap to view pinned notes." android:textColor="?attr/plutoTextSecondary" android:textSize="13sp" android:layout_marginTop="6dp"/>
+            </LinearLayout>
+            <!--   Monthly Expenses   -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Monthly Expenses" android:textColor="?attr/plutoText" android:textSize="19sp" android:textStyle="bold" android:layout_marginTop="25dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="18dp" android:layout_marginTop="12dp" android:layout_marginBottom="20dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your spending overview" android:textColor="?attr/plutoText" android:textSize="15sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Expense data will appear here once you add transactions." android:textColor="?attr/plutoTextSecondary" android:textSize="13sp" android:layout_marginTop="8dp"/>
+            </LinearLayout>
         </LinearLayout>
-
-        <!--  Greeting  -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:padding="20dp"
-            android:layout_marginTop="25dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="WELCOME BACK 👋"
-                android:textColor="?attr/plutoPrimary"
-                android:textSize="11sp" android:textStyle="bold"/>
-
-            <TextView
-                android:id="@+id/welcomeUsername"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Hello!"
-                android:textColor="?attr/plutoText"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:layout_marginTop="8dp"/>
-
-            <TextView
-                android:id="@+id/dashboardDate"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Your day starts here."
-                android:textColor="?attr/plutoTextSecondary"
-                android:textSize="13sp"
-                android:layout_marginTop="5dp"/>
-        </LinearLayout>
-
-        <!--  Search Bar  -->
-        <EditText
-            android:id="@+id/dashboardSearch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Search notes, reminders..."
-            android:drawableStart="@android:drawable/ic_menu_search"
-            android:drawablePadding="10dp"
-            android:padding="14dp"
-            android:singleLine="true"
-            android:background="@drawable/bg_card"
-            android:layout_marginTop="22dp"/>
-
-        <!--  Quick Actions  -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Quick Actions"
-            android:textColor="?attr/plutoText"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:layout_marginTop="25dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="12dp">
-
-            <Button
-                android:id="@+id/notesButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="📝 Notes"
-                android:textSize="12sp"
-                android:backgroundTint="?attr/plutoAccent1"
-                android:textColor="?attr/plutoText"/>
-
-            <Button
-                android:id="@+id/calendarButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="6dp"
-                android:text="🔔 Reminder"
-                android:textSize="12sp"
-                android:backgroundTint="?attr/plutoAccent2"
-                android:textColor="?attr/plutoText"/>
-
-            <Button
-                android:id="@+id/financeButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="6dp"
-                android:text="💰 Expense"
-                android:textSize="12sp"
-                android:backgroundTint="?attr/plutoAccent3"
-                android:textColor="?attr/plutoText"/>
-        </LinearLayout>
-
-        <!--  Today's Reminder  -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Today's Reminder"
-            android:textColor="?attr/plutoText"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:layout_marginTop="28dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:padding="18dp"
-            android:layout_marginTop="12dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/todayReminderSummary"
-                android:text="📅 No reminders yet"
-                android:textColor="?attr/plutoText"
-                android:textSize="15sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Your upcoming tasks and reminders will appear here."
-                android:textColor="?attr/plutoTextSecondary"
-                android:textSize="13sp"
-                android:layout_marginTop="6dp"/>
-        </LinearLayout>
-
-        <!--  Pinned Notes  -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pinned Notes"
-            android:textColor="?attr/plutoText"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:layout_marginTop="25dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:padding="18dp"
-            android:layout_marginTop="12dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="📌 No pinned notes yet"
-                android:textColor="?attr/plutoText"
-                android:textSize="15sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Your important notes will appear here."
-                android:textColor="?attr/plutoTextSecondary"
-                android:textSize="13sp"
-                android:layout_marginTop="6dp"/>
-        </LinearLayout>
-
-        <!--  Monthly Expenses  -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Monthly Expenses"
-            android:textColor="?attr/plutoText"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:layout_marginTop="25dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:padding="18dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="20dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Your spending overview"
-                android:textColor="?attr/plutoText"
-                android:textSize="15sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Expense data will appear here once you add transactions."
-                android:textColor="?attr/plutoTextSecondary"
-                android:textSize="13sp"
-                android:layout_marginTop="8dp"/>
-        </LinearLayout>
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+    <include layout="@layout/shared_bottom_nav" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

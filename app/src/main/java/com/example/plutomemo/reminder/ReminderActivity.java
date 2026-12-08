@@ -13,17 +13,60 @@ import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
 import com.example.plutomemo.R;
 import com.example.plutomemo.login.LoginActivity;
 import com.example.plutomemo.login.ThemeManager;
+
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.*;
+
 import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class ReminderActivity extends AppCompatActivity {
+    private static final String[] ALERT_LABELS = {"No reminder", "On time", "5 minutes before", "30 minutes before", "1 hour before", "1 day before"};
+    private static final int[] ALERT_MINUTES = {-1, 0, 5, 30, 60, 1440};
+    private int alertIndex(DocumentSnapshot e) {
+        if (e == null) return 1;
+        Long value = e.getLong("alertMinutes");
+        if (value != null) for (int i=0;i<ALERT_MINUTES.length;i++) if (value == ALERT_MINUTES[i]) return i;
+        return 0;
+    }
+    private void syncAlert(DocumentSnapshot e, boolean completed) {
+        Long minutes = e.getLong("alertMinutes");
+        Object rawDue = e.get("dueAt");
+        long due = rawDue instanceof Number ? ((Number) rawDue).longValue() : rawDue instanceof com.google.firebase.Timestamp ? ((com.google.firebase.Timestamp) rawDue).toDate().getTime() : 0;
+        String uid = ref.getParent().getId();
+        ReminderAlertReceiver.cancel(this, uid, e.getId());
+        if (!completed && minutes != null && minutes >= 0 && due > 0) {
+            ReminderAlertReceiver.schedule(this, uid, e.getId(), str(e,"title"), due - minutes * 60000L);
+        }
+    }
+    private void requestAlerts() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 101);
+            return;
+        }
+        offerExactAlarm();
+    }
+    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code == 101 && results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) offerExactAlarm();
+        else if (code == 101) Toast.makeText(this, "Notifications disabled. Enable them in phone Settings.", Toast.LENGTH_LONG).show();
+    }
+    private void offerExactAlarm() {
+        if (android.os.Build.VERSION.SDK_INT >= 31 && !getSystemService(android.app.AlarmManager.class).canScheduleExactAlarms()) {
+            new MaterialAlertDialogBuilder(this).setTitle("Allow precise reminders?")
+                    .setMessage("Enable Alarms & reminders for alerts at the selected time. Otherwise Android may delay them.")
+                    .setNegativeButton("Later", null).setPositiveButton("Settings", (d,w) -> {
+                        try { startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, android.net.Uri.parse("package:" + getPackageName()))); }
+                        catch (android.content.ActivityNotFoundException ignored) { }
+                    }).show();
+        }
+    }
     private Calendar selected = Calendar.getInstance();
     private Calendar month = Calendar.getInstance();
     private final List<DocumentSnapshot> events = new ArrayList<>();
@@ -39,6 +82,7 @@ public class ReminderActivity extends AppCompatActivity {
         super.onCreate(state);
         appliedTheme = ThemeManager.getSaved(this);
         setContentView(R.layout.activity_reminder);
+        com.example.plutomemo.login.BottomNavigation.bind(this, 2, false);
         View root = findViewById(R.id.reminderRoot);
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             androidx.core.graphics.Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -146,13 +190,13 @@ public class ReminderActivity extends AppCompatActivity {
             LinearLayout card = new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL); card.setPadding(dp(16),dp(12),dp(16),dp(12)); card.setBackgroundResource(R.drawable.bg_card);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1,-2); lp.bottomMargin=dp(10); eventList.addView(card,lp);
             CheckBox done = new CheckBox(this); done.setText(str(e,"title")); done.setTextColor(color(R.attr.plutoText)); done.setTextSize(16); done.setChecked(Boolean.TRUE.equals(e.getBoolean("isCompleted")));
-            done.setOnCheckedChangeListener((b,checked) -> { b.setEnabled(false); ref.document(e.getId()).update("isCompleted",checked).addOnFailureListener(err -> { b.setOnCheckedChangeListener(null); b.setChecked(!checked); b.setEnabled(true); fail(err); render(); }); });
+            done.setOnCheckedChangeListener((b,checked) -> { b.setEnabled(false); ref.document(e.getId()).update("isCompleted",checked).addOnSuccessListener(unused -> syncAlert(e, checked)).addOnFailureListener(err -> { b.setOnCheckedChangeListener(null); b.setChecked(!checked); b.setEnabled(true); fail(err); render(); }); });
             card.addView(done);
-            TextView detail = text(str(e,"time") + "  •  " + str(e,"category") + "  •  " + str(e,"priority"), 13, R.attr.plutoTextSecondary); card.addView(detail);
+            TextView detail = text(str(e,"time") + "  •  " + str(e,"category") + "  •  " + ALERT_LABELS[alertIndex(e)], 13, R.attr.plutoTextSecondary); card.addView(detail);
             if (!str(e,"description").isEmpty()) card.addView(text(str(e,"description"),14,R.attr.plutoText));
             LinearLayout actions = new LinearLayout(this); actions.setGravity(Gravity.END);
             Button edit = new com.google.android.material.button.MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle); edit.setText("Edit"); edit.setOnClickListener(v -> edit(e));
-            Button del = new com.google.android.material.button.MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle); del.setText("Delete"); del.setOnClickListener(v -> new MaterialAlertDialogBuilder(this).setTitle("Delete event?").setMessage(str(e,"title")).setNegativeButton("Cancel",null).setPositiveButton("Delete",(d,w)->ref.document(e.getId()).delete().addOnFailureListener(this::fail)).show());
+            Button del = new com.google.android.material.button.MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle); del.setText("Delete"); del.setOnClickListener(v -> new MaterialAlertDialogBuilder(this).setTitle("Delete event?").setMessage(str(e,"title")).setNegativeButton("Cancel",null).setPositiveButton("Delete",(d,w)->ref.document(e.getId()).delete().addOnSuccessListener(unused -> ReminderAlertReceiver.cancel(this, ref.getParent().getId(), e.getId())).addOnFailureListener(this::fail)).show());
             actions.addView(edit); actions.addView(del); card.addView(actions);
         }
     }
@@ -168,13 +212,21 @@ public class ReminderActivity extends AppCompatActivity {
     }
     private void edit(DocumentSnapshot existing) {
         Calendar eventDate = (Calendar) selected.clone(); eventDate.set(Calendar.HOUR_OF_DAY,9); eventDate.set(Calendar.MINUTE,0); eventDate.set(Calendar.SECOND,0); eventDate.set(Calendar.MILLISECOND,0);
+        if (existing == null && key(eventDate).equals(key(Calendar.getInstance()))) {
+            Calendar next = Calendar.getInstance();
+            next.add(Calendar.MINUTE, 10);
+            next.set(Calendar.SECOND, 0);
+            next.set(Calendar.MILLISECOND, 0);
+            if (key(next).equals(key(selected))) eventDate.setTimeInMillis(next.getTimeInMillis());
+            else { eventDate.set(Calendar.HOUR_OF_DAY, 23); eventDate.set(Calendar.MINUTE, 59); }
+        }
         if (existing != null) { try { Date parsed = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).parse(str(existing,"date")+" "+str(existing,"time")); if (parsed != null) eventDate.setTime(parsed); } catch (Exception ignored) {} }
         LinearLayout form = new LinearLayout(this); form.setOrientation(LinearLayout.VERTICAL); form.setPadding(dp(24),dp(8),dp(24),dp(8));
         ScrollView scroll = new ScrollView(this); scroll.addView(form);
         EditText title = input(form,"Event title",existing==null?"":str(existing,"title")); title.setSingleLine(true); title.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(60)});
         EditText description = input(form,"Description (optional)",existing==null?"":str(existing,"description")); description.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(200)});
         Spinner category = options(form,"Category",new String[]{"Personal","Study","Assignment","Appointment","Other"},existing==null?"Personal":str(existing,"category"));
-        Spinner priority = options(form,"Priority",new String[]{"Low","Medium","High"},existing==null?"Medium":str(existing,"priority"));
+        Spinner alert = options(form,"Reminder Alert",ALERT_LABELS,ALERT_LABELS[alertIndex(existing)]);
         Button date = new Button(this); date.setText(format(eventDate,"d MMM yyyy")); form.addView(date);
         date.setOnClickListener(v -> new DatePickerDialog(this,(p,y,m,d)->{ eventDate.set(y,m,d); date.setText(format(eventDate,"d MMM yyyy")); },eventDate.get(Calendar.YEAR),eventDate.get(Calendar.MONTH),eventDate.get(Calendar.DAY_OF_MONTH)).show());
         Button time = new Button(this); time.setText(format(eventDate,"HH:mm")); form.addView(time);
@@ -182,41 +234,37 @@ public class ReminderActivity extends AppCompatActivity {
         androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this).setTitle(existing==null?"Add event":"Edit event").setView(scroll).setNegativeButton("Cancel",null).setPositiveButton("Save",null).create();
         dialog.setOnShowListener(v -> dialog.getButton(-1).setOnClickListener(b -> {
             String name = title.getText().toString().trim(); if (name.isEmpty()) { title.setError("Enter an event title"); return; }
-            Map<String,Object> data = new HashMap<>(); data.put("title",name); data.put("description",description.getText().toString().trim()); data.put("date",key(eventDate)); data.put("time",format(eventDate,"HH:mm")); data.put("category",category.getSelectedItem().toString()); data.put("priority",priority.getSelectedItem().toString()); data.put("reminderDateTime",eventDate.getTime()); data.put("dueAt",eventDate.getTime()); data.put("updatedAt",FieldValue.serverTimestamp());
+            int minutes = ALERT_MINUTES[alert.getSelectedItemPosition()];
+            long alertAt = eventDate.getTimeInMillis() - minutes * 60000L;
+            if (minutes >= 0 && alertAt <= System.currentTimeMillis()) {
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Reminder time has passed")
+                        .setMessage("Choose a later alert time, or save this event without a notification.")
+                        .setNegativeButton("Change alert time", null)
+                        .setPositiveButton("Save without notification", (warning, which) -> {
+                            alert.setSelection(0);
+                            dialog.getButton(-1).performClick();
+                        })
+                        .show();
+                return;
+            }
+            Map<String,Object> data = new HashMap<>(); data.put("title",name); data.put("description",description.getText().toString().trim()); data.put("date",key(eventDate)); data.put("time",format(eventDate,"HH:mm")); data.put("category",category.getSelectedItem().toString()); data.put("priority",FieldValue.delete()); data.put("alertMinutes",minutes); data.put("notification",minutes >= 0); data.put("reminderDateTime",minutes >= 0 ? new Date(alertAt) : null); data.put("dueAt",eventDate.getTime()); data.put("updatedAt",FieldValue.serverTimestamp());
             if (existing==null) { data.put("isCompleted",false); data.put("createdAt",FieldValue.serverTimestamp()); }
             DocumentReference doc = existing==null?ref.document():ref.document(existing.getId());
-
             b.setEnabled(false);
-
-            doc.set(data, SetOptions.merge())
-                    .addOnSuccessListener(unused -> {
-
-                        selected = (Calendar) eventDate.clone();
-                        month = (Calendar) selected.clone();
-                        month.set(Calendar.DAY_OF_MONTH, 1);
-
-                        render();
-                        dialog.dismiss();
-
-                        Toast.makeText(
-                                ReminderActivity.this,
-                                "Event saved successfully!",
-                                Toast.LENGTH_SHORT
-                        ).show();
-
-                    })
-                    .addOnFailureListener(e -> {
-
-                        b.setEnabled(true);
-
-                        Toast.makeText(
-                                ReminderActivity.this,
-                                "Save failed: " + e.getMessage(),
-                                Toast.LENGTH_LONG
-                        ).show();
-
-                    });
-
+            doc.set(data, SetOptions.merge()).addOnSuccessListener(unused -> {
+                String uid = ref.getParent().getId();
+                ReminderAlertReceiver.cancel(this, uid, doc.getId());
+                if (minutes >= 0 && (existing == null || !Boolean.TRUE.equals(existing.getBoolean("isCompleted")))) {
+                    ReminderAlertReceiver.schedule(this, uid, doc.getId(), name, alertAt);
+                    requestAlerts();
+                }
+                selected=(Calendar)eventDate.clone(); month=(Calendar)selected.clone(); month.set(Calendar.DAY_OF_MONTH,1); render(); dialog.dismiss();
+                Toast.makeText(this, "Event saved successfully!", Toast.LENGTH_SHORT).show();
+            }).addOnFailureListener(e -> {
+                b.setEnabled(true);
+                Toast.makeText(this, "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            });
         })); dialog.show();
     }
 }

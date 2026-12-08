@@ -69,7 +69,7 @@ public class NotesAdapter extends ListAdapter<Note, NotesAdapter.VH> {
         h.title.setText(n.getTitle());
         h.content.setText(n.getContent());
         h.content.setVisibility(n.getContent() == null || n.getContent().isEmpty() ? View.GONE : View.VISIBLE);
-        h.category.setText(Note.CAT_STUDY.equals(n.getCategory()) ? "📚 Study" : "🌿 Personal");
+        h.category.setText(Note.CAT_STUDY.equals(n.getCategory()) ? "📚 Study" : Note.CAT_PERSONAL.equals(n.getCategory()) ? "🌿 Personal" : n.getCategory());
         h.pin.setVisibility(n.isPinned() ? View.VISIBLE : View.GONE);
         Date d = n.getUpdatedAt() != null ? n.getUpdatedAt() : n.getCreatedAt();
         h.date.setText(d == null ? "" : fmt.format(d));
