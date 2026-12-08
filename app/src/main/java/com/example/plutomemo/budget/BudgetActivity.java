@@ -13,7 +13,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.plutomemo.R;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -24,22 +24,24 @@ public class BudgetActivity extends AppCompatActivity {
     public static ArrayList<Transaction> transactions = new ArrayList<>();
 
     private TextView tvBalance, tvIncome, tvExpenses;
+    private TextView btnBack;
     private LinearLayout transactionList;
-    private FloatingActionButton fabAddTransaction;
+    private MaterialButton fabAddTransaction;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_budget);
 
-        // Connect XML components
+        btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
+
         tvBalance = findViewById(R.id.tvBalance);
         tvIncome = findViewById(R.id.tvIncome);
         tvExpenses = findViewById(R.id.tvExpenses);
         transactionList = findViewById(R.id.transactionList);
         fabAddTransaction = findViewById(R.id.fabAddTransaction);
 
-        // Open Add Transaction page
         fabAddTransaction.setOnClickListener(v -> {
             Intent intent = new Intent(
                     BudgetActivity.this,
@@ -54,8 +56,6 @@ public class BudgetActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-
-        // Refresh the screen when returning from Add Transaction
         updateBudget();
     }
 
@@ -64,10 +64,9 @@ public class BudgetActivity extends AppCompatActivity {
         double totalIncome = 0;
         double totalExpenses = 0;
 
-        // Calculate income and expenses
         for (Transaction transaction : transactions) {
 
-            if (transaction.getType().equals("Income")) {
+            if ("Income".equals(transaction.getType())) {
                 totalIncome += transaction.getAmount();
             } else {
                 totalExpenses += transaction.getAmount();
@@ -76,7 +75,6 @@ public class BudgetActivity extends AppCompatActivity {
 
         double balance = totalIncome - totalExpenses;
 
-        // Update summary amounts
         tvIncome.setText(String.format(
                 Locale.getDefault(), "RM %.2f", totalIncome));
 
@@ -86,7 +84,6 @@ public class BudgetActivity extends AppCompatActivity {
         tvBalance.setText(String.format(
                 Locale.getDefault(), "RM %.2f", balance));
 
-        // Display transaction history
         displayTransactions();
     }
 
@@ -110,9 +107,9 @@ public class BudgetActivity extends AppCompatActivity {
         // Display newest transactions first
         for (int i = transactions.size() - 1; i >= 0; i--) {
 
+            final int transactionIndex = i;
             Transaction transaction = transactions.get(i);
 
-            // Main transaction card
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.HORIZONTAL);
             item.setGravity(Gravity.CENTER_VERTICAL);
@@ -142,7 +139,7 @@ public class BudgetActivity extends AppCompatActivity {
             iconParams.setMargins(0, 0, dp(13), 0);
             item.addView(iconText, iconParams);
 
-            // Category and description
+            // Transaction details
             LinearLayout details = new LinearLayout(this);
             details.setOrientation(LinearLayout.VERTICAL);
             details.setGravity(Gravity.CENTER_VERTICAL);
@@ -185,6 +182,7 @@ public class BudgetActivity extends AppCompatActivity {
                     );
 
             detailMargin.topMargin = dp(4);
+
             details.addView(categoryText);
             details.addView(detailText, detailMargin);
 
@@ -202,7 +200,7 @@ public class BudgetActivity extends AppCompatActivity {
             // Transaction amount
             TextView amountText = new TextView(this);
 
-            String sign = transaction.getType().equals("Income")
+            String sign = "Income".equals(transaction.getType())
                     ? "+ " : "- ";
 
             amountText.setText(sign + String.format(
@@ -215,7 +213,7 @@ public class BudgetActivity extends AppCompatActivity {
             amountText.setTypeface(null, Typeface.BOLD);
             amountText.setGravity(Gravity.END);
 
-            if (transaction.getType().equals("Income")) {
+            if ("Income".equals(transaction.getType())) {
                 amountText.setTextColor(Color.rgb(52, 123, 101));
             } else {
                 amountText.setTextColor(Color.rgb(181, 106, 131));
@@ -223,11 +221,86 @@ public class BudgetActivity extends AppCompatActivity {
 
             item.addView(amountText);
 
+            // Tap a transaction to edit or delete it
+            item.setOnClickListener(v ->
+                    showTransactionOptions(transactionIndex)
+            );
+
             transactionList.addView(item);
         }
     }
 
-    // Return an icon based on the transaction category
+    private void showTransactionOptions(int position) {
+
+        if (position < 0 || position >= transactions.size()) {
+            return;
+        }
+
+        Transaction transaction = transactions.get(position);
+
+        String[] options = {
+                "Edit Transaction",
+                "Delete Transaction"
+        };
+
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(transaction.getCategory())
+                .setItems(options, (dialog, which) -> {
+
+                    if (which == 0) {
+                        editTransaction(position);
+                    } else if (which == 1) {
+                        confirmDeleteTransaction(position);
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void editTransaction(int position) {
+
+        Intent intent = new Intent(
+                BudgetActivity.this,
+                AddTransactionActivity.class
+        );
+
+        intent.putExtra("edit_mode", true);
+        intent.putExtra("transaction_index", position);
+
+        startActivity(intent);
+    }
+
+    private void confirmDeleteTransaction(int position) {
+
+        if (position < 0 || position >= transactions.size()) {
+            return;
+        }
+
+        Transaction transaction = transactions.get(position);
+
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Delete Transaction")
+                .setMessage(
+                        "Are you sure you want to delete this "
+                                + transaction.getCategory()
+                                + " transaction?"
+                )
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Delete", (dialog, which) -> {
+
+                    transactions.remove(position);
+
+                    updateBudget();
+
+                    android.widget.Toast.makeText(
+                            this,
+                            "Transaction deleted successfully!",
+                            android.widget.Toast.LENGTH_SHORT
+                    ).show();
+                })
+                .show();
+    }
+
     private String getCategoryIcon(String category) {
 
         if (category == null) {
@@ -266,7 +339,6 @@ public class BudgetActivity extends AppCompatActivity {
         }
     }
 
-    // Rounded white transaction card
     private GradientDrawable createCardBackground() {
 
         GradientDrawable background = new GradientDrawable();
@@ -277,7 +349,6 @@ public class BudgetActivity extends AppCompatActivity {
         return background;
     }
 
-    // Soft lilac background for category icon
     private GradientDrawable createIconBackground() {
 
         GradientDrawable background = new GradientDrawable();
@@ -287,7 +358,6 @@ public class BudgetActivity extends AppCompatActivity {
         return background;
     }
 
-    // Convert dp to pixels
     private int dp(int value) {
         return (int) (value * getResources()
                 .getDisplayMetrics().density + 0.5f);

@@ -4,17 +4,77 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F5FF">
+    android:background="#FFFFFF">
 
+    <!-- Lavender Header -->
+    <LinearLayout
+        android:id="@+id/budgetHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#9274C8"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="22dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="‹"
+            android:textColor="#FFFFFF"
+            android:textSize="38sp"
+            android:contentDescription="Go back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="My Budget"
+                android:textColor="#FFFFFF"
+                android:textSize="27sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="A little care for your finances"
+                android:textColor="#F1EBFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_budget_icon"
+            android:gravity="center"
+            android:text="💜"
+            android:textSize="23sp" />
+
+    </LinearLayout>
+
+    <!-- Budget Content -->
     <ScrollView
         android:id="@+id/scrollBudget"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:fillViewport="true"
         android:clipToPadding="false"
-        android:paddingBottom="90dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:fillViewport="true"
+        android:paddingBottom="16dp"
+        app:layout_constraintTop_toBottomOf="@id/budgetHeader"
+        app:layout_constraintBottom_toTopOf="@id/fabAddTransaction"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -22,52 +82,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
-
-            <!-- Header -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="My Budget"
-                        android:textColor="#49356F"
-                        android:textSize="27sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
-                        android:text="A little care for your finances"
-                        android:textColor="#897BA5"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="58dp"
-                    android:layout_height="58dp"
-                    android:background="@drawable/bg_budget_icon"
-                    android:gravity="center"
-                    android:text="💜"
-                    android:textSize="27sp" />
-            </LinearLayout>
+            android:paddingStart="20dp"
+            android:paddingTop="22dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
 
             <!-- Month label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
                 android:background="@drawable/bg_month_chip"
                 android:paddingStart="16dp"
                 android:paddingTop="10dp"
@@ -78,7 +101,7 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Balance summary card -->
+            <!-- Balance Summary Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -91,11 +114,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:letterSpacing="0.08"
                     android:text="TOTAL BALANCE"
                     android:textColor="#725D96"
                     android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvBalance"
@@ -114,7 +137,7 @@
                     android:layout_marginBottom="17dp"
                     android:background="#E9DFFF" />
 
-                <!-- Income and expenses -->
+                <!-- Income and Expenses -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -179,7 +202,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Recent transactions heading -->
+            <!-- Recent Transactions Heading -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -204,7 +227,7 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Transaction list -->
+            <!-- Transaction List -->
             <LinearLayout
                 android:id="@+id/transactionList"
                 android:layout_width="match_parent"
@@ -226,18 +249,25 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Add transaction button -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+    <!-- Add Transaction Button -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/fabAddTransaction"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="22dp"
-        android:contentDescription="Add transaction"
-        android:src="@android:drawable/ic_menu_edit"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="18dp"
+        android:minHeight="54dp"
+        android:text="＋  Add Transaction"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold"
         app:backgroundTint="#9274C8"
-        app:tint="#FFFFFF"
-        app:elevation="8dp"
+        app:cornerRadius="18dp"
+        app:elevation="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
