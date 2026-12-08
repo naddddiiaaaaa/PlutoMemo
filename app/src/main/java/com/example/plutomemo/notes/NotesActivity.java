@@ -77,6 +77,12 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
         applyInsets();
         setupList();
         setupSearchAndFilters();
+        String dashboardQuery = getIntent().getStringExtra("searchQuery");
+        if (dashboardQuery != null && !dashboardQuery.trim().isEmpty()) {
+            EditText searchInput = findViewById(R.id.etSearch);
+            searchInput.setText(dashboardQuery);
+            searchInput.setSelection(searchInput.getText().length());
+        }
         setupNav();
         if (getIntent().getBooleanExtra("showPinned", false)) ((ChipGroup)findViewById(R.id.chipGroupFilter)).check(R.id.chipPinned);
 
@@ -102,7 +108,7 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
             if (e != null || snap == null) return;
             savedCategories.clear();
             Object raw = snap.get("noteCategories");
-            if (raw instanceof java.util.List<?>) for (Object value : (java.util.List<?>) raw)
+            if (raw instanceof List<?>) for (Object value : (List<?>) raw)
                 if (value instanceof String && !((String)value).trim().isEmpty()) savedCategories.add((String)value);
             rebuildCategoryFilters();
             refresh();
@@ -182,12 +188,12 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
         com.example.plutomemo.login.BottomNavigation.bind(this, 1, false);
     }
 
-    public java.util.List<String> categories() {
+    public List<String> categories() {
         java.util.Set<String> values = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         values.add(Note.CAT_STUDY); values.add(Note.CAT_PERSONAL);
         values.addAll(savedCategories);
         for (Note n : allNotes) if (n.getCategory() != null && !n.getCategory().trim().isEmpty()) values.add(n.getCategory());
-        return new java.util.ArrayList<>(values);
+        return new ArrayList<>(values);
     }
     private void showAddCategory() {
         EditText input = new EditText(this);
@@ -226,7 +232,7 @@ public class NotesActivity extends AppCompatActivity implements NoteEditorSheet.
     private void rebuildCategoryFilters() {
         ChipGroup group = findViewById(R.id.chipGroupFilter);
         String selected = customFilters.get(filterId);
-        for (Integer id : new java.util.ArrayList<>(customFilters.keySet())) {
+        for (Integer id : new ArrayList<>(customFilters.keySet())) {
             View old = group.findViewById(id); if (old != null) group.removeView(old);
         }
         customFilters.clear();

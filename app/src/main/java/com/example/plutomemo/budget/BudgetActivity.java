@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.ImageButton;
+import android.util.TypedValue;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,7 +26,7 @@ public class BudgetActivity extends AppCompatActivity {
     public static ArrayList<Transaction> transactions = new ArrayList<>();
 
     private TextView tvBalance, tvIncome, tvExpenses;
-    private TextView btnBack;
+    private ImageButton btnBack;
     private LinearLayout transactionList;
     private MaterialButton fabAddTransaction;
 
@@ -35,7 +37,7 @@ public class BudgetActivity extends AppCompatActivity {
         setContentView(R.layout.activity_budget);
         com.example.plutomemo.login.BottomNavigation.bind(this, 3, true);
 
-        btnBack = findViewById(R.id.btnBack);
+        btnBack = findViewById(R.id.backButton);
         btnBack.setOnClickListener(v -> finish());
 
         tvBalance = findViewById(R.id.tvBalance);
@@ -97,7 +99,7 @@ public class BudgetActivity extends AppCompatActivity {
 
             TextView emptyMessage = new TextView(this);
             emptyMessage.setText("No transactions yet");
-            emptyMessage.setTextColor(Color.rgb(163, 152, 184));
+            emptyMessage.setTextColor(themeColor(R.attr.plutoTextSecondary));
             emptyMessage.setTextSize(14);
             emptyMessage.setGravity(Gravity.CENTER);
             emptyMessage.setPadding(20, 40, 20, 40);
@@ -155,7 +157,7 @@ public class BudgetActivity extends AppCompatActivity {
 
             TextView categoryText = new TextView(this);
             categoryText.setText(transaction.getCategory());
-            categoryText.setTextColor(Color.rgb(73, 53, 111));
+            categoryText.setTextColor(themeColor(R.attr.plutoText));
             categoryText.setTextSize(15);
             categoryText.setTypeface(null, Typeface.BOLD);
 
@@ -168,13 +170,13 @@ public class BudgetActivity extends AppCompatActivity {
             }
 
             detailText.setText(description);
-            detailText.setTextColor(Color.rgb(137, 123, 165));
+            detailText.setTextColor(themeColor(R.attr.plutoTextSecondary));
             detailText.setTextSize(12);
             detailText.setMaxLines(1);
 
             TextView dateText = new TextView(this);
             dateText.setText(transaction.getDate());
-            dateText.setTextColor(Color.rgb(163, 152, 184));
+            dateText.setTextColor(themeColor(R.attr.plutoTextSecondary));
             dateText.setTextSize(11);
 
             LinearLayout.LayoutParams detailMargin =
@@ -344,9 +346,9 @@ public class BudgetActivity extends AppCompatActivity {
     private GradientDrawable createCardBackground() {
 
         GradientDrawable background = new GradientDrawable();
-        background.setColor(Color.WHITE);
+        background.setColor(themeColor(R.attr.plutoCard));
         background.setCornerRadius(dp(22));
-        background.setStroke(dp(1), Color.rgb(238, 231, 250));
+        background.setStroke(dp(1), themeColor(R.attr.plutoBorder));
 
         return background;
     }
@@ -354,10 +356,16 @@ public class BudgetActivity extends AppCompatActivity {
     private GradientDrawable createIconBackground() {
 
         GradientDrawable background = new GradientDrawable();
-        background.setColor(Color.rgb(245, 239, 255));
+        background.setColor(themeColor(R.attr.plutoAccent2));
         background.setCornerRadius(dp(18));
 
         return background;
+    }
+
+    private int themeColor(int attribute) {
+        TypedValue value = new TypedValue();
+        getTheme().resolveAttribute(attribute, value, true);
+        return value.data;
     }
 
     private int dp(int value) {

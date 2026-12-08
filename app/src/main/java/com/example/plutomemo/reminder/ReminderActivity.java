@@ -98,7 +98,7 @@ public class ReminderActivity extends AppCompatActivity {
         monthTitle = findViewById(R.id.reminderMonth);
         dateTitle = findViewById(R.id.reminderDate);
         status = findViewById(R.id.reminderStatus);
-        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.backButton).setOnClickListener(v -> finish());
         findViewById(R.id.reminderPrev).setOnClickListener(v -> changeMonth(-1));
         findViewById(R.id.reminderNext).setOnClickListener(v -> changeMonth(1));
         findViewById(R.id.reminderToday).setOnClickListener(v -> {

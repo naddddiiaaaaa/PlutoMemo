@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.view.inputmethod.EditorInfo;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -83,9 +84,25 @@ public class DashboardActivity extends AppCompatActivity {
 
         EditText searchBar = findViewById(R.id.dashboardSearch);
 
-        // Search is not implemented yet
-        searchBar.setFocusable(false);
-        searchBar.setOnClickListener(v -> comingSoon("Search"));
+        // Search notes from the dashboard
+        searchBar.setFocusable(true);
+        searchBar.setFocusableInTouchMode(true);
+        searchBar.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        searchBar.setOnEditorActionListener((view, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH
+                    || (event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == android.view.KeyEvent.ACTION_DOWN)) {
+                String query = searchBar.getText().toString().trim();
+                if (!query.isEmpty()) {
+                    Intent intent = new Intent(DashboardActivity.this, NotesActivity.class);
+                    intent.putExtra("searchQuery", query);
+                    startActivity(intent);
+                    searchBar.clearFocus();
+                    return true;
+                }
+            }
+            return false;
+        });
 
         // Open Notes
         notesButton.setOnClickListener(v ->
