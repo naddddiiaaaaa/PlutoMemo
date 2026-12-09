@@ -78,7 +78,7 @@ public class DashboardActivity extends AppCompatActivity {
         Button notesButton = findViewById(R.id.notesButton);
         Button financeButton = findViewById(R.id.financeButton);
         Button calendarButton = findViewById(R.id.calendarButton);
-        Button profileButton = findViewById(R.id.profileButton);
+        ImageButton profileButton = findViewById(R.id.profileButton);
 
         ImageButton settingsButton = findViewById(R.id.settingsButton);
 
@@ -419,6 +419,14 @@ public class DashboardActivity extends AppCompatActivity {
             goToLogin();
             return;
         }
+
+        // Load the user's profile photo
+        ProfilePhotoHelper.loadPhoto(
+                this,
+                db,
+                currentUser.getUid(),
+                findViewById(R.id.profileButton)
+        );
 
         db.collection("users")
                 .document(currentUser.getUid())
