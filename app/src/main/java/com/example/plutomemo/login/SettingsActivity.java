@@ -89,7 +89,7 @@ public class SettingsActivity extends AppCompatActivity {
     private void showAboutDialog() {
         new MaterialAlertDialogBuilder(this)
                 .setTitle("About PlutoMemo")
-                .setMessage("PlutoMemo v1.0\n\nA personal organisation and finance management app.\n\nCSC557 Mobile Programming - Group PLATO")
+                .setMessage("PlutoMemo v1.0\n\nA personal organisation and finance management app.\n\nCSC557 Mobile Programming - PLATO Studio")
                 .setPositiveButton("OK", null)
                 .show();
     }
