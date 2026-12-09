@@ -91,13 +91,19 @@
                     android:scaleType="centerInside"
                     android:padding="10dp"/>
 
-                <Button
+
+                <ImageButton
                     android:id="@+id/profileButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Profile"
-                    android:textColor="?attr/plutoPrimary"
-                    android:backgroundTint="?attr/plutoCard"/>
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:src="@drawable/ic_profile_placeholder"
+                    android:background="@drawable/bg_profile_photo"
+                    android:scaleType="centerCrop"
+                    android:clipToOutline="true"
+                    android:padding="0dp"
+                    android:contentDescription="Open profile"/>
+
 
             </LinearLayout>
 

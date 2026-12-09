@@ -13,6 +13,11 @@ import com.example.plutomemo.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import android.net.Uri;
+import android.widget.ImageView;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -23,6 +28,10 @@ public class ProfileActivity extends AppCompatActivity {
     private TextView profileEmail;
     private Button logoutButton;
     private String appliedTheme;
+    private ImageView profileImage;
+    private Button changePhotoButton;
+
+    private ActivityResultLauncher<String> imagePickerLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +47,22 @@ public class ProfileActivity extends AppCompatActivity {
         profileEmail = findViewById(R.id.profileEmail);
         logoutButton = findViewById(R.id.logoutButton);
         ImageButton backButton = findViewById(R.id.backButton);
+        profileImage = findViewById(R.id.profileImage);
+        changePhotoButton = findViewById(R.id.changePhotoButton);
+
+        // Open the phone's image picker
+        imagePickerLauncher = registerForActivityResult(
+                    new ActivityResultContracts.GetContent(),
+                    uri -> {
+                        if (uri != null) {
+                            uploadProfilePhoto(uri);
+                        }
+                    }
+            );
+
+        changePhotoButton.setOnClickListener(v ->
+                imagePickerLauncher.launch("image/*")
+        );
 
         backButton.setOnClickListener(v -> finish());
         logoutButton.setOnClickListener(v -> logoutUser());
@@ -62,6 +87,13 @@ public class ProfileActivity extends AppCompatActivity {
             return;
         }
 
+        ProfilePhotoHelper.loadPhoto(
+                this,
+                db,
+                currentUser.getUid(),
+                profileImage
+        );
+
         // Email comes from Firebase Authentication
         profileEmail.setText(currentUser.getEmail());
 
@@ -79,6 +111,82 @@ public class ProfileActivity extends AppCompatActivity {
                             "Unable to load profile. Check your internet connection.",
                             Toast.LENGTH_LONG).show();
                 });
+    }
+
+    private void uploadProfilePhoto(Uri imageUri) {
+
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+
+        if (currentUser == null) {
+            goToLogin();
+            return;
+        }
+
+        changePhotoButton.setEnabled(false);
+        changePhotoButton.setText("UPLOADING...");
+
+        new Thread(() -> {
+
+            try {
+
+                byte[] imageBytes = ProfilePhotoHelper.compressImage(
+                        getApplicationContext(), imageUri
+                );
+
+                runOnUiThread(() -> {
+
+                    ProfilePhotoHelper.savePhoto(
+                            db,
+                            currentUser.getUid(),
+                            imageBytes,
+
+                            () -> {
+                                profileImage.setImageURI(null);
+
+                                ProfilePhotoHelper.loadPhoto(
+                                        this, db,
+                                        currentUser.getUid(),
+                                        profileImage
+                                );
+
+                                changePhotoButton.setEnabled(true);
+                                changePhotoButton.setText("CHANGE PHOTO");
+
+                                Toast.makeText(
+                                        this,
+                                        "Profile photo updated!",
+                                        Toast.LENGTH_SHORT
+                                ).show();
+                            },
+
+                            error -> {
+                                changePhotoButton.setEnabled(true);
+                                changePhotoButton.setText("CHANGE PHOTO");
+
+                                Toast.makeText(
+                                        this,
+                                        "Unable to save photo: " + error.getMessage(),
+                                        Toast.LENGTH_LONG
+                                ).show();
+                            }
+                    );
+                });
+
+            } catch (Exception e) {
+
+                runOnUiThread(() -> {
+                    changePhotoButton.setEnabled(true);
+                    changePhotoButton.setText("CHANGE PHOTO");
+
+                    Toast.makeText(
+                            this,
+                            "Unable to process selected photo.",
+                            Toast.LENGTH_LONG
+                    ).show();
+                });
+            }
+
+        }).start();
     }
 
     private void logoutUser() {
