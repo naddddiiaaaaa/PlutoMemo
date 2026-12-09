@@ -46,8 +46,7 @@ public class SettingsActivity extends AppCompatActivity {
         accountCard.setOnClickListener(v ->
                 startActivity(new Intent(this, ProfileActivity.class)));
         notificationsCard.setOnClickListener(v ->
-                Toast.makeText(this, "Notification settings coming soon!",
-                        Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, NotificationPreferencesActivity.class)));
         aboutCard.setOnClickListener(v -> showAboutDialog());
 
         // 1) Tick the saved theme FIRST (no listener yet, so no accidental save / toast)

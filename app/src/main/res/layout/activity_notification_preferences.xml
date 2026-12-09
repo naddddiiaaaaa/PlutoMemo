@@ -1,0 +1,31 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/notificationPrefsRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/plutoBackground" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="20dp">
+            <ImageButton android:id="@+id/backButton" android:layout_width="45dp" android:layout_height="45dp" android:src="@drawable/ic_back" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Back to settings" android:tint="?attr/plutoPrimary" android:padding="10dp" android:scaleType="centerInside"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="Notification Preferences" android:textSize="23sp" android:textStyle="bold" android:textColor="?attr/plutoText"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="REMINDER NOTIFICATIONS" android:textSize="13sp" android:textColor="?attr/plutoTextSecondary"/>
+        <LinearLayout android:id="@+id/reminderPreferencesCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_card">
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/reminderAlertsSwitch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Reminder alerts" android:textColor="?attr/plutoText" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Receive notifications for upcoming events." android:textSize="13sp" android:textColor="?attr/plutoTextSecondary"/>
+            <View android:layout_width="match_parent" android:layout_height="16dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Default reminder alert" android:textSize="16sp" android:textColor="?attr/plutoText" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Used when creating new events." android:textSize="13sp" android:textColor="?attr/plutoTextSecondary"/>
+            <Spinner android:id="@+id/defaultReminderAlert" android:layout_width="match_parent" android:layout_height="48dp"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DEVICE SETTINGS" android:textSize="13sp" android:textColor="?attr/plutoTextSecondary"/>
+        <LinearLayout android:id="@+id/notificationSoundCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_card">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sound &amp; vibration" android:textSize="16sp" android:textColor="?attr/plutoText" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Choose a sound or vibration in Android settings." android:textSize="13sp" android:textColor="?attr/plutoTextSecondary"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/notificationPermissionCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_card">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notification permission" android:textSize="16sp" android:textColor="?attr/plutoText" android:textStyle="bold"/>
+            <TextView android:id="@+id/notificationPermissionStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Checking permission..." android:textSize="13sp" android:textColor="?attr/plutoTextSecondary"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/alarmPermissionCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_card">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Alarms &amp; reminders" android:textSize="16sp" android:textColor="?attr/plutoText" android:textStyle="bold"/>
+            <TextView android:id="@+id/alarmPermissionStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Checking permission..." android:textSize="13sp" android:textColor="?attr/plutoTextSecondary"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/testNotificationButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Send Test Notification" android:backgroundTint="?attr/plutoPrimary" android:textColor="?attr/plutoCard"/>
+    </LinearLayout>
+</ScrollView>

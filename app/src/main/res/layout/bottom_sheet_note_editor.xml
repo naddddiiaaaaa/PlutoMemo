@@ -17,7 +17,7 @@
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="center_vertical" android:orientation="horizontal">
             <com.google.android.material.button.MaterialButton android:id="@+id/btnDelete" style="?attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="56dp" android:text="Delete" android:textColor="@color/note_danger" android:visibility="gone"/>
-            <com.google.android.material.button.MaterialButton android:id="@+id/btnSave" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="Save note" android:textSize="16sp" android:textStyle="bold" app:backgroundTint="?attr/plutoPrimary" app:cornerRadius="18dp"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnSave" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="Save Note" android:textColor="#FFFFFF" android:gravity="center" android:textAllCaps="false" android:textSize="16sp" android:textStyle="bold" app:backgroundTint="?attr/plutoPrimary" app:cornerRadius="18dp"/>
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

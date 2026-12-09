@@ -14,7 +14,37 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 public class ReminderAlertReceiver extends BroadcastReceiver {
-    private static final String CHANNEL = "pluto_reminder_alerts";
+    public static final String CHANNEL = "pluto_reminder_alerts";
+    public static void ensureChannel(Context c) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager nm = c.getSystemService(NotificationManager.class);
+            if (nm.getNotificationChannel(CHANNEL) == null) {
+                NotificationChannel channel = new NotificationChannel(CHANNEL, "Reminder alerts", NotificationManager.IMPORTANCE_HIGH);
+                channel.enableVibration(true);
+                nm.createNotificationChannel(channel);
+            }
+        }
+    }
+    public static boolean showNotification(Context c, String id, String title) {
+        if (!com.example.plutomemo.login.NotificationPreferencesActivity.alertsEnabled(c)) return false;
+        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) return false;
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (!nm.areNotificationsEnabled()) return false;
+        ensureChannel(c);
+        if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL).getImportance() == NotificationManager.IMPORTANCE_NONE) return false;
+        Intent open = new Intent(c, ReminderActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent tap = PendingIntent.getActivity(c,0,open,PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        NotificationCompat.Builder notification = new NotificationCompat.Builder(c,CHANNEL)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("PlutoMemo Reminder")
+                .setContentText(title)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .setAutoCancel(true).setContentIntent(tap);
+        if (Build.VERSION.SDK_INT < 26) notification.setDefaults(android.app.Notification.DEFAULT_SOUND | android.app.Notification.DEFAULT_VIBRATE);
+        nm.notify(id,1,notification.build());
+        return true;
+    }
     private static Intent alarmIntent(Context c, String uid, String id) {
         return new Intent(c, ReminderAlertReceiver.class)
                 .setData(Uri.parse("plutomemo://reminders/" + Uri.encode(uid) + "/" + Uri.encode(id)))
@@ -40,18 +70,6 @@ public class ReminderAlertReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent intent) {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null || !user.getUid().equals(intent.getStringExtra("uid"))) return;
-        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
-        NotificationManager nm = c.getSystemService(NotificationManager.class);
-        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(new NotificationChannel(CHANNEL,"Reminder alerts",NotificationManager.IMPORTANCE_HIGH));
-        Intent open = new Intent(c, ReminderActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent tap = PendingIntent.getActivity(c,0,open,PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        NotificationCompat.Builder notification = new NotificationCompat.Builder(c,CHANNEL)
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
-                .setContentTitle("PlutoMemo Reminder")
-                .setContentText(intent.getStringExtra("title"))
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-                .setAutoCancel(true).setContentIntent(tap);
-        nm.notify(intent.getStringExtra("id"),1,notification.build());
+        showNotification(c, intent.getStringExtra("id"), intent.getStringExtra("title"));
     }
 }
