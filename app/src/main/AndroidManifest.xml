@@ -4,7 +4,11 @@
         android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission
         android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission
+        android:name="android.permission.INTERNET"/>
+    <uses-permission
+        android:name="android.permission.VIBRATE"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -14,9 +18,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PlutoMemo">
+
         <activity
             android:name=".notes.FullNoteActivity"
-            android:exported="false" />
+            android:exported="false"/>
         <activity
             android:name=".budget.AddTransactionActivity"
             android:exported="false"/>
@@ -28,8 +33,10 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action
+                    android:name="android.intent.action.MAIN"/>
+                <category
+                    android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
         <activity
@@ -43,6 +50,9 @@
             android:exported="false"/>
         <activity
             android:name=".login.ProfileActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".login.NotificationPreferencesActivity"
             android:exported="false"/>
         <activity
             android:name=".login.SettingsActivity"

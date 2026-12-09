@@ -30,7 +30,7 @@ public class ReminderActivity extends AppCompatActivity {
     private static final String[] ALERT_LABELS = {"No reminder", "On time", "5 minutes before", "30 minutes before", "1 hour before", "1 day before"};
     private static final int[] ALERT_MINUTES = {-1, 0, 5, 30, 60, 1440};
     private int alertIndex(DocumentSnapshot e) {
-        if (e == null) return 1;
+        if (e == null) return com.example.plutomemo.login.NotificationPreferencesActivity.defaultAlertIndex(this);
         Long value = e.getLong("alertMinutes");
         if (value != null) for (int i=0;i<ALERT_MINUTES.length;i++) if (value == ALERT_MINUTES[i]) return i;
         return 0;
