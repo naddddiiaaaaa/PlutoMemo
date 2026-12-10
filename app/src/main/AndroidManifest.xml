@@ -29,6 +29,9 @@
             android:name=".budget.BudgetActivity"
             android:exported="false"/>
         <activity
+            android:name=".budget.ExpenseBreakdownActivity"
+            android:exported="false" />
+        <activity
             android:name=".login.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
@@ -67,5 +70,8 @@
         <receiver
             android:name=".reminder.ReminderAlertReceiver"
             android:exported="false"/>
+        <activity
+            android:name=".calendar.CalendarActivity"
+            android:exported="false" />
     </application>
 </manifest>

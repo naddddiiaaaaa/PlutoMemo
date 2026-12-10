@@ -8,6 +8,9 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.SharedPreferences;
+import java.util.Random;
+
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -16,6 +19,7 @@ import com.example.plutomemo.budget.BudgetActivity;
 import com.example.plutomemo.budget.Transaction;
 import com.example.plutomemo.notes.NotesActivity;
 import com.example.plutomemo.reminder.ReminderActivity;
+import com.example.plutomemo.calendar.CalendarActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -28,6 +32,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import com.example.plutomemo.calendar.CalendarActivity;
 
 public class DashboardActivity extends AppCompatActivity {
 
@@ -39,6 +44,10 @@ public class DashboardActivity extends AppCompatActivity {
 
     private String appliedTheme;
 
+    private TextView todayQuote;
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -49,6 +58,10 @@ public class DashboardActivity extends AppCompatActivity {
         appliedTheme = ThemeManager.getSaved(this);
 
         setContentView(R.layout.activity_dashboard);
+
+        // Today's inspirational quote
+        todayQuote = findViewById(R.id.todayQuote);
+        displayRandomQuote();
 
         BottomNavigation.bind(this, 0, true);
 
@@ -78,29 +91,51 @@ public class DashboardActivity extends AppCompatActivity {
         Button notesButton = findViewById(R.id.notesButton);
         Button financeButton = findViewById(R.id.financeButton);
         Button calendarButton = findViewById(R.id.calendarButton);
-        ImageButton profileButton = findViewById(R.id.profileButton);
 
+        ImageButton calendarHeaderButton =
+                findViewById(R.id.calendarHeaderButton);
+
+        ImageButton profileButton = findViewById(R.id.profileButton);
         ImageButton settingsButton = findViewById(R.id.settingsButton);
 
         EditText searchBar = findViewById(R.id.dashboardSearch);
+
+        calendarHeaderButton.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    DashboardActivity.this,
+                    CalendarActivity.class
+            );
+
+            startActivity(intent);
+        });
 
         // Search notes from the dashboard
         searchBar.setFocusable(true);
         searchBar.setFocusableInTouchMode(true);
         searchBar.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+
         searchBar.setOnEditorActionListener((view, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH
-                    || (event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
+                    || (event != null
+                    && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
                     && event.getAction() == android.view.KeyEvent.ACTION_DOWN)) {
+
                 String query = searchBar.getText().toString().trim();
+
                 if (!query.isEmpty()) {
-                    Intent intent = new Intent(DashboardActivity.this, NotesActivity.class);
+                    Intent intent = new Intent(
+                            DashboardActivity.this,
+                            NotesActivity.class
+                    );
+
                     intent.putExtra("searchQuery", query);
                     startActivity(intent);
                     searchBar.clearFocus();
+
                     return true;
                 }
             }
+
             return false;
         });
 
@@ -139,6 +174,7 @@ public class DashboardActivity extends AppCompatActivity {
                 )
         );
     }
+
 
     @Override
     protected void onResume() {
@@ -467,6 +503,58 @@ public class DashboardActivity extends AppCompatActivity {
                 Toast.LENGTH_SHORT
         ).show();
     }
+
+
+    private void displayRandomQuote() {
+
+        String[] quotes = {
+                "Small steps are still progress. Keep going.",
+                "You are allowed to grow at your own pace.",
+                "Beautiful things take time. Be patient with yourself.",
+                "Give yourself the same kindness you give to others.",
+                "You do not have to bloom in every season.",
+                "Your future is built by the little things you do today.",
+                "Believe in the person you are becoming.",
+                "Even the smallest progress is worth celebrating.",
+                "Be proud of how far you have come.",
+                "A gentle reminder: you are doing better than you think.",
+                "Take your time. There is no race to becoming yourself.",
+                "One day, all your little efforts will make sense.",
+                "You deserve the same love you give so freely.",
+                "Keep choosing yourself, even on difficult days.",
+                "Let today be another chance to begin again.",
+                "You are growing through what you are going through.",
+                "Your pace is valid. Your journey is yours.",
+                "Make room for the things that make your heart happy.",
+                "Trust the timing of your own journey.",
+                "You are capable of more than you realise.",
+                "Rest when you need to. You are not falling behind.",
+                "A little progress each day adds up to beautiful results.",
+                "Do not forget to appreciate the life you are building.",
+                "You can start again as many times as you need.",
+                "There is beauty in becoming."
+        };
+
+        SharedPreferences preferences =
+                getSharedPreferences("PlutoMemoQuotes", MODE_PRIVATE);
+
+        int previousIndex = preferences.getInt("lastQuoteIndex", -1);
+
+        Random random = new Random();
+
+        int newIndex;
+
+        do {
+            newIndex = random.nextInt(quotes.length);
+        } while (quotes.length > 1 && newIndex == previousIndex);
+
+        todayQuote.setText("\"" + quotes[newIndex] + "\"");
+
+        preferences.edit()
+                .putInt("lastQuoteIndex", newIndex)
+                .apply();
+    }
+
 
     private void goToLogin() {
 
