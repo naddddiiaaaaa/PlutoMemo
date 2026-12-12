@@ -4,64 +4,59 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/plutoBackground"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="32dp">
 
+        <!-- Top bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <ImageButton
                 android:id="@+id/backButton"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:src="@drawable/ic_back"
                 android:tint="?attr/plutoPrimary"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Back to dashboard"
-                android:padding="10dp"
+                android:padding="12dp"
                 android:scaleType="centerInside"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="My Profile"
-                android:textSize="28sp"
+                android:layout_marginStart="8dp"
+                android:text="Edit Profile"
+                android:textSize="22sp"
                 android:textStyle="bold"
                 android:textColor="?attr/plutoPrimary"/>
         </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Your account information"
-            android:textSize="14sp"
-            android:textColor="?attr/plutoTextSecondary"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="30dp"/>
-
-
-
-        <!-- Profile Photo -->
+        <!-- Avatar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:layout_marginBottom="30dp">
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="120dp"
-                android:layout_height="120dp">
+                android:layout_width="128dp"
+                android:layout_height="128dp">
 
                 <ImageView
                     android:id="@+id/profileImage"
@@ -75,91 +70,110 @@
 
                 <ImageButton
                     android:id="@+id/changePhotoButton"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="bottom|end"
                     android:src="@drawable/ic_camera"
                     android:background="@drawable/bg_profile_photo"
                     android:backgroundTint="?attr/plutoPrimary"
-                    android:padding="9dp"
+                    android:padding="10dp"
                     android:scaleType="centerInside"
                     android:contentDescription="Change profile photo"
                     android:elevation="4dp"/>
-
             </FrameLayout>
 
             <Button
                 android:id="@+id/removePhotoButton"
+                style="?android:attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="4dp"
+                android:minHeight="0dp"
                 android:text="Remove Photo"
+                android:textAllCaps="false"
                 android:textSize="13sp"
-                android:textColor="?attr/plutoPrimary"
-                android:backgroundTint="?attr/plutoBackground"
-                android:layout_marginTop="8dp"
+                android:textColor="?attr/plutoTextSecondary"
                 android:visibility="gone"/>
-
         </LinearLayout>
 
-
-
+        <!-- Username (editable) -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Username"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="?attr/plutoPrimary"/>
 
-        <TextView
+        <EditText
             android:id="@+id/profileUsername"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="18dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="center_vertical"
+            android:hint="Your username"
             android:text="Loading..."
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textColor="?attr/plutoText"
-            android:padding="15dp"
+            android:textColorHint="?attr/plutoTextSecondary"
             android:background="@drawable/bg_card"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="20dp"/>
+            android:inputType="textPersonName|textNoSuggestions"
+            android:imeOptions="actionNext"
+            android:maxLines="1"
+            android:maxLength="30"/>
 
+        <!-- Email (read-only: changing it needs re-authentication) -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Email Address"
-            android:textSize="14sp"
+            android:text="Email address"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="?attr/plutoPrimary"/>
 
         <TextView
             android:id="@+id/profileEmail"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="center_vertical"
             android:text="Loading..."
-            android:textSize="18sp"
-            android:textColor="?attr/plutoText"
-            android:padding="15dp"
+            android:textSize="16sp"
+            android:textColor="?attr/plutoTextSecondary"
             android:background="@drawable/bg_card"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="35dp"/>
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:alpha="0.8"/>
 
-
-        <!-- User Bio -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="My Bio"
-            android:textSize="14sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="18dp"
+            android:text="Email is tied to your login and can't be edited here."
+            android:textSize="12sp"
+            android:textColor="?attr/plutoTextSecondary"/>
+
+        <!-- Bio (editable) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="About me"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="?attr/plutoPrimary"/>
 
         <EditText
             android:id="@+id/profileBio"
             android:layout_width="match_parent"
-            android:layout_height="110dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="12dp"
-            android:padding="15dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="6dp"
+            android:padding="16dp"
             android:gravity="top|start"
             android:hint="Tell us a little about yourself..."
             android:textSize="15sp"
@@ -169,27 +183,34 @@
             android:inputType="textMultiLine|textCapSentences"
             android:maxLength="200"/>
 
+        <!-- One primary action for all edits (id kept to avoid Java changes) -->
         <Button
             android:id="@+id/saveBioButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="SAVE BIO"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:text="SAVE CHANGES"
             android:textSize="14sp"
+            android:textStyle="bold"
             android:textColor="@color/pluto_white"
-            android:backgroundTint="?attr/plutoPrimary"
-            android:layout_marginBottom="30dp"/>
+            android:backgroundTint="?attr/plutoPrimary"/>
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="24dp"/>
 
         <Button
             android:id="@+id/logoutButton"
+            style="?android:attr/borderlessButtonStyle"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="LOG OUT"
+            android:layout_height="52dp"
+            android:text="Log out"
+            android:textAllCaps="false"
             android:textSize="16sp"
-            android:textColor="@color/pluto_white"
-            android:padding="14dp"
-            android:backgroundTint="?attr/plutoPrimary"/>
+            android:textStyle="bold"
+            android:textColor="#D32F2F"/>
 
     </LinearLayout>
-
 </ScrollView>

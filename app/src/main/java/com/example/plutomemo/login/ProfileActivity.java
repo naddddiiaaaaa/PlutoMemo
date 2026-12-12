@@ -306,43 +306,38 @@ public class ProfileActivity extends AppCompatActivity {
 
     // Save bio to Firestore
     private void saveUserBio() {
-
         FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser == null) { goToLogin(); return; }
 
-        if (currentUser == null) {
-            goToLogin();
+        String username = profileUsername.getText().toString().trim();
+        String bio = profileBio.getText().toString().trim();
+
+        if (username.isEmpty()) {
+            profileUsername.setError("Username can't be empty");
+            profileUsername.requestFocus();
             return;
         }
-
-        String bio = profileBio.getText().toString().trim();
 
         saveBioButton.setEnabled(false);
         saveBioButton.setText("SAVING...");
 
+        java.util.Map<String, Object> updates = new java.util.HashMap<>();
+        updates.put("username", username);
+        updates.put("bio", bio);
+
         db.collection("users")
                 .document(currentUser.getUid())
-                .update("bio", bio)
+                .update(updates)
                 .addOnSuccessListener(unused -> {
-
                     saveBioButton.setEnabled(true);
-                    saveBioButton.setText("SAVE BIO");
-
-                    Toast.makeText(
-                            this,
-                            "Bio updated successfully!",
-                            Toast.LENGTH_SHORT
-                    ).show();
+                    saveBioButton.setText("SAVE CHANGES");
+                    Toast.makeText(this, "Profile updated!", Toast.LENGTH_SHORT).show();
                 })
                 .addOnFailureListener(error -> {
-
                     saveBioButton.setEnabled(true);
-                    saveBioButton.setText("SAVE BIO");
-
-                    Toast.makeText(
-                            this,
-                            "Unable to save bio: " + error.getMessage(),
-                            Toast.LENGTH_LONG
-                    ).show();
+                    saveBioButton.setText("SAVE CHANGES");
+                    Toast.makeText(this, "Unable to save: " + error.getMessage(),
+                            Toast.LENGTH_LONG).show();
                 });
     }
 
