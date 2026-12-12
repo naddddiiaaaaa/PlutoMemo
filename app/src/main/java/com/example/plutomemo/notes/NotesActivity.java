@@ -30,7 +30,7 @@ import com.example.plutomemo.R;
 import com.example.plutomemo.login.LoginActivity;
 import com.example.plutomemo.login.ThemeManager;
 import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -139,6 +139,8 @@ public class NotesActivity extends AppCompatActivity
 
         setupSearchAndFilters();
 
+        findViewById(R.id.tvNotesSubtitle).setOnClickListener(v ->
+                ListExtras.menu(this, allNotes, notesRef, this::refresh));
 
         // RECEIVE SEARCH QUERY FROM DASHBOARD
 
@@ -173,18 +175,20 @@ public class NotesActivity extends AppCompatActivity
 
         // ADD NOTE BUTTON
 
-        ExtendedFloatingActionButton fab =
+        FloatingActionButton fab =
                 findViewById(R.id.fabAddNote);
 
-        fab.setOnClickListener(v ->
+        fab.setOnClickListener(v -> {
+            com.google.firebase.firestore.DocumentReference doc = notesRef.document();
+            Note n = new Note();
+            n.setId(doc.getId());
+            n.setTitle("");
+            n.setContent("");
+            n.setCreatedAt(new Date());
+            n.setUpdatedAt(new Date());
 
-                NoteEditorSheet.newInstance(null)
-                        .show(
-                                getSupportFragmentManager(),
-                                "editor"
-                        )
-        );
-
+            startActivity(new Intent(this, FullNoteActivity.class).putExtra("note", n));
+        });
 
         // HIDE FAB WHEN SCROLLING DOWN
 
@@ -309,7 +313,7 @@ public class NotesActivity extends AppCompatActivity
 
         rv.setLayoutManager(
                 new StaggeredGridLayoutManager(
-                        2,
+                        1,
                         StaggeredGridLayoutManager.VERTICAL
                 )
         );
@@ -906,13 +910,13 @@ public class NotesActivity extends AppCompatActivity
             float density =
                     getResources().getDisplayMetrics().density;
 
+
             chip.setChipCornerRadius(18 * density);
-
-            chip.setChipMinHeight(36 * density);
-
+            chip.setChipMinHeight(34 * density);
             chip.setChipStrokeWidth(0f);
+            chip.setTextSize(12f);
+            chip.setEnsureMinTouchTargetSize(false);
 
-            chip.setTextSize(13f);
 
             chip.setChipBackgroundColor(
                     androidx.appcompat.content.res.AppCompatResources
@@ -1078,8 +1082,8 @@ public class NotesActivity extends AppCompatActivity
             return db.compareTo(da);
         });
 
-
-        adapter.submitList(shown);
+        ListExtras.sort(shown);
+        adapter.submitList(shown, adapter::notifyDataSetChanged);
 
 
         // NOTES COUNT
@@ -1091,7 +1095,7 @@ public class NotesActivity extends AppCompatActivity
                         : " notes")
                         + "  •  "
                         + pinnedCount
-                        + " pinned"
+                        + " pinned  •  Options ▾"
         );
 
 

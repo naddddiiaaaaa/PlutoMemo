@@ -33,7 +33,13 @@ public class NotesAdapter extends ListAdapter<Note, NotesAdapter.VH> {
         super(DIFF);
         this.listener = listener;
     }
-
+    private static String group(Note n) {
+        if (n.isPinned()) return "Pinned";
+        Date d = n.getUpdatedAt() != null ? n.getUpdatedAt() : new Date(0);
+        if (android.text.format.DateUtils.isToday(d.getTime())) return "Today";
+        long days = (System.currentTimeMillis() - d.getTime()) / 86400000L;
+        return days < 7 ? "Previous 7 Days" : days < 30 ? "Previous 30 Days" : "Older";
+    }
     private static final DiffUtil.ItemCallback<Note> DIFF = new DiffUtil.ItemCallback<Note>() {
         @Override
         public boolean areItemsTheSame(@NonNull Note a, @NonNull Note b) {
@@ -61,11 +67,11 @@ public class NotesAdapter extends ListAdapter<Note, NotesAdapter.VH> {
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         Note n = getItem(position);
-        try {
-            h.card.setCardBackgroundColor(Color.parseColor(n.getColor()));
-        } catch (Exception e) {
-            h.card.setCardBackgroundColor(Color.parseColor(Note.PALETTE[0]));
-        }
+        TextView header = h.itemView.findViewById(R.id.tvNoteHeader);
+        String group = group(n);
+        header.setText(group);
+        header.setVisibility(ListExtras.sortMode == 0
+                && (position == 0 || !group.equals(group(getItem(position - 1)))) ? View.VISIBLE : View.GONE);
         h.title.setText(n.getTitle());
         h.content.setText(n.getContent());
         h.content.setVisibility(n.getContent() == null || n.getContent().isEmpty() ? View.GONE : View.VISIBLE);
@@ -75,6 +81,9 @@ public class NotesAdapter extends ListAdapter<Note, NotesAdapter.VH> {
         h.date.setText(d == null ? "" : fmt.format(d));
         h.itemView.setOnClickListener(v -> listener.onClick(n));
         h.itemView.setOnLongClickListener(v -> { listener.onLongClick(n); return true; });
+        h.card.setCardBackgroundColor(android.graphics.Color.parseColor(n.getColor()));
+        for (TextView t : new TextView[]{h.title, h.content, h.date, h.category})
+            t.setTextColor(0xFF2D2A3A);
     }
 
     static class VH extends RecyclerView.ViewHolder {

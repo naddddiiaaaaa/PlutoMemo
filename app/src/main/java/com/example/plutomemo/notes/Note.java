@@ -1,7 +1,6 @@
 package com.example.plutomemo.notes;
 
 import com.google.firebase.firestore.DocumentId;
-
 import java.io.Serializable;
 import java.util.Date;
 
@@ -23,6 +22,10 @@ public class Note implements Serializable {
     private boolean pinned;
     private Date createdAt;
     private Date updatedAt;
+    private java.util.List<String> formats;
+
+    public java.util.List<String> getFormats() { return formats; }
+    public void setFormats(java.util.List<String> formats) { this.formats = formats; }
 
     public Note() { } // required by Firestore
 

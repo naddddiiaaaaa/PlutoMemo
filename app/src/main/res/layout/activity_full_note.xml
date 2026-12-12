@@ -2,128 +2,205 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fullNoteRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
-    android:padding="20dp">
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp"
+    android:background="?attr/plutoBackground">
+
+    <!-- Top toolbar -->
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnFullNoteBack"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:text="  Back"
-        android:textAllCaps="false"
-        android:textSize="15sp"
-        app:icon="@drawable/ic_back"
-        app:iconGravity="textStart"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="0dp"
+        android:padding="0dp"
+        android:text="‹"
+        android:textSize="25sp"
+        app:cornerRadius="23dp"
+        app:backgroundTint="?attr/plutoPrimary"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/tvFullNotePin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="📌 Pinned"
-        android:textSize="13sp"
-        android:visibility="gone"
+        android:layout_marginStart="12dp"
+        android:text="My Note"
+        android:textColor="?attr/plutoText"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/btnFullNoteBack"
+        app:layout_constraintTop_toTopOf="@id/btnFullNoteBack"
+        app:layout_constraintBottom_toBottomOf="@id/btnFullNoteBack" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnFullNoteSave"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="0dp"
+        android:padding="0dp"
+        android:text="✓"
+        android:textSize="19sp"
+        app:cornerRadius="23dp"
+        app:backgroundTint="?attr/plutoPrimary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Note content -->
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/fullNoteCard"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="18dp"
-        android:layout_marginBottom="18dp"
-        app:cardCornerRadius="22dp"
-        app:cardElevation="1dp"
-        app:strokeColor="#18000000"
-        app:strokeWidth="1dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="10dp"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
         app:layout_constraintTop_toBottomOf="@id/btnFullNoteBack"
-        app:layout_constraintBottom_toTopOf="@id/btnFullNoteSave"
+        app:layout_constraintBottom_toTopOf="@id/noteToolsScroll"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:fillViewport="true">
+            android:fillViewport="true"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:paddingStart="5dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="5dp"
+                android:paddingBottom="18dp">
 
-                <TextView
-                    android:id="@+id/tvFullNoteCategory"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#555555"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/tvFullNoteTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:background="@null"
-                    android:hint="Note title"
-                    android:inputType="textCapSentences"
-                    android:textColor="#242424"
-                    android:textColorHint="#888888"
-                    android:textSize="25sp"
-                    android:textStyle="bold" />
+                <!-- Date -->
 
                 <TextView
                     android:id="@+id/tvFullNoteDate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
-                    android:textColor="#666666"
-                    android:textSize="12sp" />
+                    android:gravity="start"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="13dp"
+                    android:textColor="?attr/plutoTextSecondary"
+                    android:textSize="11sp" />
 
-                <View
+                <!-- Category and colour -->
+
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="20dp"
-                    android:background="#33000000" />
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvFullNoteCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:textSize="12sp"
+                        android:textColor="?attr/plutoText" />
+
+                    <TextView
+                        android:id="@+id/tvFullNoteColor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="8dp"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:textSize="12sp"
+                        android:text="Colour ▾" />
+
+                    <TextView
+                        android:id="@+id/tvFullNotePin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="4dp"
+                        android:text="📌 Pinned"
+                        android:textColor="?attr/plutoTextSecondary"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <!-- Title -->
+
+                <EditText
+                    android:id="@+id/tvFullNoteTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="21dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Title"
+                    android:inputType="textCapSentences"
+                    android:padding="0dp"
+                    android:textColor="?attr/plutoText"
+                    android:textColorHint="?attr/plutoTextSecondary"
+                    android:textSize="27sp"
+                    android:textStyle="bold" />
+
+                <!-- Note body -->
 
                 <EditText
                     android:id="@+id/tvFullNoteContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:gravity="top|start"
-                    android:hint="Write your note here..."
+                    android:layout_marginTop="12dp"
+                    android:background="@android:color/transparent"
+                    android:gravity="top"
+                    android:hint="Start writing your thoughts..."
                     android:inputType="textCapSentences|textMultiLine"
-                    android:minHeight="350dp"
-                    android:lineSpacingExtra="6dp"
+                    android:minHeight="400dp"
                     android:padding="0dp"
-                    android:scrollbars="vertical"
-                    android:textColor="#292929"
-                    android:textColorHint="#888888"
-                    android:textSize="16sp" />
+                    android:textColor="?attr/plutoText"
+                    android:textColorHint="?attr/plutoTextSecondary"
+                    android:textSize="16sp"
+                    android:lineSpacingExtra="4dp" />
 
             </LinearLayout>
+
         </ScrollView>
 
     </com.google.android.material.card.MaterialCardView>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnFullNoteSave"
+    <!-- Existing formatting toolbar -->
+
+    <HorizontalScrollView
+        android:id="@+id/noteToolsScroll"
         android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:text="Save"
-        android:textAllCaps="false"
-        android:textSize="16sp"
-        app:cornerRadius="16dp"
-        app:icon="@drawable/ic_note"
-        app:iconGravity="textStart"
+        android:layout_height="48dp"
+        android:fillViewport="false"
+        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/noteTools"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" />
+
+    </HorizontalScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -2,202 +2,285 @@
 package com.example.plutomemo.notes;
 
 import android.graphics.Color;
-import android.os.Bundle;
+import android.graphics.drawable.GradientDrawable;
+import android.util.TypedValue;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.plutomemo.R;
 import com.example.plutomemo.login.ThemeManager;
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import java.util.List;
 
 public class FullNoteActivity extends AppCompatActivity {
 
     private Note note;
-
-    private EditText title;
-    private EditText content;
-    private TextView date;
-
-    private MaterialButton save;
-    private MaterialButton back;
-
-    private boolean isSaving = false;
+    private android.widget.EditText title, content;
+    private TextView category, colour;
+    private NoteTools tools;
+    private String original;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-
+    protected void onCreate(android.os.Bundle state) {
         ThemeManager.apply(this);
-        super.onCreate(savedInstanceState);
+        super.onCreate(state);
         setContentView(R.layout.activity_full_note);
 
         note = (Note) getIntent().getSerializableExtra("note");
 
-        if (note == null) {
+        if (note == null ||
+                FirebaseAuth.getInstance().getCurrentUser() == null) {
             finish();
             return;
         }
 
-        MaterialCardView noteCard = findViewById(R.id.fullNoteCard);
-
         title = findViewById(R.id.tvFullNoteTitle);
         content = findViewById(R.id.tvFullNoteContent);
-        TextView category = findViewById(R.id.tvFullNoteCategory);
-        date = findViewById(R.id.tvFullNoteDate);
-        TextView pin = findViewById(R.id.tvFullNotePin);
+        category = findViewById(R.id.tvFullNoteCategory);
+        colour = findViewById(R.id.tvFullNoteColor);
 
-        back = findViewById(R.id.btnFullNoteBack);
-        save = findViewById(R.id.btnFullNoteSave);
+        title.setText(note.getTitle());
+        content.setText(note.getContent());
 
-        // NOTE COLOUR
-        try {
-            noteCard.setCardBackgroundColor(
-                    Color.parseColor(note.getColor())
-            );
-        } catch (Exception e) {
-            noteCard.setCardBackgroundColor(
-                    Color.parseColor(Note.PALETTE[0])
-            );
-        }
+        ((TextView) findViewById(R.id.tvFullNoteDate))
+                .setText(java.text.DateFormat.getDateTimeInstance()
+                        .format(note.getUpdatedAt() == null
+                                ? new Date()
+                                : note.getUpdatedAt()));
 
-        // NOTE TITLE
-        title.setText(
-                note.getTitle() == null ? "" : note.getTitle()
-        );
+        findViewById(R.id.tvFullNotePin)
+                .setVisibility(note.isPinned()
+                        ? View.VISIBLE
+                        : View.GONE);
 
-        // NOTE CONTENT
-        content.setText(
-                note.getContent() == null ? "" : note.getContent()
-        );
+        tools = new NoteTools(this, title, content, note);
 
-        // CATEGORY
-        String cat = note.getCategory() == null
-                ? "" : note.getCategory();
+        new NoteExtras(this, note);
+        new NiceBar(this);
 
-        category.setText(
-                Note.CAT_STUDY.equals(cat) ? "📚 Study"
-                        : Note.CAT_PERSONAL.equals(cat) ? "🌿 Personal"
-                          : cat
-        );
+        showChips();
 
-        // DATE
-        updateDate();
+        category.setOnClickListener(v -> pickCategory());
+        colour.setOnClickListener(v -> pickColour());
 
-        // PIN
-        pin.setVisibility(
-                note.isPinned() ? View.VISIBLE : View.GONE
-        );
+        original = snapshot();
 
-        // BACK BUTTON
-        back.setOnClickListener(v -> finish());
+        findViewById(R.id.btnFullNoteSave)
+                .setOnClickListener(v -> save());
 
-        // SAVE BUTTON
-        save.setOnClickListener(v -> saveNote());
-    }
+        findViewById(R.id.btnFullNoteBack)
+                .setOnClickListener(v -> leave());
 
-    private void updateDate() {
-
-        Date updated = note.getUpdatedAt() != null
-                ? note.getUpdatedAt()
-                : note.getCreatedAt();
-
-        date.setText(
-                updated == null ? ""
-                        : new SimpleDateFormat(
-                        "d MMM yyyy, h:mm a",
-                        Locale.getDefault()
-                ).format(updated)
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new androidx.activity.OnBackPressedCallback(true) {
+                    @Override
+                    public void handleOnBackPressed() {
+                        leave();
+                    }
+                }
         );
     }
 
-    private void saveNote() {
+    private int themeColor(int attr) {
+        TypedValue value = new TypedValue();
+        getTheme().resolveAttribute(attr, value, true);
 
-        if (isSaving) return;
+        if (value.resourceId != 0) {
+            return androidx.core.content.ContextCompat.getColor(
+                    this, value.resourceId
+            );
+        }
 
-        String newTitle = title.getText().toString().trim();
-        String newContent = content.getText().toString().trim();
+        return value.data;
+    }
 
-        if (newTitle.isEmpty()) {
-            title.setError("Please enter note title");
-            title.requestFocus();
+    private String snapshot() {
+        return title.getText() + "|" +
+                content.getText() + "|" +
+                note.getCategory() + "|" +
+                note.getColor() + "|" +
+                note.isPinned() + "|" +
+                tools.formats();
+    }
+
+    private void leave() {
+        if (snapshot().equals(original)) {
+            finish();
             return;
         }
 
-        if (newContent.isEmpty()) {
-            content.setError("Please enter note content");
-            content.requestFocus();
-            return;
-        }
-
-        FirebaseUser user =
-                FirebaseAuth.getInstance().getCurrentUser();
-
-        if (user == null) {
-            Toast.makeText(this,
-                    "Please login again",
-                    Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (note.getId() == null || note.getId().trim().isEmpty()) {
-            Toast.makeText(this,
-                    "Note ID is missing",
-                    Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        isSaving = true;
-        save.setEnabled(false);
-        save.setText("Saving...");
-
-        Date updatedAt = new Date();
-
-        Map<String, Object> updates = new HashMap<>();
-        updates.put("title", newTitle);
-        updates.put("content", newContent);
-        updates.put("updatedAt", updatedAt);
-
-        FirebaseFirestore.getInstance()
-                .collection("users")
-                .document(user.getUid())
-                .collection("notes")
-                .document(note.getId())
-                .update(updates)
-                .addOnSuccessListener(unused -> {
-
-                    note.setTitle(newTitle);
-                    note.setContent(newContent);
-                    note.setUpdatedAt(updatedAt);
-
-                    Toast.makeText(this,
-                            "Note saved successfully!",
-                            Toast.LENGTH_SHORT).show();
-
-                    setResult(RESULT_OK);
-                    finish();
-                })
-                .addOnFailureListener(e -> {
-
-                    isSaving = false;
-                    save.setEnabled(true);
-                    save.setText("Save");
-
-                    Toast.makeText(this,
-                            "Save failed: " + e.getMessage(),
-                            Toast.LENGTH_LONG).show();
+        themedDialog("Discard changes?",
+                new String[]{"Keep editing", "Discard"},
+                (dialog, which) -> {
+                    if (which == 1) finish();
                 });
+    }
+
+    private void save() {
+        String t = title.getText().toString().trim();
+        String c = content.getText().toString()
+                .replaceAll("\\s+$", "");
+
+        note.setTitle(t.isEmpty() ? "New note" : t);
+        note.setContent(c);
+        note.setFormats(tools.formats());
+        note.setUpdatedAt(new Date());
+
+        android.content.Context app = getApplicationContext();
+
+        user().collection("notes")
+                .document(note.getId())
+                .set(note)
+                .addOnSuccessListener(unused -> finish())
+                .addOnFailureListener(e ->
+                        Toast.makeText(app,
+                                "Save failed: " + e.getMessage(),
+                                Toast.LENGTH_LONG).show());
+    }
+
+    private DocumentReference user() {
+        return FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(FirebaseAuth.getInstance()
+                        .getCurrentUser().getUid());
+    }
+
+    private void showChips() {
+        category.setText(note.getCategory() + " ▾");
+        colour.setText("Colour ▾");
+
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(Color.parseColor(note.getColor()));
+        pill.setCornerRadius(dp(18));
+
+        colour.setBackground(pill);
+
+        // Choose readable text based on selected note colour
+        int color = Color.parseColor(note.getColor());
+
+        double brightness =
+                (0.299 * Color.red(color)) +
+                        (0.587 * Color.green(color)) +
+                        (0.114 * Color.blue(color));
+
+        colour.setTextColor(
+                brightness > 155
+                        ? Color.parseColor("#352A45")
+                        : Color.WHITE
+        );
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources()
+                .getDisplayMetrics().density);
+    }
+
+    private void themedDialog(
+            String heading,
+            String[] options,
+            android.content.DialogInterface.OnClickListener listener
+    ) {
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(heading)
+                .setItems(options, listener)
+                .setNegativeButton("Cancel", null)
+                .create();
+
+        dialog.setOnShowListener(d -> {
+            dialog.getWindow().setBackgroundDrawable(
+                    new GradientDrawable() {{
+                        setColor(themeColor(R.attr.plutoCard));
+                        setCornerRadius(dp(18));
+                    }}
+            );
+
+            int text = themeColor(R.attr.plutoText);
+
+            int titleId = getResources().getIdentifier(
+                    "alertTitle", "id", "android"
+            );
+
+            TextView titleView = dialog.findViewById(titleId);
+
+            if (titleView != null) titleView.setTextColor(text);
+
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                    .setTextColor(themeColor(R.attr.plutoPrimary));
+
+            android.widget.ListView list = dialog.getListView();
+
+            if (list != null) {
+                list.setBackgroundColor(
+                        themeColor(R.attr.plutoCard)
+                );
+
+                for (int i = 0; i < list.getChildCount(); i++) {
+                    View child = list.getChildAt(i);
+
+                    if (child instanceof TextView) {
+                        ((TextView) child).setTextColor(text);
+                    }
+                }
+            }
+        });
+
+        dialog.show();
+    }
+
+    private void pickCategory() {
+        user().get().addOnCompleteListener(task -> {
+
+            List<String> list = new ArrayList<>(
+                    Arrays.asList(
+                            Note.CAT_STUDY,
+                            Note.CAT_PERSONAL
+                    )
+            );
+
+            if (task.isSuccessful() &&
+                    task.getResult() != null &&
+                    task.getResult().get("noteCategories") instanceof List) {
+
+                for (Object o : (List<?>)
+                        task.getResult().get("noteCategories")) {
+
+                    String value = String.valueOf(o);
+
+                    if (!list.contains(value)) {
+                        list.add(value);
+                    }
+                }
+            }
+
+            themedDialog("Category",
+                    list.toArray(new String[0]),
+                    (d, i) -> {
+                        note.setCategory(list.get(i));
+                        showChips();
+                    });
+        });
+    }
+
+    private void pickColour() {
+        String[] names = {
+                "Pink", "Peach", "Yellow",
+                "Mint", "Blue", "Purple"
+        };
+
+        themedDialog("Note colour", names, (d, i) -> {
+            note.setColor(Note.PALETTE[i]);
+            showChips();
+        });
     }
 }
