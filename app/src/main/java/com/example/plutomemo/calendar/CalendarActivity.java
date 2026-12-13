@@ -90,6 +90,20 @@ public class CalendarActivity extends AppCompatActivity {
 
         backButton.setOnClickListener(v -> finish());
 
+        todayButton.setOnClickListener(v -> {
+
+            // Get today's actual date
+            selectedDate = Calendar.getInstance();
+
+            // Move the calendar to the current month
+            displayedMonth = Calendar.getInstance();
+
+            // Refresh the calendar and selected date's events
+            renderCalendar();
+            renderEvents();
+
+        });
+
         previousButton.setOnClickListener(v -> {
             displayedMonth.add(Calendar.MONTH, -1);
             selectedDate = (Calendar) displayedMonth.clone();
