@@ -310,4 +310,48 @@
         <item name="android:textColorHint">#7C7C7C</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <!-- Rounded popups that follow the selected theme -->
+    <style name="Dialog.Pluto" parent="ThemeOverlay.Material3.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="colorSurface">?attr/plutoCard</item>
+        <item name="colorOnSurface">?attr/plutoText</item>
+        <item name="colorOnSurfaceVariant">?attr/plutoText</item>
+        <item name="android:textColorPrimary">?attr/plutoText</item>
+        <item name="android:textColorSecondary">?attr/plutoText</item>
+        <item name="textColorAlertDialogListItem">?attr/plutoText</item>
+    </style>
+
+    <style name="ThemeOverlay.Pluto.Light" parent="">
+        <item name="alertDialogTheme">@style/Dialog.Pluto</item>
+        <item name="android:alertDialogTheme">@style/Dialog.Pluto</item>
+        <item name="materialAlertDialogTheme">@style/Dialog.Pluto</item>
+        <item name="colorPrimary">?attr/plutoPrimary</item>
+        <item name="colorSurface">?attr/plutoCard</item>
+        <item name="colorSurfaceContainerLow">?attr/plutoCard</item>
+        <item name="colorSurfaceContainer">?attr/plutoCard</item>
+        <item name="colorSurfaceContainerHigh">?attr/plutoCard</item>
+        <item name="colorSurfaceContainerHighest">?attr/plutoCard</item>
+        <item name="colorOnSurface">?attr/plutoText</item>
+        <item name="colorOnSurfaceVariant">?attr/plutoTextSecondary</item>
+        <item name="android:colorBackgroundFloating">?attr/plutoCard</item>
+        <item name="android:textColorPrimary">?attr/plutoText</item>
+        <item name="android:textColorSecondary">?attr/plutoTextSecondary</item>
+    </style>
+
+    <style name="ThemeOverlay.Pluto.Dark" parent="ThemeOverlay.Material3.Dark">
+        <item name="alertDialogTheme">@style/Dialog.Pluto</item>
+        <item name="android:alertDialogTheme">@style/Dialog.Pluto</item>
+        <item name="materialAlertDialogTheme">@style/Dialog.Pluto</item>
+        <item name="colorPrimary">?attr/plutoPrimary</item>
+        <item name="colorSurface">?attr/plutoCard</item>
+        <item name="colorSurfaceContainerLow">?attr/plutoCard</item>
+        <item name="colorSurfaceContainer">?attr/plutoCard</item>
+        <item name="colorSurfaceContainerHigh">?attr/plutoCard</item>
+        <item name="colorSurfaceContainerHighest">?attr/plutoCard</item>
+        <item name="colorOnSurface">?attr/plutoText</item>
+        <item name="colorOnSurfaceVariant">?attr/plutoTextSecondary</item>
+        <item name="android:colorBackgroundFloating">?attr/plutoCard</item>
+        <item name="android:textColorPrimary">?attr/plutoText</item>
+        <item name="android:textColorSecondary">?attr/plutoTextSecondary</item>
+    </style>
 </resources>

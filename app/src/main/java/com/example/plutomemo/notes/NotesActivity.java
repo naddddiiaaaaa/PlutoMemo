@@ -1,4 +1,3 @@
-
 package com.example.plutomemo.notes;
 
 import android.content.Intent;
@@ -786,17 +785,34 @@ public class NotesActivity extends AppCompatActivity
         );
 
 
+        android.util.TypedValue card = new android.util.TypedValue();
+        getTheme().resolveAttribute(R.attr.plutoCard, card, true);
+        android.util.TypedValue border = new android.util.TypedValue();
+        getTheme().resolveAttribute(R.attr.plutoBorder, border, true);
+        float dp = getResources().getDisplayMetrics().density;
+
+        // Rounded dialog, same as the Category popup
+        android.graphics.drawable.GradientDrawable box =
+                new android.graphics.drawable.GradientDrawable();
+        box.setColor(card.data);
+        box.setCornerRadius(24 * dp);
+
+        // Rounded input box
+        android.graphics.drawable.GradientDrawable field =
+                new android.graphics.drawable.GradientDrawable();
+        field.setColor(card.data);
+        field.setStroke((int) (1.5f * dp), border.data);
+        field.setCornerRadius(14 * dp);
+        input.setBackground(field);
+        input.setPadding((int) (16 * dp), (int) (14 * dp), (int) (16 * dp), (int) (14 * dp));
+
         androidx.appcompat.app.AlertDialog dialog =
-                new androidx.appcompat.app.AlertDialog.Builder(this)
-
-                        .setTitle("Add category")
-
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                        .setBackground(box)
+                        .setTitle("New category")
                         .setView(frame)
-
                         .setNegativeButton("Cancel", null)
-
                         .setPositiveButton("Add", null)
-
                         .create();
 
 
@@ -866,7 +882,44 @@ public class NotesActivity extends AppCompatActivity
     // =====================================
     // CATEGORY FILTER CHIPS
     // =====================================
+    private void confirmDeleteCategory(String name) {
+        android.util.TypedValue card = new android.util.TypedValue();
+        getTheme().resolveAttribute(R.attr.plutoCard, card, true);
+        android.util.TypedValue text = new android.util.TypedValue();
+        getTheme().resolveAttribute(R.attr.plutoText, text, true);
 
+        android.graphics.drawable.GradientDrawable box =
+                new android.graphics.drawable.GradientDrawable();
+        box.setColor(card.data);
+        box.setCornerRadius(24 * getResources().getDisplayMetrics().density);
+
+        androidx.appcompat.app.AlertDialog dialog =
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                        .setBackground(box)
+                        .setTitle("Delete \"" + name + "\"?")
+                        .setMessage("Notes in this category will move to Study. They will not be deleted.")
+                        .setPositiveButton("Delete", (d, w) -> {
+                            for (Note n : allNotes) {
+                                if (name.equals(n.getCategory())) {
+                                    n.setCategory(Note.CAT_STUDY);
+                                    notesRef.document(n.getId()).update("category", Note.CAT_STUDY);
+                                }
+                            }
+                            savedCategories.remove(name);
+                            userRef.update("noteCategories", FieldValue.arrayRemove(name))
+                                    .addOnFailureListener(e -> Toast.makeText(this,
+                                            "Delete failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                            filterId = R.id.chipAll;
+                            rebuildCategoryFilters();
+                            refresh();
+                        })
+                        .setNegativeButton("Cancel", null)
+                        .show();
+
+        // Force the message to follow the theme text colour
+        android.widget.TextView message = dialog.findViewById(android.R.id.message);
+        if (message != null) message.setTextColor(text.data);
+    }
     private void rebuildCategoryFilters() {
 
         ChipGroup group =
@@ -933,7 +986,11 @@ public class NotesActivity extends AppCompatActivity
                                     R.color.chip_text
                             )
             );
-
+            // Long press to delete
+            chip.setOnLongClickListener(v -> {
+                confirmDeleteCategory(name);
+                return true;
+            });
             customFilters.put(chip.getId(), name);
 
             group.addView(chip);
