@@ -9,6 +9,9 @@
         <item name="plutoTextSecondary">#645C6C</item>
         <item name="plutoPrimary">#8465B5</item>
         <item name="plutoPrimaryEnd">#925EB2</item>
+        <item name="plutoDeco1">#B1BDFB</item>
+        <item name="plutoDeco2">#D9F6AC</item>
+        <item name="plutoDeco3">#FAD3BD</item>
         <item name="plutoAccent1">#F6E8F2</item>
         <item name="plutoAccent2">#E8EFFB</item>
         <item name="plutoAccent3">#FFF3DC</item>
@@ -50,6 +53,9 @@
         <item name="plutoTextSecondary">#806C76</item>
         <item name="plutoPrimary">#C6437C</item>
         <item name="plutoPrimaryEnd">#C6435D</item>
+        <item name="plutoDeco1">#FBB1F9</item>
+        <item name="plutoDeco2">#ACF6D6</item>
+        <item name="plutoDeco3">#D9FABD</item>
         <item name="plutoAccent1">#FCE4EE</item>
         <item name="plutoAccent2">#F3E8F8</item>
         <item name="plutoAccent3">#FFF0E0</item>
@@ -71,6 +77,9 @@
         <item name="plutoTextSecondary">#607184</item>
         <item name="plutoPrimary">#4578A6</item>
         <item name="plutoPrimaryEnd">#4561A6</item>
+        <item name="plutoDeco1">#B1FBF6</item>
+        <item name="plutoDeco2">#F6CFAC</item>
+        <item name="plutoDeco3">#FABDDE</item>
         <item name="plutoAccent1">#E3EEF9</item>
         <item name="plutoAccent2">#E0F2F1</item>
         <item name="plutoAccent3">#FFF3DC</item>
@@ -92,6 +101,9 @@
         <item name="plutoTextSecondary">#A9A7BD</item>
         <item name="plutoPrimary">#A58BDB</item>
         <item name="plutoPrimaryEnd">#D1B1E7</item>
+        <item name="plutoDeco1">#B1C1FB</item>
+        <item name="plutoDeco2">#DEF6AC</item>
+        <item name="plutoDeco3">#FACFBD</item>
         <item name="plutoAccent1">#3B3350</item>
         <item name="plutoAccent2">#2F3B52</item>
         <item name="plutoAccent3">#4A4033</item>
@@ -116,6 +128,9 @@
         <item name="plutoTextSecondary">#5B766C</item>
         <item name="plutoPrimary">#298263</item>
         <item name="plutoPrimaryEnd">#298278</item>
+        <item name="plutoDeco1">#B1FBBA</item>
+        <item name="plutoDeco2">#F6ACC6</item>
+        <item name="plutoDeco3">#E3BDFA</item>
         <item name="plutoAccent1">#DDF3EA</item>
         <item name="plutoAccent2">#E3F1FB</item>
         <item name="plutoAccent3">#FFF3DC</item>
@@ -138,6 +153,9 @@
         <item name="plutoTextSecondary">#5A7378</item>
         <item name="plutoPrimary">#1D808E</item>
         <item name="plutoPrimaryEnd">#1D658E</item>
+        <item name="plutoDeco1">#B1FBDC</item>
+        <item name="plutoDeco2">#F6B5AC</item>
+        <item name="plutoDeco3">#FABDF3</item>
         <item name="plutoAccent1">#DAF1F2</item>
         <item name="plutoAccent2">#E8F0FB</item>
         <item name="plutoAccent3">#FFF3DC</item>
@@ -160,6 +178,9 @@
         <item name="plutoTextSecondary">#876679</item>
         <item name="plutoPrimary">#C23B7A</item>
         <item name="plutoPrimaryEnd">#C23B5A</item>
+        <item name="plutoDeco1">#FAB1FB</item>
+        <item name="plutoDeco2">#ACF6D4</item>
+        <item name="plutoDeco3">#DAFABD</item>
         <item name="plutoAccent1">#FBE1EC</item>
         <item name="plutoAccent2">#F1E6F8</item>
         <item name="plutoAccent3">#FFF0DC</item>
@@ -182,6 +203,9 @@
         <item name="plutoTextSecondary">#826A60</item>
         <item name="plutoPrimary">#C15323</item>
         <item name="plutoPrimaryEnd">#A5671E</item>
+        <item name="plutoDeco1">#FBB1C3</item>
+        <item name="plutoDeco2">#ACE0F6</item>
+        <item name="plutoDeco3">#BDFACE</item>
         <item name="plutoAccent1">#FFE5D6</item>
         <item name="plutoAccent2">#FBE9F0</item>
         <item name="plutoAccent3">#FFF3DC</item>
@@ -204,6 +228,9 @@
         <item name="plutoTextSecondary">#7D714B</item>
         <item name="plutoPrimary">#9E6900</item>
         <item name="plutoPrimaryEnd">#827600</item>
+        <item name="plutoDeco1">#FBBBB1</item>
+        <item name="plutoDeco2">#ACC5F6</item>
+        <item name="plutoDeco3">#BDFAE4</item>
         <item name="plutoAccent1">#FFF0C2</item>
         <item name="plutoAccent2">#FDEBD8</item>
         <item name="plutoAccent3">#E8F4E0</item>
@@ -226,6 +253,9 @@
         <item name="plutoTextSecondary">#796A5D</item>
         <item name="plutoPrimary">#8B5E3C</item>
         <item name="plutoPrimaryEnd">#8B713C</item>
+        <item name="plutoDeco1">#FBB1BA</item>
+        <item name="plutoDeco2">#ACD6F6</item>
+        <item name="plutoDeco3">#BDFAD6</item>
         <item name="plutoAccent1">#F1E4D3</item>
         <item name="plutoAccent2">#E9EEE3</item>
         <item name="plutoAccent3">#FFF3DC</item>
@@ -248,6 +278,9 @@
         <item name="plutoTextSecondary">#9DB5A8</item>
         <item name="plutoPrimary">#3DAA7D</item>
         <item name="plutoPrimaryEnd">#61C8B9</item>
+        <item name="plutoDeco1">#B1FBB5</item>
+        <item name="plutoDeco2">#F6ACCB</item>
+        <item name="plutoDeco3">#DFBDFA</item>
         <item name="plutoAccent1">#24382F</item>
         <item name="plutoAccent2">#22343A</item>
         <item name="plutoAccent3">#3B3A27</item>
@@ -272,6 +305,9 @@
         <item name="plutoTextSecondary">#9FB3CC</item>
         <item name="plutoPrimary">#4C9BE8</item>
         <item name="plutoPrimaryEnd">#869FF1</item>
+        <item name="plutoDeco1">#B1FBF8</item>
+        <item name="plutoDeco2">#F6D1AC</item>
+        <item name="plutoDeco3">#FABDDD</item>
         <item name="plutoAccent1">#1B3150</item>
         <item name="plutoAccent2">#1A3A3F</item>
         <item name="plutoAccent3">#3A3526</item>
@@ -296,6 +332,9 @@
         <item name="plutoTextSecondary">#A8A8A8</item>
         <item name="plutoPrimary">#D9822B</item>
         <item name="plutoPrimaryEnd">#E4C662</item>
+        <item name="plutoDeco1">#FBB1B4</item>
+        <item name="plutoDeco2">#ACD1F6</item>
+        <item name="plutoDeco3">#BDFADA</item>
         <item name="plutoAccent1">#33281A</item>
         <item name="plutoAccent2">#2A2A33</item>
         <item name="plutoAccent3">#33301F</item>
