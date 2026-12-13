@@ -1,16 +1,14 @@
 package com.example.plutomemo.login;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
-import android.view.inputmethod.EditorInfo;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.content.SharedPreferences;
-import java.util.Random;
-
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -32,7 +30,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import com.example.plutomemo.calendar.CalendarActivity;
+import java.util.Random;
 
 public class DashboardActivity extends AppCompatActivity {
 
@@ -47,7 +45,6 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView todayQuote;
 
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -59,11 +56,22 @@ public class DashboardActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_dashboard);
 
-        // Today's inspirational quote
+        // ==========================================
+        // TODAY'S INSPIRATIONAL QUOTE
+        // ==========================================
+
         todayQuote = findViewById(R.id.todayQuote);
         displayRandomQuote();
 
+        // ==========================================
+        // BOTTOM NAVIGATION AND SYSTEM BAR INSETS
+        // ==========================================
+
         BottomNavigation.bind(this, 0, true);
+
+        // ==========================================
+        // FIREBASE INITIALIZATION
+        // ==========================================
 
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
@@ -73,6 +81,10 @@ public class DashboardActivity extends AppCompatActivity {
             goToLogin();
             return;
         }
+
+        // ==========================================
+        // USER INFORMATION
+        // ==========================================
 
         welcomeUsername = findViewById(R.id.welcomeUsername);
         monthlyExpenses = findViewById(R.id.tvMonthlyExpenses);
@@ -87,7 +99,10 @@ public class DashboardActivity extends AppCompatActivity {
                 ).format(new Date())
         );
 
-        // Dashboard buttons
+        // ==========================================
+        // DASHBOARD BUTTONS
+        // ==========================================
+
         Button notesButton = findViewById(R.id.notesButton);
         Button financeButton = findViewById(R.id.financeButton);
         Button calendarButton = findViewById(R.id.calendarButton);
@@ -100,7 +115,9 @@ public class DashboardActivity extends AppCompatActivity {
 
         EditText searchBar = findViewById(R.id.dashboardSearch);
 
+        // Open Calendar
         calendarHeaderButton.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     DashboardActivity.this,
                     CalendarActivity.class
@@ -109,12 +126,16 @@ public class DashboardActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Search notes from the dashboard
+        // ==========================================
+        // DASHBOARD SEARCH
+        // ==========================================
+
         searchBar.setFocusable(true);
         searchBar.setFocusableInTouchMode(true);
         searchBar.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
 
         searchBar.setOnEditorActionListener((view, actionId, event) -> {
+
             if (actionId == EditorInfo.IME_ACTION_SEARCH
                     || (event != null
                     && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
@@ -123,6 +144,7 @@ public class DashboardActivity extends AppCompatActivity {
                 String query = searchBar.getText().toString().trim();
 
                 if (!query.isEmpty()) {
+
                     Intent intent = new Intent(
                             DashboardActivity.this,
                             NotesActivity.class
@@ -139,35 +161,50 @@ public class DashboardActivity extends AppCompatActivity {
             return false;
         });
 
-        // Open Notes
+        // ==========================================
+        // OPEN NOTES
+        // ==========================================
+
         notesButton.setOnClickListener(v ->
                 startActivity(
                         new Intent(DashboardActivity.this, NotesActivity.class)
                 )
         );
 
-        // Open Budget
+        // ==========================================
+        // OPEN BUDGET
+        // ==========================================
+
         financeButton.setOnClickListener(v ->
                 startActivity(
                         new Intent(DashboardActivity.this, BudgetActivity.class)
                 )
         );
 
-        // Open Reminder
+        // ==========================================
+        // OPEN REMINDER
+        // ==========================================
+
         calendarButton.setOnClickListener(v ->
                 startActivity(
                         new Intent(DashboardActivity.this, ReminderActivity.class)
                 )
         );
 
-        // Open Settings
+        // ==========================================
+        // OPEN SETTINGS
+        // ==========================================
+
         settingsButton.setOnClickListener(v ->
                 startActivity(
                         new Intent(DashboardActivity.this, SettingsActivity.class)
                 )
         );
 
-        // Open Profile
+        // ==========================================
+        // OPEN PROFILE
+        // ==========================================
+
         profileButton.setOnClickListener(v ->
                 startActivity(
                         new Intent(DashboardActivity.this, ProfileActivity.class)
@@ -201,6 +238,7 @@ public class DashboardActivity extends AppCompatActivity {
         }
     }
 
+
     // ==========================================
     // MONTHLY EXPENSES
     // ==========================================
@@ -222,14 +260,13 @@ public class DashboardActivity extends AppCompatActivity {
         int currentMonth = currentCalendar.get(Calendar.MONTH);
         int currentYear = currentCalendar.get(Calendar.YEAR);
 
-        // Your Budget Activity uses dd/MM/yyyy
+        // Budget Activity uses dd/MM/yyyy
         SimpleDateFormat dateFormat =
                 new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
 
         dateFormat.setLenient(false);
 
-        ArrayList<Transaction> transactions =
-                BudgetActivity.transactions;
+        ArrayList<Transaction> transactions = BudgetActivity.transactions;
 
         for (Transaction transaction : transactions) {
 
@@ -282,6 +319,7 @@ public class DashboardActivity extends AppCompatActivity {
                 )
         );
     }
+
 
     // ==========================================
     // PINNED NOTES
@@ -372,6 +410,7 @@ public class DashboardActivity extends AppCompatActivity {
                 );
     }
 
+
     // ==========================================
     // TODAY'S REMINDERS
     // ==========================================
@@ -443,6 +482,7 @@ public class DashboardActivity extends AppCompatActivity {
                 );
     }
 
+
     // ==========================================
     // USER PROFILE
     // ==========================================
@@ -491,6 +531,7 @@ public class DashboardActivity extends AppCompatActivity {
                 );
     }
 
+
     // ==========================================
     // OTHER METHODS
     // ==========================================
@@ -508,6 +549,7 @@ public class DashboardActivity extends AppCompatActivity {
     private void displayRandomQuote() {
 
         String[] quotes = {
+
                 "Small steps are still progress. Keep going.",
                 "You are allowed to grow at your own pace.",
                 "Beautiful things take time. Be patient with yourself.",

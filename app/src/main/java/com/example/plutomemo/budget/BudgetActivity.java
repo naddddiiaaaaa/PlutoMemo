@@ -52,7 +52,6 @@ public class BudgetActivity extends AppCompatActivity {
     private TextView tvExpenseBreakdownTotal;
 
     private ImageButton btnBack;
-
     private LinearLayout transactionList;
     private LinearLayout pieChartContainer;
     private LinearLayout expenseCategoryList;

@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dashboardRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="?attr/plutoBackground">
 
+    <!-- SHARED PLUTOMEMO HEADER -->
+    <include
+        layout="@layout/shared_app_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <!-- DASHBOARD CONTENT -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -22,84 +30,6 @@
             android:paddingTop="18dp"
             android:paddingBottom="24dp">
 
-            <!-- HEADER -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="42dp"
-                    android:layout_height="44dp"
-                    android:src="@drawable/plutomemo_logo_only"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="PlutoMemo logo"/>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:layout_marginStart="7dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="PlutoMemo"
-                        android:textColor="?attr/plutoPrimary"
-                        android:textSize="23sp"
-                        android:textStyle="bold"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="YOUR PERSONAL ORGANISER"
-                        android:textColor="?attr/plutoTextSecondary"
-                        android:textSize="9sp"
-                        android:letterSpacing="0.12"/>
-
-                </LinearLayout>
-
-                <!-- NEW CALENDAR ICON -->
-                <ImageButton
-                    android:id="@+id/calendarHeaderButton"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_calendar"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Open calendar"
-                    android:tint="?attr/plutoPrimary"
-                    android:scaleType="centerInside"
-                    android:padding="9dp"/>
-
-                <!-- SETTINGS -->
-                <ImageButton
-                    android:id="@+id/settingsButton"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_settings"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Settings"
-                    android:tint="?attr/plutoPrimary"
-                    android:scaleType="centerInside"
-                    android:padding="9dp"/>
-
-                <!-- PROFILE -->
-                <ImageButton
-                    android:id="@+id/profileButton"
-                    android:layout_width="43dp"
-                    android:layout_height="43dp"
-                    android:layout_marginStart="5dp"
-                    android:src="@drawable/ic_profile_placeholder"
-                    android:background="@drawable/bg_profile_photo"
-                    android:scaleType="centerCrop"
-                    android:clipToOutline="true"
-                    android:padding="0dp"
-                    android:contentDescription="Open profile"/>
-
-            </LinearLayout>
-
             <!-- GREETING CARD -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -111,7 +41,7 @@
                 android:paddingTop="21dp"
                 android:paddingEnd="76dp"
                 android:paddingBottom="21dp"
-                android:layout_marginTop="23dp"
+                android:layout_marginTop="5dp"
                 android:elevation="3dp">
 
                 <TextView
@@ -144,8 +74,6 @@
                     android:layout_marginTop="5dp"/>
 
             </LinearLayout>
-
-
 
             <!-- TODAY'S QUOTE -->
             <LinearLayout
@@ -253,7 +181,7 @@
                     android:minWidth="0dp"
                     android:padding="4dp"
                     android:gravity="center"
-                    android:text="📝\nNotes"
+                    android:text="📝&#10;Notes"
                     android:textSize="13sp"
                     android:textAllCaps="false"
                     android:textStyle="bold"
@@ -269,7 +197,7 @@
                     android:minWidth="0dp"
                     android:padding="4dp"
                     android:gravity="center"
-                    android:text="🔔\nReminder"
+                    android:text="🔔&#10;Reminder"
                     android:textSize="13sp"
                     android:textAllCaps="false"
                     android:textStyle="bold"
@@ -285,7 +213,7 @@
                     android:minWidth="0dp"
                     android:padding="4dp"
                     android:gravity="center"
-                    android:text="💰\nExpense"
+                    android:text="💰&#10;Expense"
                     android:textSize="13sp"
                     android:textAllCaps="false"
                     android:textStyle="bold"
@@ -418,13 +346,12 @@
             </LinearLayout>
 
         </LinearLayout>
-
     </ScrollView>
 
     <!-- BOTTOM NAVIGATION -->
     <include
         layout="@layout/shared_bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

@@ -8,14 +8,15 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.GridLayout;
+import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.view.View;
-import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -80,7 +81,6 @@ public class AddTransactionActivity extends AppCompatActivity {
 
     private final HashMap<String, String> defaultCategoryNames =
             new HashMap<>();
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -178,7 +178,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         btnSaveTransaction.setOnClickListener(v -> saveTransaction());
     }
 
-
     // -----------------------------------------
     // LOAD TRANSACTION FOR EDITING
     // -----------------------------------------
@@ -208,14 +207,11 @@ public class AddTransactionActivity extends AppCompatActivity {
         etDate.setText(selectedDate);
 
         tvPageTitle.setText("Edit Transaction");
-        tvPageSubtitle.setText(
-                "Update the details of your transaction"
-        );
+        tvPageSubtitle.setText("Update the details of your transaction");
         btnSaveTransaction.setText("Update Transaction");
 
         return true;
     }
-
 
     // -----------------------------------------
     // LOAD CATEGORY DATA
@@ -226,7 +222,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         loadHiddenCategories();
         loadDefaultCategoryNames();
     }
-
 
     private void loadCustomCategories() {
 
@@ -253,7 +248,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         }
     }
 
-
     private void saveCustomCategories() {
 
         SharedPreferences preferences =
@@ -273,7 +267,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                 .putString(key, array.toString())
                 .apply();
     }
-
 
     private void loadHiddenCategories() {
 
@@ -300,7 +293,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         }
     }
 
-
     private void saveHiddenCategories() {
 
         SharedPreferences preferences =
@@ -320,7 +312,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                 .putString(key, array.toString())
                 .apply();
     }
-
 
     private void loadDefaultCategoryNames() {
 
@@ -355,7 +346,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         }
     }
 
-
     private void saveDefaultCategoryNames() {
 
         SharedPreferences preferences =
@@ -384,7 +374,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                 .apply();
     }
 
-
     private String getDefaultCategoryName(String originalName) {
 
         return defaultCategoryNames.getOrDefault(
@@ -392,7 +381,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                 originalName
         );
     }
-
 
     // -----------------------------------------
     // DISPLAY CATEGORIES
@@ -447,9 +435,8 @@ public class AddTransactionActivity extends AppCompatActivity {
             );
         }
 
-        addCategoryCard("Add category", "＋", true, null);
+        addCategoryCard("Add Category", "＋", true, null);
     }
-
 
     private boolean categoryIsCurrentlyDisplayed(String category) {
 
@@ -476,7 +463,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         return false;
     }
 
-
     private String findDefaultOriginalName(String displayName) {
 
         String[] names = transactionType.equals("Expense")
@@ -493,11 +479,9 @@ public class AddTransactionActivity extends AppCompatActivity {
         return null;
     }
 
-
     // -----------------------------------------
     // CATEGORY CARDS
     // -----------------------------------------
-
 
     private void addCategoryCard(
             String category,
@@ -508,21 +492,87 @@ public class AddTransactionActivity extends AppCompatActivity {
         boolean isSelected = category.equals(selectedCategory)
                 && !isAddButton;
 
-        // Main category card
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER);
-        card.setPadding(dp(5), dp(10), dp(5), dp(8));
-        card.setMinimumHeight(dp(112));
+        card.setPadding(dp(4), dp(7), dp(4), dp(6));
+        card.setMinimumHeight(dp(88));
 
         card.setBackground(
                 createCardBackground(isSelected, isAddButton)
         );
 
-        // Category icon
+        // Three-dot menu for normal categories.
+        if (!isAddButton) {
+
+            TextView menuButton = new TextView(this);
+
+            menuButton.setText("⋮");
+            menuButton.setTextSize(20);
+            menuButton.setTextColor(
+                    themeColor(R.attr.plutoTextSecondary)
+            );
+            menuButton.setGravity(Gravity.CENTER);
+            menuButton.setPadding(dp(8), 0, dp(8), 0);
+            menuButton.setContentDescription(
+                    "Options for " + category
+            );
+
+            LinearLayout.LayoutParams menuParams =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            dp(23)
+                    );
+
+            menuParams.gravity = Gravity.END;
+
+            card.addView(menuButton, menuParams);
+
+            menuButton.setOnClickListener(v -> {
+
+                PopupMenu popupMenu = new PopupMenu(
+                        AddTransactionActivity.this,
+                        menuButton
+                );
+
+                popupMenu.getMenu().add("Edit");
+                popupMenu.getMenu().add("Delete");
+                popupMenu.getMenu().add("Cancel");
+
+                popupMenu.setOnMenuItemClickListener(menuItem -> {
+
+                    String action = menuItem.getTitle().toString();
+
+                    if (action.equals("Edit")) {
+
+                        showEditCategoryDialog(
+                                category,
+                                originalDefaultName
+                        );
+
+                        return true;
+
+                    } else if (action.equals("Delete")) {
+
+                        showDeleteCategoryConfirmation(
+                                category,
+                                originalDefaultName
+                        );
+
+                        return true;
+                    }
+
+                    return true;
+                });
+
+                popupMenu.show();
+            });
+        }
+
+        // Category icon.
         TextView iconView = new TextView(this);
         iconView.setText(icon);
-        iconView.setTextSize(isAddButton ? 30 : 27);
+        iconView.setTextSize(isAddButton ? 25 : 23);
         iconView.setGravity(Gravity.CENTER);
 
         LinearLayout.LayoutParams iconParams =
@@ -531,13 +581,13 @@ public class AddTransactionActivity extends AppCompatActivity {
                         LinearLayout.LayoutParams.WRAP_CONTENT
                 );
 
-        iconParams.bottomMargin = dp(7);
+        iconParams.bottomMargin = dp(4);
         card.addView(iconView, iconParams);
 
-        // Category name
+        // Category name.
         TextView nameView = new TextView(this);
         nameView.setText(category);
-        nameView.setTextSize(12);
+        nameView.setTextSize(11);
         nameView.setGravity(Gravity.CENTER);
         nameView.setMaxLines(2);
         nameView.setTypeface(
@@ -555,41 +605,39 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         card.addView(nameView);
 
-        // Small status label
-        TextView statusView = new TextView(this);
-        statusView.setGravity(Gravity.CENTER);
-        statusView.setTextSize(9);
-        statusView.setTypeface(null, Typeface.BOLD);
+        // Selected status only. Add Category has no extra label.
+        if (!isAddButton) {
 
-        if (isAddButton) {
-            statusView.setText("CREATE NEW");
-            statusView.setTextColor(
-                    themeColor(R.attr.plutoPrimary)
-            );
-        } else if (isSelected) {
-            statusView.setText("✓ SELECTED");
-            statusView.setTextColor(
-                    themeColor(R.attr.plutoPrimary)
-            );
-        } else {
-            statusView.setText("");
+            TextView statusView = new TextView(this);
+            statusView.setGravity(Gravity.CENTER);
+            statusView.setTextSize(8);
+            statusView.setTypeface(null, Typeface.BOLD);
+
+            if (isSelected) {
+                statusView.setText("✓ SELECTED");
+                statusView.setTextColor(
+                        themeColor(R.attr.plutoPrimary)
+                );
+            } else {
+                statusView.setText("");
+            }
+
+            LinearLayout.LayoutParams statusParams =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            dp(12)
+                    );
+
+            statusParams.topMargin = dp(2);
+            card.addView(statusView, statusParams);
         }
 
-        LinearLayout.LayoutParams statusParams =
-                new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        dp(16)
-                );
-
-        statusParams.topMargin = dp(3);
-        card.addView(statusView, statusParams);
-
-        // Card size and grid positioning
+        // Grid positioning.
         GridLayout.LayoutParams params =
                 new GridLayout.LayoutParams();
 
         params.width = 0;
-        params.height = dp(116);
+        params.height = dp(100);
 
         params.columnSpec = GridLayout.spec(
                 GridLayout.UNDEFINED,
@@ -597,10 +645,10 @@ public class AddTransactionActivity extends AppCompatActivity {
         );
 
         params.setMargins(
-                dp(5),
-                dp(5),
-                dp(5),
-                dp(5)
+                dp(4),
+                dp(4),
+                dp(4),
+                dp(4)
         );
 
         card.setLayoutParams(params);
@@ -608,12 +656,10 @@ public class AddTransactionActivity extends AppCompatActivity {
         card.setContentDescription(
                 isAddButton
                         ? "Add a new category"
-                        : category + (isSelected
-                                      ? ", selected"
-                                      : ", hold to edit or delete")
+                        : category + (isSelected ? ", selected" : "")
         );
 
-        // Tap to select or add a category
+        // Tap to select or add category.
         card.setOnClickListener(v -> {
 
             if (isAddButton) {
@@ -627,24 +673,8 @@ public class AddTransactionActivity extends AppCompatActivity {
             }
         });
 
-        // Hold a category to edit or delete it
-        if (!isAddButton) {
-
-            card.setOnLongClickListener(v -> {
-
-                showCategoryOptions(
-                        category,
-                        originalDefaultName
-                );
-
-                return true;
-            });
-        }
-
         categoryGrid.addView(card);
     }
-
-
 
     // -----------------------------------------
     // EDIT / DELETE CATEGORY
@@ -654,6 +684,7 @@ public class AddTransactionActivity extends AppCompatActivity {
             String category,
             String originalDefaultName) {
 
+        // Kept for compatibility; category actions now use the three-dot menu.
         String[] options = {
                 "Edit Category",
                 "Delete Category",
@@ -681,7 +712,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                 })
                 .show();
     }
-
 
     private void showEditCategoryDialog(
             String oldCategory,
@@ -777,7 +807,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         dialog.show();
     }
 
-
     private void showDeleteCategoryConfirmation(
             String category,
             String originalDefaultName) {
@@ -821,7 +850,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                 .show();
     }
 
-
     private boolean categoryExistsExcept(
             String newCategory,
             String oldCategory) {
@@ -851,8 +879,10 @@ public class AddTransactionActivity extends AppCompatActivity {
         return false;
     }
 
+    // -----------------------------------------
+    // UPDATE CATEGORY IN FIREBASE
+    // -----------------------------------------
 
-    // Update renamed category in Firestore and local list.
     private void updateTransactionCategoryInFirebase(
             String oldCategory,
             String newCategory) {
@@ -924,11 +954,9 @@ public class AddTransactionActivity extends AppCompatActivity {
                 );
     }
 
-
     // -----------------------------------------
     // CATEGORY CARD DESIGN
     // -----------------------------------------
-
 
     private GradientDrawable createCardBackground(
             boolean selected,
@@ -936,7 +964,7 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         GradientDrawable background = new GradientDrawable();
 
-        background.setCornerRadius(dp(18));
+        background.setCornerRadius(dp(16));
 
         if (isAddButton) {
 
@@ -975,8 +1003,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         return background;
     }
 
-
-
     // -----------------------------------------
     // ADD NEW CATEGORY
     // -----------------------------------------
@@ -986,13 +1012,9 @@ public class AddTransactionActivity extends AppCompatActivity {
         EditText input = new EditText(this);
 
         if (transactionType.equals("Income")) {
-            input.setHint(
-                    "e.g. Part-time, Freelance, Allowance"
-            );
+            input.setHint("e.g. Part-time, Freelance, Allowance");
         } else {
-            input.setHint(
-                    "e.g. Education, Family, Household"
-            );
+            input.setHint("e.g. Education, Family, Household");
         }
 
         input.setSingleLine(true);
@@ -1047,7 +1069,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         dialog.show();
     }
 
-
     // -----------------------------------------
     // DATE PICKER
     // -----------------------------------------
@@ -1062,11 +1083,7 @@ public class AddTransactionActivity extends AppCompatActivity {
 
                     Calendar selected = Calendar.getInstance();
 
-                    selected.set(
-                            year,
-                            month,
-                            dayOfMonth
-                    );
+                    selected.set(year, month, dayOfMonth);
 
                     SimpleDateFormat dateFormat =
                             new SimpleDateFormat(
@@ -1087,7 +1104,6 @@ public class AddTransactionActivity extends AppCompatActivity {
         datePickerDialog.show();
     }
 
-
     // -----------------------------------------
     // SAVE TRANSACTION TO FIRESTORE
     // -----------------------------------------
@@ -1101,7 +1117,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                 etDescription.getText().toString().trim();
 
         if (amountText.isEmpty()) {
-
             etAmount.setError("Please enter an amount");
             etAmount.requestFocus();
             return;
@@ -1110,58 +1125,45 @@ public class AddTransactionActivity extends AppCompatActivity {
         double amount;
 
         try {
-
             amount = Double.parseDouble(amountText);
-
         } catch (NumberFormatException e) {
-
             etAmount.setError("Please enter a valid amount");
             etAmount.requestFocus();
             return;
         }
 
         if (amount <= 0) {
-
-            etAmount.setError(
-                    "Amount must be greater than zero"
-            );
-
+            etAmount.setError("Amount must be greater than zero");
             etAmount.requestFocus();
             return;
         }
 
         if (selectedCategory.isEmpty()) {
-
             Toast.makeText(
                     this,
                     "Please select a category",
                     Toast.LENGTH_SHORT
             ).show();
-
             return;
         }
 
         if (selectedDate == null || selectedDate.trim().isEmpty()) {
-
             Toast.makeText(
                     this,
                     "Please select a transaction date",
                     Toast.LENGTH_SHORT
             ).show();
-
             return;
         }
 
         FirebaseUser user = mAuth.getCurrentUser();
 
         if (user == null) {
-
             Toast.makeText(
                     this,
                     "Your session has expired. Please log in again.",
                     Toast.LENGTH_LONG
             ).show();
-
             return;
         }
 
@@ -1171,7 +1173,6 @@ public class AddTransactionActivity extends AppCompatActivity {
                 isEditMode ? "Updating..." : "Saving..."
         );
 
-        // Store the same field names used by Transaction.java.
         Map<String, Object> transactionData = new HashMap<>();
 
         transactionData.put("type", transactionType);
@@ -1199,7 +1200,6 @@ public class AddTransactionActivity extends AppCompatActivity {
             );
         }
     }
-
 
     private void addTransactionToFirebase(
             String userId,
@@ -1242,13 +1242,11 @@ public class AddTransactionActivity extends AppCompatActivity {
 
                     Toast.makeText(
                             this,
-                            "Failed to save transaction: "
-                                    + e.getMessage(),
+                            "Failed to save transaction: " + e.getMessage(),
                             Toast.LENGTH_LONG
                     ).show();
                 });
     }
-
 
     private void updateTransactionInFirebase(
             String userId,
@@ -1287,7 +1285,6 @@ public class AddTransactionActivity extends AppCompatActivity {
 
                     updatedTransaction.setDocumentId(editDocumentId);
 
-                    // Update the local copy after Firestore confirms success.
                     for (int i = 0;
                          i < BudgetActivity.transactions.size();
                          i++) {
@@ -1323,13 +1320,11 @@ public class AddTransactionActivity extends AppCompatActivity {
 
                     Toast.makeText(
                             this,
-                            "Failed to update transaction: "
-                                    + e.getMessage(),
+                            "Failed to update transaction: " + e.getMessage(),
                             Toast.LENGTH_LONG
                     ).show();
                 });
     }
-
 
     // -----------------------------------------
     // THEME AND DP HELPERS
@@ -1347,7 +1342,6 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         return value.data;
     }
-
 
     private int dp(int value) {
 

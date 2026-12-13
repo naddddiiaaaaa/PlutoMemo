@@ -19,9 +19,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -131,15 +128,13 @@ public class NotesActivity extends AppCompatActivity
 
         backButton.setOnClickListener(v -> finish());
 
-
-        applyInsets();
-
         setupList();
 
         setupSearchAndFilters();
 
         findViewById(R.id.tvNotesSubtitle).setOnClickListener(v ->
                 ListExtras.menu(this, allNotes, notesRef, this::refresh));
+
 
         // RECEIVE SEARCH QUERY FROM DASHBOARD
 
@@ -160,6 +155,9 @@ public class NotesActivity extends AppCompatActivity
         }
 
 
+        // BOTTOM NAVIGATION
+        // SAME INSET HANDLING AS DASHBOARD
+
         setupNav();
 
 
@@ -178,16 +176,24 @@ public class NotesActivity extends AppCompatActivity
                 findViewById(R.id.fabAddNote);
 
         fab.setOnClickListener(v -> {
-            com.google.firebase.firestore.DocumentReference doc = notesRef.document();
+
+            com.google.firebase.firestore.DocumentReference doc =
+                    notesRef.document();
+
             Note n = new Note();
+
             n.setId(doc.getId());
             n.setTitle("");
             n.setContent("");
             n.setCreatedAt(new Date());
             n.setUpdatedAt(new Date());
 
-            startActivity(new Intent(this, FullNoteActivity.class).putExtra("note", n));
+            startActivity(
+                    new Intent(this, FullNoteActivity.class)
+                            .putExtra("note", n)
+            );
         });
+
 
         // HIDE FAB WHEN SCROLLING DOWN
 
@@ -725,7 +731,7 @@ public class NotesActivity extends AppCompatActivity
         com.example.plutomemo.login.BottomNavigation.bind(
                 this,
                 1,
-                false
+                true
         );
     }
 
@@ -787,32 +793,57 @@ public class NotesActivity extends AppCompatActivity
 
         android.util.TypedValue card = new android.util.TypedValue();
         getTheme().resolveAttribute(R.attr.plutoCard, card, true);
+
         android.util.TypedValue border = new android.util.TypedValue();
         getTheme().resolveAttribute(R.attr.plutoBorder, border, true);
+
         float dp = getResources().getDisplayMetrics().density;
 
-        // Rounded dialog, same as the Category popup
+
+        // ROUNDED DIALOG
+
         android.graphics.drawable.GradientDrawable box =
                 new android.graphics.drawable.GradientDrawable();
+
         box.setColor(card.data);
+
         box.setCornerRadius(24 * dp);
 
-        // Rounded input box
+
+        // ROUNDED INPUT BOX
+
         android.graphics.drawable.GradientDrawable field =
                 new android.graphics.drawable.GradientDrawable();
+
         field.setColor(card.data);
+
         field.setStroke((int) (1.5f * dp), border.data);
+
         field.setCornerRadius(14 * dp);
+
         input.setBackground(field);
-        input.setPadding((int) (16 * dp), (int) (14 * dp), (int) (16 * dp), (int) (14 * dp));
+
+        input.setPadding(
+                (int) (16 * dp),
+                (int) (14 * dp),
+                (int) (16 * dp),
+                (int) (14 * dp)
+        );
+
 
         androidx.appcompat.app.AlertDialog dialog =
                 new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+
                         .setBackground(box)
+
                         .setTitle("New category")
+
                         .setView(frame)
+
                         .setNegativeButton("Cancel", null)
+
                         .setPositiveButton("Add", null)
+
                         .create();
 
 
@@ -880,46 +911,96 @@ public class NotesActivity extends AppCompatActivity
 
 
     // =====================================
-    // CATEGORY FILTER CHIPS
+    // DELETE CATEGORY
     // =====================================
+
     private void confirmDeleteCategory(String name) {
+
         android.util.TypedValue card = new android.util.TypedValue();
+
         getTheme().resolveAttribute(R.attr.plutoCard, card, true);
+
         android.util.TypedValue text = new android.util.TypedValue();
+
         getTheme().resolveAttribute(R.attr.plutoText, text, true);
+
 
         android.graphics.drawable.GradientDrawable box =
                 new android.graphics.drawable.GradientDrawable();
+
         box.setColor(card.data);
-        box.setCornerRadius(24 * getResources().getDisplayMetrics().density);
+
+        box.setCornerRadius(
+                24 * getResources().getDisplayMetrics().density
+        );
+
 
         androidx.appcompat.app.AlertDialog dialog =
                 new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+
                         .setBackground(box)
+
                         .setTitle("Delete \"" + name + "\"?")
-                        .setMessage("Notes in this category will move to Study. They will not be deleted.")
+
+                        .setMessage(
+                                "Notes in this category will move to Study. They will not be deleted."
+                        )
+
                         .setPositiveButton("Delete", (d, w) -> {
+
                             for (Note n : allNotes) {
+
                                 if (name.equals(n.getCategory())) {
+
                                     n.setCategory(Note.CAT_STUDY);
-                                    notesRef.document(n.getId()).update("category", Note.CAT_STUDY);
+
+                                    notesRef.document(n.getId())
+                                            .update("category", Note.CAT_STUDY);
                                 }
                             }
+
                             savedCategories.remove(name);
-                            userRef.update("noteCategories", FieldValue.arrayRemove(name))
-                                    .addOnFailureListener(e -> Toast.makeText(this,
-                                            "Delete failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+
+                            userRef.update(
+                                    "noteCategories",
+                                    FieldValue.arrayRemove(name)
+                            ).addOnFailureListener(e ->
+
+                                    Toast.makeText(
+                                            this,
+                                            "Delete failed: " + e.getMessage(),
+                                            Toast.LENGTH_LONG
+                                    ).show()
+                            );
+
                             filterId = R.id.chipAll;
+
                             rebuildCategoryFilters();
+
                             refresh();
                         })
+
                         .setNegativeButton("Cancel", null)
+
                         .show();
 
-        // Force the message to follow the theme text colour
-        android.widget.TextView message = dialog.findViewById(android.R.id.message);
-        if (message != null) message.setTextColor(text.data);
+
+        // MESSAGE TEXT COLOUR
+
+        TextView message =
+                dialog.findViewById(android.R.id.message);
+
+        if (message != null) {
+
+            message.setTextColor(text.data);
+        }
     }
+
+
+    // =====================================
+    // CATEGORY FILTER CHIPS
+    // =====================================
+
     private void rebuildCategoryFilters() {
 
         ChipGroup group =
@@ -965,9 +1046,13 @@ public class NotesActivity extends AppCompatActivity
 
 
             chip.setChipCornerRadius(18 * density);
+
             chip.setChipMinHeight(34 * density);
+
             chip.setChipStrokeWidth(0f);
+
             chip.setTextSize(12f);
+
             chip.setEnsureMinTouchTargetSize(false);
 
 
@@ -986,11 +1071,18 @@ public class NotesActivity extends AppCompatActivity
                                     R.color.chip_text
                             )
             );
-            // Long press to delete
+
+
+            // LONG PRESS TO DELETE
+
             chip.setOnLongClickListener(v -> {
+
                 confirmDeleteCategory(name);
+
                 return true;
             });
+
+
             customFilters.put(chip.getId(), name);
 
             group.addView(chip);
@@ -1005,48 +1097,6 @@ public class NotesActivity extends AppCompatActivity
 
             group.check(R.id.chipAll);
         }
-    }
-
-
-    // =====================================
-    // EDGE TO EDGE
-    // =====================================
-
-    private void applyInsets() {
-
-        View header = findViewById(R.id.notesHeader);
-
-        View nav = findViewById(R.id.bottomNav);
-
-        int hTop = header.getPaddingTop();
-
-        int nBottom = nav.getPaddingBottom();
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-                root,
-                (v, insets) -> {
-
-                    Insets bars = insets.getInsets(
-                            WindowInsetsCompat.Type.systemBars()
-                    );
-
-                    header.setPadding(
-                            header.getPaddingLeft(),
-                            hTop + bars.top,
-                            header.getPaddingRight(),
-                            header.getPaddingBottom()
-                    );
-
-                    nav.setPadding(
-                            nav.getPaddingLeft(),
-                            nav.getPaddingTop(),
-                            nav.getPaddingRight(),
-                            nBottom + bars.bottom
-                    );
-
-                    return insets;
-                }
-        );
     }
 
 
@@ -1139,8 +1189,13 @@ public class NotesActivity extends AppCompatActivity
             return db.compareTo(da);
         });
 
+
         ListExtras.sort(shown);
-        adapter.submitList(shown, adapter::notifyDataSetChanged);
+
+        adapter.submitList(
+                shown,
+                adapter::notifyDataSetChanged
+        );
 
 
         // NOTES COUNT

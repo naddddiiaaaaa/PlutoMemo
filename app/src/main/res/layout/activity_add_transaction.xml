@@ -124,7 +124,6 @@
 
         </LinearLayout>
 
-
         <!-- TRANSACTION TYPE -->
 
         <TextView
@@ -182,221 +181,143 @@
 
         </RadioGroup>
 
-
         <!-- CATEGORY -->
-
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Choose a category"
-                android:textColor="?attr/plutoText"
-                android:textSize="18sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Required"
-                android:textColor="?attr/plutoPrimary"
-                android:textSize="11sp"
-                android:textStyle="bold"/>
-
-        </LinearLayout>
+            android:layout_marginTop="17dp"
+            android:text="Category"
+            android:textColor="?attr/plutoText"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="What is this transaction for?"
+            android:layout_marginTop="3dp"
+            android:text="Choose a category for your transaction."
             android:textColor="?attr/plutoTextSecondary"
-            android:textSize="13sp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Tap to select · Hold a category to edit or delete"
-            android:textColor="?attr/plutoTextSecondary"
-            android:textSize="11sp"/>
+            android:textSize="10sp" />
 
         <GridLayout
             android:id="@+id/categoryGrid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
+            android:layout_marginTop="5dp"
             android:columnCount="3"
-            android:orientation="horizontal"
-            android:useDefaultMargins="false"/>
-
+            android:orientation="horizontal" />
 
         <!-- AMOUNT -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
-            android:text="Amount"
+            android:layout_marginTop="17dp"
+            android:text="Amount (RM)"
             android:textColor="?attr/plutoText"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="How much was this transaction?"
-            android:textColor="?attr/plutoTextSecondary"
-            android:textSize="13sp"/>
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="76dp"
-            android:layout_marginTop="13dp"
-            android:background="@drawable/budget_input_background"
+            android:layout_height="58dp"
+            android:layout_marginTop="6dp"
+            android:background="?attr/plutoCard"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp">
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="RM"
                 android:textColor="?attr/plutoPrimary"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <View
-                android:layout_width="1dp"
-                android:layout_height="34dp"
-                android:layout_marginStart="14dp"
-                android:layout_marginEnd="12dp"
-                android:background="?attr/plutoBorder"/>
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/etAmount"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
                 android:background="@android:color/transparent"
                 android:hint="0.00"
                 android:inputType="numberDecimal"
-                android:padding="8dp"
-                android:selectAllOnFocus="true"
+                android:paddingStart="10dp"
                 android:textColor="?attr/plutoText"
                 android:textColorHint="?attr/plutoTextSecondary"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                android:singleLine="true"/>
+                android:textSize="21sp" />
 
         </LinearLayout>
 
-
         <!-- DESCRIPTION -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="27dp"
-            android:text="Description"
+            android:layout_marginTop="16dp"
+            android:text="Description (Optional)"
             android:textColor="?attr/plutoText"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Add a little detail to remember this transaction."
-            android:textColor="?attr/plutoTextSecondary"
-            android:textSize="13sp"/>
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/etDescription"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:layout_marginTop="13dp"
-            android:background="@drawable/budget_input_background"
-            android:gravity="top|start"
-            android:hint="Write something here... (optional)"
-            android:inputType="textCapSentences|textMultiLine"
-            android:padding="16dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="6dp"
+            android:background="?attr/plutoCard"
+            android:gravity="top"
+            android:hint="Add a short description..."
+            android:padding="12dp"
             android:textColor="?attr/plutoText"
             android:textColorHint="?attr/plutoTextSecondary"
-            android:textSize="15sp"
-            android:lineSpacingExtra="3dp"/>
-
+            android:textSize="12sp" />
 
         <!-- DATE -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="27dp"
+            android:layout_marginTop="16dp"
             android:text="Date"
             android:textColor="?attr/plutoText"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="When did this transaction happen?"
-            android:textColor="?attr/plutoTextSecondary"
-            android:textSize="13sp"/>
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/etDate"
             android:layout_width="match_parent"
-            android:layout_height="62dp"
-            android:layout_marginTop="13dp"
-            android:background="@drawable/budget_input_background"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="?attr/plutoCard"
             android:clickable="true"
-            android:drawableEnd="@android:drawable/ic_menu_my_calendar"
-            android:drawablePadding="12dp"
             android:focusable="false"
-            android:hint="Select a date"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
+            android:hint="Select date"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:textColor="?attr/plutoText"
             android:textColorHint="?attr/plutoTextSecondary"
-            android:textSize="15sp"/>
+            android:textSize="12sp" />
 
-
-        <!-- SAVE / UPDATE BUTTON -->
-
+        <!-- SAVE BUTTON -->
         <Button
             android:id="@+id/btnSaveTransaction"
             android:layout_width="match_parent"
-            android:layout_height="62dp"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="14dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
             android:backgroundTint="?attr/plutoPrimary"
-            android:elevation="4dp"
             android:text="Save Transaction"
             android:textAllCaps="false"
-            android:textColor="?attr/plutoCard"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            app:cornerRadius="18dp"/>
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:gravity="center"
-            android:layout_marginTop="2dp"
             android:text="A little progress adds up ✨"
             android:textColor="?attr/plutoTextSecondary"
-            android:textSize="12sp"/>
+            android:textSize="10sp" />
 
     </LinearLayout>
 

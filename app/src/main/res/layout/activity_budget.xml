@@ -6,45 +6,15 @@
     android:layout_height="match_parent"
     android:background="?attr/plutoBackground">
 
-    <!-- HEADER -->
-    <LinearLayout
-        android:id="@+id/budgetHeader"
-        android:layout_width="0dp"
+    <!-- SHARED PLUTOMEMO HEADER -->
+    <include
+        android:id="@+id/sharedAppHeader"
+        layout="@layout/shared_subpage_header"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/plutoPrimary"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="18dp"
-        android:paddingTop="18dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="22dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <ImageButton
-            android:id="@+id/backButton"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:src="@drawable/ic_back"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back to dashboard"
-            android:tint="?attr/plutoCard"
-            android:padding="10dp"
-            android:scaleType="centerInside" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
-            android:text="My Budget"
-            android:textColor="?attr/plutoCard"
-            android:textSize="27sp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <!-- MAIN CONTENT -->
     <ScrollView
@@ -54,7 +24,7 @@
         android:clipToPadding="false"
         android:fillViewport="true"
         android:paddingBottom="16dp"
-        app:layout_constraintTop_toBottomOf="@id/budgetHeader"
+        app:layout_constraintTop_toBottomOf="@id/sharedAppHeader"
         app:layout_constraintBottom_toTopOf="@id/fabAddTransaction"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -63,11 +33,45 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingTop="22dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="24dp">
+            android:padding="20dp">
 
+            <!-- PAGE HEADER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageButton
+                    android:id="@+id/backButton"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:src="@drawable/ic_back"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Back to dashboard"
+                    android:tint="?attr/plutoPrimary"
+                    android:padding="10dp"
+                    android:scaleType="centerInside"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:text="Budget"
+                    android:textColor="?attr/plutoText"
+                    android:textStyle="bold"
+                    android:textSize="26sp"/>
+            </LinearLayout>
+
+            <!-- PAGE SUBTITLE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Manage your income and expenses with ease."
+                android:textColor="?attr/plutoTextSecondary"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="18dp"/>
 
             <!-- MONTH SELECTOR -->
             <TextView
@@ -84,8 +88,7 @@
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:clickable="true"
-                android:focusable="true" />
-
+                android:focusable="true"/>
 
             <!-- BALANCE SUMMARY CARD -->
             <LinearLayout
@@ -104,7 +107,7 @@
                     android:text="TOTAL BALANCE"
                     android:textColor="?attr/plutoTextSecondary"
                     android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:id="@+id/tvBalance"
@@ -114,15 +117,14 @@
                     android:text="RM 0.00"
                     android:textColor="?attr/plutoText"
                     android:textSize="34sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginTop="21dp"
                     android:layout_marginBottom="18dp"
-                    android:background="?attr/plutoBorder" />
-
+                    android:background="?attr/plutoBorder"/>
 
                 <!-- INCOME AND EXPENSES -->
                 <LinearLayout
@@ -143,7 +145,7 @@
                             android:text="↗  Income"
                             android:textColor="#347B65"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"/>
 
                         <TextView
                             android:id="@+id/tvIncome"
@@ -153,10 +155,8 @@
                             android:text="RM 0.00"
                             android:textColor="#347B65"
                             android:textSize="19sp"
-                            android:textStyle="bold" />
-
+                            android:textStyle="bold"/>
                     </LinearLayout>
-
 
                     <!-- DIVIDER -->
                     <View
@@ -164,8 +164,7 @@
                         android:layout_height="match_parent"
                         android:layout_marginStart="8dp"
                         android:layout_marginEnd="20dp"
-                        android:background="?attr/plutoBorder" />
-
+                        android:background="?attr/plutoBorder"/>
 
                     <!-- EXPENSES -->
                     <LinearLayout
@@ -180,7 +179,7 @@
                             android:text="↘  Expenses"
                             android:textColor="#B56A83"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"/>
 
                         <TextView
                             android:id="@+id/tvExpenses"
@@ -190,14 +189,10 @@
                             android:text="RM 0.00"
                             android:textColor="#B56A83"
                             android:textSize="19sp"
-                            android:textStyle="bold" />
-
+                            android:textStyle="bold"/>
                     </LinearLayout>
-
                 </LinearLayout>
-
             </LinearLayout>
-
 
             <!-- VIEW EXPENSE BREAKDOWN BUTTON -->
             <com.google.android.material.button.MaterialButton
@@ -214,8 +209,7 @@
                 app:backgroundTint="?attr/plutoAccent2"
                 app:cornerRadius="18dp"
                 app:strokeColor="?attr/plutoBorder"
-                app:strokeWidth="1dp" />
-
+                app:strokeWidth="1dp"/>
 
             <!-- TRANSACTION HISTORY HEADING -->
             <LinearLayout
@@ -231,7 +225,7 @@
                     android:text="Transaction History"
                     android:textColor="?attr/plutoText"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="match_parent"
@@ -239,10 +233,8 @@
                     android:layout_marginTop="4dp"
                     android:text="Your income and expenses for this month"
                     android:textColor="?attr/plutoTextSecondary"
-                    android:textSize="12sp" />
-
+                    android:textSize="12sp"/>
             </LinearLayout>
-
 
             <!-- TRANSACTION LIST -->
             <LinearLayout
@@ -259,14 +251,36 @@
                     android:padding="28dp"
                     android:text="No transactions yet"
                     android:textColor="?attr/plutoTextSecondary"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"/>
+            </LinearLayout>
 
+            <!-- HIDDEN OLD CHART VIEWS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvExpenseBreakdownTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <LinearLayout
+                    android:id="@+id/pieChartContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+
+                <LinearLayout
+                    android:id="@+id/expenseCategoryList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
             </LinearLayout>
 
         </LinearLayout>
-
     </ScrollView>
-
 
     <!-- ADD TRANSACTION BUTTON -->
     <com.google.android.material.button.MaterialButton
@@ -287,8 +301,7 @@
         app:elevation="6dp"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <!-- BOTTOM NAVIGATION -->
     <include
@@ -298,34 +311,6 @@
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-
-    <!-- HIDDEN OLD CHART VIEWS
-         Kept temporarily so existing BudgetActivity code still works. -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvExpenseBreakdownTotal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <LinearLayout
-            android:id="@+id/pieChartContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-
-        <LinearLayout
-            android:id="@+id/expenseCategoryList"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-
-    </LinearLayout>
+        app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
