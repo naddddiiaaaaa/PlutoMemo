@@ -105,60 +105,204 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Personalize your PlutoMemo colors"
+                android:layout_marginTop="2dp"
+                android:text="13 looks - the dots preview main, background and accent colours"
                 android:textColor="?attr/plutoTextSecondary"
                 android:textSize="13sp"/>
 
-
-            <!-- Theme Options -->
             <RadioGroup
                 android:id="@+id/themeRadioGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="16dp">
+                android:layout_marginTop="4dp"
+                android:orientation="vertical">
 
-                <!-- Pluto Purple -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="LIGHT"
+                    android:textColor="?attr/plutoTextSecondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.1"/>
+
                 <RadioButton
                     android:id="@+id/themePurple"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="52dp"
                     android:buttonTint="?attr/plutoPrimary"
-                    android:padding="8dp"
+                    android:drawableEnd="@drawable/swatch_purple"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
                     android:text="Pluto Purple"
                     android:textColor="?attr/plutoText"
                     android:textSize="15sp"/>
 
-                <!-- Soft Pink -->
                 <RadioButton
                     android:id="@+id/themePink"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="52dp"
                     android:buttonTint="#D982A8"
-                    android:padding="8dp"
+                    android:drawableEnd="@drawable/swatch_pink"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
                     android:text="Soft Pink"
                     android:textColor="?attr/plutoText"
                     android:textSize="15sp"/>
 
-                <!-- Ocean Blue -->
                 <RadioButton
                     android:id="@+id/themeBlue"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="52dp"
                     android:buttonTint="#5489B8"
-                    android:padding="8dp"
+                    android:drawableEnd="@drawable/swatch_blue"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
                     android:text="Ocean Blue"
                     android:textColor="?attr/plutoText"
                     android:textSize="15sp"/>
 
-                <!-- Midnight -->
+                <RadioButton
+                    android:id="@+id/themeMint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#2E9470"
+                    android:drawableEnd="@drawable/swatch_mint"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Fresh Mint"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <RadioButton
+                    android:id="@+id/themeTeal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#1F8A99"
+                    android:drawableEnd="@drawable/swatch_teal"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Teal Lagoon"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <RadioButton
+                    android:id="@+id/themeBerry"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#C23B7A"
+                    android:drawableEnd="@drawable/swatch_berry"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Berry Rose"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <RadioButton
+                    android:id="@+id/themeSunset"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#D9622F"
+                    android:drawableEnd="@drawable/swatch_sunset"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Sunset Peach"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <RadioButton
+                    android:id="@+id/themeGold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#B87A00"
+                    android:drawableEnd="@drawable/swatch_gold"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Golden Sun"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <RadioButton
+                    android:id="@+id/themeLatte"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#8B5E3C"
+                    android:drawableEnd="@drawable/swatch_latte"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Warm Latte"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="DARK"
+                    android:textColor="?attr/plutoTextSecondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.1"/>
+
                 <RadioButton
                     android:id="@+id/themeMidnight"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="52dp"
                     android:buttonTint="#41445E"
-                    android:padding="8dp"
+                    android:drawableEnd="@drawable/swatch_midnight"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
                     android:text="Midnight"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <RadioButton
+                    android:id="@+id/themeForest"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#3DAA7D"
+                    android:drawableEnd="@drawable/swatch_forest"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Forest Night"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <RadioButton
+                    android:id="@+id/themeOcean"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#4C9BE8"
+                    android:drawableEnd="@drawable/swatch_ocean"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Deep Ocean"
+                    android:textColor="?attr/plutoText"
+                    android:textSize="15sp"/>
+
+                <RadioButton
+                    android:id="@+id/themeGraphite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:buttonTint="#D9822B"
+                    android:drawableEnd="@drawable/swatch_graphite"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="4dp"
+                    android:text="Graphite"
                     android:textColor="?attr/plutoText"
                     android:textSize="15sp"/>
 

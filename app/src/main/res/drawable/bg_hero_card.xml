@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gradient hero card for the dashboard greeting -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="?attr/plutoPrimary"
+                android:endColor="?attr/plutoPrimaryEnd"/>
+            <corners android:radius="26dp"/>
+        </shape>
+    </item>
+    <!-- soft decorative circles -->
+    <item
+        android:width="74dp"
+        android:height="74dp"
+        android:gravity="end|top"
+        android:end="56dp"
+        android:top="-0dp">
+        <shape android:shape="oval">
+            <solid android:color="#1FFFFFFF"/>
+        </shape>
+    </item>
+    <item
+        android:width="40dp"
+        android:height="40dp"
+        android:gravity="end|bottom"
+        android:end="14dp"
+        android:bottom="4dp">
+        <shape android:shape="oval">
+            <solid android:color="#17FFFFFF"/>
+        </shape>
+    </item>
+</layer-list>

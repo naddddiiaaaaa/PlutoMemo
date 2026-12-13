@@ -105,8 +105,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="21dp"
+                android:background="@drawable/bg_hero_card_cute"
+                android:clipToOutline="true"
+                android:paddingStart="21dp"
+                android:paddingTop="21dp"
+                android:paddingEnd="76dp"
+                android:paddingBottom="21dp"
                 android:layout_marginTop="23dp"
                 android:elevation="3dp">
 
@@ -114,7 +118,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="WELCOME BACK  ✨"
-                    android:textColor="?attr/plutoPrimary"
+                    android:textColor="?attr/plutoCard"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.06"/>
@@ -124,10 +128,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Hello!"
-                    android:textColor="?attr/plutoText"
+                    android:textColor="?attr/plutoCard"
                     android:textSize="25sp"
                     android:textStyle="bold"
-                    android:fontFamily="sans"
                     android:layout_marginTop="9dp"/>
 
                 <TextView
@@ -135,11 +138,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Your day starts here."
-                    android:textColor="?attr/plutoTextSecondary"
+                    android:textColor="?attr/plutoCard"
+                    android:alpha="0.85"
                     android:textSize="13sp"
                     android:layout_marginTop="5dp"/>
 
             </LinearLayout>
+
+
 
             <!-- TODAY'S QUOTE -->
             <LinearLayout

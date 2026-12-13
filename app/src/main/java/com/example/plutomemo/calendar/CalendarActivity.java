@@ -469,7 +469,7 @@ public class CalendarActivity extends AppCompatActivity {
             selectedBackground.setCornerRadius(dp(20));
 
             number.setBackground(selectedBackground);
-            number.setTextColor(Color.WHITE);
+            number.setTextColor(resolveColor(R.attr.plutoCard));
 
         } else if (isToday) {
 

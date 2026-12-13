@@ -142,7 +142,7 @@
             android:text="Create Account"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="@color/pluto_white"
+            android:textColor="?attr/plutoCard"
             android:backgroundTint="?attr/plutoPrimary"
             android:layout_marginTop="25dp"
             android:padding="12dp"/>

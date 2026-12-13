@@ -6,6 +6,10 @@
     <attr name="plutoText" format="color"/>
     <attr name="plutoTextSecondary" format="color"/>
     <attr name="plutoPrimary" format="color"/>
+    <attr name="plutoPrimaryEnd" format="color"/>
+    <attr name="plutoDeco1" format="color"/>
+    <attr name="plutoDeco2" format="color"/>
+    <attr name="plutoDeco3" format="color"/>
     <attr name="plutoAccent1" format="color"/>
     <attr name="plutoAccent2" format="color"/>
     <attr name="plutoAccent3" format="color"/>

@@ -208,7 +208,7 @@
         android:layout_margin="16dp"
         android:contentDescription="Create new note"
         app:srcCompat="@drawable/ic_add"
-        app:tint="@android:color/white"
+        app:tint="?attr/plutoCard"
         app:backgroundTint="?attr/plutoPrimary"
         app:elevation="5dp"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"

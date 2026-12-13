@@ -18,6 +18,15 @@ public class ThemeManager {
     public static final String PINK = "Soft Pink";
     public static final String BLUE = "Ocean Blue";
     public static final String MIDNIGHT = "Midnight";
+    public static final String MINT = "Fresh Mint";
+    public static final String TEAL = "Teal Lagoon";
+    public static final String BERRY = "Berry Rose";
+    public static final String SUNSET = "Sunset Peach";
+    public static final String GOLD = "Golden Sun";
+    public static final String LATTE = "Warm Latte";
+    public static final String FOREST = "Forest Night";
+    public static final String OCEAN = "Deep Ocean";
+    public static final String GRAPHITE = "Graphite";
 
     private static final String PREFS = "pluto_prefs";
     private static final String KEY_THEME = "theme_name";
@@ -41,6 +50,15 @@ public class ThemeManager {
         if (PINK.equals(themeName)) return R.style.Theme_PlutoMemo_Pink;
         if (BLUE.equals(themeName)) return R.style.Theme_PlutoMemo_Blue;
         if (MIDNIGHT.equals(themeName)) return R.style.Theme_PlutoMemo_Midnight;
+        if (MINT.equals(themeName)) return R.style.Theme_PlutoMemo_Mint;
+        if (TEAL.equals(themeName)) return R.style.Theme_PlutoMemo_Teal;
+        if (BERRY.equals(themeName)) return R.style.Theme_PlutoMemo_Berry;
+        if (SUNSET.equals(themeName)) return R.style.Theme_PlutoMemo_Sunset;
+        if (GOLD.equals(themeName)) return R.style.Theme_PlutoMemo_Gold;
+        if (LATTE.equals(themeName)) return R.style.Theme_PlutoMemo_Latte;
+        if (FOREST.equals(themeName)) return R.style.Theme_PlutoMemo_Forest;
+        if (OCEAN.equals(themeName)) return R.style.Theme_PlutoMemo_Ocean;
+        if (GRAPHITE.equals(themeName)) return R.style.Theme_PlutoMemo_Graphite;
         return R.style.Theme_PlutoMemo_Purple;
     }
 

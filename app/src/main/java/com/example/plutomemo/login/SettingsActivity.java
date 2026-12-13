@@ -97,6 +97,15 @@ public class SettingsActivity extends AppCompatActivity {
         if (ThemeManager.PINK.equals(themeName)) return R.id.themePink;
         if (ThemeManager.BLUE.equals(themeName)) return R.id.themeBlue;
         if (ThemeManager.MIDNIGHT.equals(themeName)) return R.id.themeMidnight;
+        if (ThemeManager.MINT.equals(themeName)) return R.id.themeMint;
+        if (ThemeManager.TEAL.equals(themeName)) return R.id.themeTeal;
+        if (ThemeManager.BERRY.equals(themeName)) return R.id.themeBerry;
+        if (ThemeManager.SUNSET.equals(themeName)) return R.id.themeSunset;
+        if (ThemeManager.GOLD.equals(themeName)) return R.id.themeGold;
+        if (ThemeManager.LATTE.equals(themeName)) return R.id.themeLatte;
+        if (ThemeManager.FOREST.equals(themeName)) return R.id.themeForest;
+        if (ThemeManager.OCEAN.equals(themeName)) return R.id.themeOcean;
+        if (ThemeManager.GRAPHITE.equals(themeName)) return R.id.themeGraphite;
         return R.id.themePurple;
     }
 
@@ -105,6 +114,15 @@ public class SettingsActivity extends AppCompatActivity {
         if (radioId == R.id.themePink) return ThemeManager.PINK;
         if (radioId == R.id.themeBlue) return ThemeManager.BLUE;
         if (radioId == R.id.themeMidnight) return ThemeManager.MIDNIGHT;
+        if (radioId == R.id.themeMint) return ThemeManager.MINT;
+        if (radioId == R.id.themeTeal) return ThemeManager.TEAL;
+        if (radioId == R.id.themeBerry) return ThemeManager.BERRY;
+        if (radioId == R.id.themeSunset) return ThemeManager.SUNSET;
+        if (radioId == R.id.themeGold) return ThemeManager.GOLD;
+        if (radioId == R.id.themeLatte) return ThemeManager.LATTE;
+        if (radioId == R.id.themeForest) return ThemeManager.FOREST;
+        if (radioId == R.id.themeOcean) return ThemeManager.OCEAN;
+        if (radioId == R.id.themeGraphite) return ThemeManager.GRAPHITE;
         return null;
     }
 }
