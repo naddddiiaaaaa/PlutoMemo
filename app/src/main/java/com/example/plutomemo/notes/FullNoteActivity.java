@@ -5,6 +5,9 @@ import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
 import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,10 +18,13 @@ import com.example.plutomemo.R;
 import com.example.plutomemo.login.ThemeManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
@@ -238,49 +244,106 @@ public class FullNoteActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    private com.google.android.material.dialog.MaterialAlertDialogBuilder roundedDialog() {
+        android.util.TypedValue card = new android.util.TypedValue();
+        getTheme().resolveAttribute(R.attr.plutoCard, card, true);
+        GradientDrawable box = new GradientDrawable();
+        box.setColor(card.data);
+        box.setCornerRadius(24 * getResources().getDisplayMetrics().density);
+        return new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setBackground(box);
+    }
+
     private void pickCategory() {
         user().get().addOnCompleteListener(task -> {
+            List<String> list = new ArrayList<>(Arrays.asList(Note.CAT_STUDY, Note.CAT_PERSONAL));
+            if (task.isSuccessful() && task.getResult().get("noteCategories") instanceof List)
+                for (Object o : (List<?>) task.getResult().get("noteCategories"))
+                    if (!list.contains(String.valueOf(o))) list.add(String.valueOf(o));
 
-            List<String> list = new ArrayList<>(
-                    Arrays.asList(
-                            Note.CAT_STUDY,
-                            Note.CAT_PERSONAL
-                    )
-            );
+            List<String> options = new ArrayList<>(list);
+            options.add("+ Category");
 
-            if (task.isSuccessful() &&
-                    task.getResult() != null &&
-                    task.getResult().get("noteCategories") instanceof List) {
-
-                for (Object o : (List<?>)
-                        task.getResult().get("noteCategories")) {
-
-                    String value = String.valueOf(o);
-
-                    if (!list.contains(value)) {
-                        list.add(value);
-                    }
-                }
-            }
-
-            themedDialog("Category",
-                    list.toArray(new String[0]),
-                    (d, i) -> {
-                        note.setCategory(list.get(i));
-                        showChips();
-                    });
+            roundedDialog().setTitle("Category")
+                    .setAdapter(ListExtras.themed(this, options.toArray(new String[0])), (d, i) -> {
+                        if (i == list.size()) {
+                            addCategory();
+                        } else {
+                            note.setCategory(list.get(i));
+                            showChips();
+                        }
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
         });
     }
 
+    private void addCategory() {
+        float dp = getResources().getDisplayMetrics().density;
+        android.util.TypedValue border = new android.util.TypedValue();
+        getTheme().resolveAttribute(R.attr.plutoBorder, border, true);
+
+        EditText input = new EditText(this);
+        input.setHint("e.g. FYP");
+        input.setSingleLine(true);
+
+        GradientDrawable field = new GradientDrawable();
+        field.setColor(Color.TRANSPARENT);
+        field.setStroke((int) (1.5f * dp), border.data);
+        field.setCornerRadius(14 * dp);
+        input.setBackground(field);
+        input.setPadding((int) (16 * dp), (int) (14 * dp), (int) (16 * dp), (int) (14 * dp));
+
+        FrameLayout frame = new FrameLayout(this);
+        frame.setPadding((int) (24 * dp), (int) (8 * dp), (int) (24 * dp), 0);
+        frame.addView(input, new FrameLayout.LayoutParams(-1, -2));
+
+        roundedDialog().setTitle("New category")
+                .setView(frame)
+                .setPositiveButton("Add", (d, w) -> {
+                    String name = input.getText().toString().trim();
+                    if (name.isEmpty()) return;
+                    user().set(Collections.singletonMap("noteCategories", FieldValue.arrayUnion(name)),
+                            SetOptions.merge());
+                    note.setCategory(name);
+                    showChips();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
     private void pickColour() {
-        String[] names = {
-                "Pink", "Peach", "Yellow",
-                "Mint", "Blue", "Purple"
+        String[] names = {"Pink", "Peach", "Yellow", "Mint", "Blue", "Purple"};
+        float dp = getResources().getDisplayMetrics().density;
+        android.util.TypedValue text = new android.util.TypedValue();
+        getTheme().resolveAttribute(R.attr.plutoText, text, true);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(
+                this, android.R.layout.simple_list_item_1, names) {
+            @Override
+            public android.view.View getView(int position, android.view.View old, android.view.ViewGroup parent) {
+                TextView row = (TextView) super.getView(position, old, parent);
+
+                GradientDrawable dot = new GradientDrawable();
+                dot.setShape(GradientDrawable.OVAL);
+                dot.setColor(Color.parseColor(Note.PALETTE[position]));
+                dot.setStroke((int) (1 * dp), 0x55000000);
+                dot.setSize((int) (24 * dp), (int) (24 * dp));
+
+                row.setCompoundDrawablesRelativeWithIntrinsicBounds(dot, null, null, null);
+                row.setCompoundDrawablePadding((int) (16 * dp));
+                row.setPadding((int) (24 * dp), 0, (int) (24 * dp), 0);
+                row.setTextColor(text.data);
+                return row;
+            }
         };
 
-        themedDialog("Note colour", names, (d, i) -> {
-            note.setColor(Note.PALETTE[i]);
-            showChips();
-        });
+        roundedDialog().setTitle("Note colour")
+                .setAdapter(adapter, (d, i) -> {
+                    note.setColor(Note.PALETTE[i]);
+                    showChips();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }

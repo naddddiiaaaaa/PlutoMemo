@@ -44,6 +44,13 @@ public class ThemeManager {
     /** Call at the very start of onCreate (before super.onCreate). */
     public static void apply(Activity activity) {
         activity.setTheme(styleFor(getSaved(activity)));
+
+        // Popups, menus and pickers follow the theme (dark themes get dark widgets)
+        android.util.TypedValue background = new android.util.TypedValue();
+        activity.getTheme().resolveAttribute(R.attr.plutoBackground, background, true);
+        boolean dark = androidx.core.graphics.ColorUtils.calculateLuminance(background.data) < 0.4;
+        activity.getTheme().applyStyle(
+                dark ? R.style.ThemeOverlay_Pluto_Dark : R.style.ThemeOverlay_Pluto_Light, true);
     }
 
     public static int styleFor(String themeName) {
