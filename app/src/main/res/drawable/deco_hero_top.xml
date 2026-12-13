@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Decoration for bg_hero_card_cute. Colours come from the current theme, so it adapts to every theme. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="90dp"
+    android:viewportWidth="120"
+    android:viewportHeight="90">
+    <path
+        android:fillColor="?attr/plutoDeco2"
+        android:fillAlpha="0.92"
+        android:pathData="M46,14 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0"/>
+    <path
+        android:fillColor="?attr/plutoDeco1"
+        android:fillAlpha="0.9"
+        android:pathData="M73,18 a27,27 0 1,0 54,0 a27,27 0 1,0 -54,0"/>
+    <path
+        android:fillColor="?attr/plutoCard"
+        android:fillAlpha="0.7"
+        android:pathData="M65,58 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"/>
+</vector>

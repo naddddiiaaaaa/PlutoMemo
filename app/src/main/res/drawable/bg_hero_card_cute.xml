@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cute, colourful hero card background.
+     Base = theme gradient. Blobs, sparkles, hearts and dots use the theme's accent colours,
+     so it re-colours itself for every theme. Decorations sit on the right side only,
+     so text on the left stays readable. Use with android:clipToOutline="true". -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="?attr/plutoPrimary"
+                android:endColor="?attr/plutoPrimaryEnd"/>
+            <corners android:radius="28dp"/>
+        </shape>
+    </item>
+    <item
+        android:drawable="@drawable/deco_hero_top"
+        android:width="120dp"
+        android:height="90dp"
+        android:gravity="end|top"/>
+    <item
+        android:drawable="@drawable/deco_hero_bottom"
+        android:width="130dp"
+        android:height="80dp"
+        android:gravity="end|bottom"/>
+    <item
+        android:drawable="@drawable/deco_hero_sparkles"
+        android:width="100dp"
+        android:height="100dp"
+        android:gravity="end|center_vertical"
+        android:end="14dp"/>
+</layer-list>

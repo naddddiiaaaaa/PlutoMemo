@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Decoration for bg_hero_card_cute. Colours come from the current theme, so it adapts to every theme. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="?attr/plutoCard"
+        android:fillAlpha="0.95"
+        android:pathData="M46,32 Q46,46 60,46 Q46,46 46,60 Q46,46 32,46 Q46,46 46,32 Z"/>
+    <path
+        android:fillColor="?attr/plutoCard"
+        android:fillAlpha="0.9"
+        android:pathData="M78,19 Q78,26 85,26 Q78,26 78,33 Q78,26 71,26 Q78,26 78,19 Z"/>
+    <path
+        android:fillColor="?attr/plutoDeco3"
+        android:fillAlpha="1.0"
+        android:pathData="M24,70 Q24,76 30,76 Q24,76 24,82 Q24,76 18,76 Q24,76 24,70 Z"/>
+    <group android:translateX="70" android:translateY="70" android:scaleX="0.62" android:scaleY="0.62">
+        <path
+            android:fillColor="?attr/plutoDeco2"
+            android:fillAlpha="1.0"
+            android:pathData="M12,21.35l-1.45,-1.32C5.4,15.36 2,12.28 2,8.5 2,5.42 4.42,3 7.5,3c1.74,0 3.41,0.81 4.5,2.09C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.42 22,8.5c0,3.78 -3.4,6.86 -8.55,11.54L12,21.35z"/>
+    </group>
+    <path
+        android:fillColor="?attr/plutoDeco3"
+        android:fillAlpha="1.0"
+        android:pathData="M15.6,24 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0"/>
+    <path
+        android:fillColor="?attr/plutoCard"
+        android:fillAlpha="0.8"
+        android:pathData="M57.6,90 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0"/>
+    <path
+        android:fillColor="?attr/plutoDeco1"
+        android:fillAlpha="1.0"
+        android:pathData="M89.8,52 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0"/>
+</vector>
