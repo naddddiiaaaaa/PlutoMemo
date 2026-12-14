@@ -46,7 +46,7 @@ class NoteExtras {
                     else toast("Microphone permission needed");
                 });
 
-        add("📎", v -> picker.launch(new String[]{"*/*"}));
+        add("📎", v -> picker.launch(new String[]{"image/*", "application/pdf"}));
         add("✏️", v -> draw(null));
         add("🗂", v -> list());
         add("📷", v -> {
@@ -108,15 +108,25 @@ class NoteExtras {
                 view = b;
             } else {
                 String type = a.getContentResolver().getType(uri);
-                if (!"file".equals(uri.getScheme()) && (type == null || !type.startsWith("image/"))) continue;
-                ImageView image = new ImageView(a);
-                image.setImageBitmap(load(uri));
-                image.setAdjustViewBounds(true);
-                image.setPadding(0, 16, 0, 16);
-                view = image;
+                if ("application/pdf".equals(type)) {
+                    // PDF: show the file name, tap to open it
+                    Button b = new Button(a);
+                    b.setText("📄 " + item.split("\n")[0]);
+                    b.setAllCaps(false);
+                    b.setOnClickListener(v -> open(uri));
+                    view = b;
+                } else if ("file".equals(uri.getScheme()) || (type != null && type.startsWith("image/"))) {
+                    ImageView image = new ImageView(a);
+                    image.setImageBitmap(load(uri));
+                    image.setAdjustViewBounds(true);
+                    image.setPadding(0, 16, 0, 16);
+                    view = image;
+                } else {
+                    continue;
+                }
             }
             // Tap a drawing to edit it
-            if (item.startsWith("Drawing")) view.setOnClickListener(v -> draw(item));
+            if (item.startsWith("Drawing") && "file".equals(uri.getScheme())) view.setOnClickListener(v -> draw(item));
             view.setOnLongClickListener(v -> {
                 new AlertDialog.Builder(a).setTitle("Remove this item?")
                         .setPositiveButton("Remove", (d, w) -> remove(item))
