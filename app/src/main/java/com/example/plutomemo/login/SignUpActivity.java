@@ -11,6 +11,29 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.LinearLayout;
+import androidx.credentials.CredentialManager;
+import android.os.CancellationSignal;
+
+import androidx.core.content.ContextCompat;
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.NoCredentialException;
+
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.SetOptions;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -29,6 +52,8 @@ public class SignUpActivity extends AppCompatActivity {
     private Button signupButton;
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
+    private LinearLayout googleButton;
+    private CredentialManager credentialManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +65,10 @@ public class SignUpActivity extends AppCompatActivity {
         emailInput = findViewById(R.id.emailInput);
         passwordInput = findViewById(R.id.passwordInput);
         confirmPasswordInput = findViewById(R.id.confirmPasswordInput);
+        credentialManager = CredentialManager.create(this);
+
+        googleButton = findViewById(R.id.googleButton);
+        googleButton.setOnClickListener(v -> signInWithGoogle());
 
         ImageButton togglePasswordVisibility = findViewById(R.id.togglePasswordVisibility);
         ImageButton toggleConfirmPasswordVisibility = findViewById(R.id.toggleConfirmPasswordVisibility);
@@ -156,6 +185,8 @@ public class SignUpActivity extends AppCompatActivity {
 
                     ThemeManager.save(getApplicationContext(), ThemeManager.PURPLE);
 
+                    final String finalUsername = username;
+
                     db.collection("users")
                             .document(uid)
                             .set(user)
@@ -180,8 +211,226 @@ public class SignUpActivity extends AppCompatActivity {
                 });
     }
 
+
+    private void signInWithGoogle() {
+
+        setLoading(true);
+
+        GetSignInWithGoogleOption googleOption =
+                new GetSignInWithGoogleOption.Builder(
+                        getString(R.string.default_web_client_id)
+                ).build();
+
+        GetCredentialRequest request =
+                new GetCredentialRequest.Builder()
+                        .addCredentialOption(googleOption)
+                        .build();
+
+        credentialManager.getCredentialAsync(
+                this,
+                request,
+                new CancellationSignal(),
+                ContextCompat.getMainExecutor(this),
+
+                new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+
+                    @Override
+                    public void onResult(GetCredentialResponse result) {
+                        handleGoogleCredential(result.getCredential());
+                    }
+
+                    @Override
+                    public void onError(GetCredentialException e) {
+
+                        setLoading(false);
+
+                        if (e instanceof GetCredentialCancellationException) {
+                            return;
+                        }
+
+                        String message = (e instanceof NoCredentialException)
+                                ? "No Google account found on this device."
+                                : "Google sign-in failed. Please try again.";
+
+                        Toast.makeText(
+                                SignUpActivity.this,
+                                message,
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                }
+        );
+    }
+
+    private void handleGoogleCredential(Credential credential) {
+
+        if (credential instanceof CustomCredential
+                && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                .equals(credential.getType())) {
+
+            GoogleIdTokenCredential googleCredential =
+                    GoogleIdTokenCredential.createFrom(credential.getData());
+
+            firebaseAuthWithGoogle(googleCredential.getIdToken());
+            return;
+        }
+
+        setLoading(false);
+
+        Toast.makeText(
+                this,
+                "Unsupported sign-in type.",
+                Toast.LENGTH_LONG
+        ).show();
+    }
+
+    private void firebaseAuthWithGoogle(String idToken) {
+
+        AuthCredential firebaseCredential =
+                GoogleAuthProvider.getCredential(idToken, null);
+
+        mAuth.signInWithCredential(firebaseCredential)
+                .addOnCompleteListener(this, task -> {
+
+                    FirebaseUser user = mAuth.getCurrentUser();
+
+                    if (task.isSuccessful() && user != null) {
+
+                        ensureGoogleUserDocument(user);
+
+                    } else {
+
+                        setLoading(false);
+
+                        Toast.makeText(
+                                this,
+                                AuthErrors.friendly(task.getException()),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
+    }
+
+
+    private void ensureGoogleUserDocument(FirebaseUser user) {
+
+        String uid = user.getUid();
+
+        String email = user.getEmail();
+
+        String username = user.getDisplayName();
+
+        // Use the email prefix if Google does not provide a display name.
+        if (TextUtils.isEmpty(username)) {
+            username = email != null && email.contains("@")
+                    ? email.substring(0, email.indexOf("@"))
+                    : "User";
+        }
+
+        final String finalUsername = username;
+
+        Map<String, Object> userData = new HashMap<>();
+
+        db.collection("users")
+                .document(uid)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+
+                    if (!snapshot.exists()) {
+
+                        // New Google user
+                        userData.put("username", finalUsername);
+                        userData.put("email", email);
+                        userData.put("themeName", ThemeManager.PURPLE);
+                        userData.put("createdAt", FieldValue.serverTimestamp());
+
+                        ThemeManager.save(
+                                getApplicationContext(),
+                                ThemeManager.PURPLE
+                        );
+
+                    } else {
+
+                        // Existing Google user: preserve their profile and theme.
+                        if (TextUtils.isEmpty(snapshot.getString("username"))) {
+                            userData.put("username", finalUsername);
+                        }
+
+                        if (email != null) {
+                            userData.put("email", email);
+                        }
+
+                        if (TextUtils.isEmpty(snapshot.getString("themeName"))) {
+                            userData.put("themeName", ThemeManager.PURPLE);
+                        }
+                    }
+
+                    if (userData.isEmpty()) {
+                        goToDashboard();
+                        return;
+                    }
+
+                    db.collection("users")
+                            .document(uid)
+                            .set(userData, SetOptions.merge())
+                            .addOnCompleteListener(saveTask -> {
+
+                                if (!saveTask.isSuccessful()) {
+                                    Toast.makeText(
+                                            this,
+                                            "Signed in, but some profile details could not be saved.",
+                                            Toast.LENGTH_LONG
+                                    ).show();
+                                }
+
+                                goToDashboard();
+                            });
+
+                })
+                .addOnFailureListener(e -> {
+
+                    Toast.makeText(
+                            this,
+                            "Signed in, but unable to retrieve your profile.",
+                            Toast.LENGTH_LONG
+                    ).show();
+
+                    goToDashboard();
+                });
+    }
+
+    private void goToDashboard() {
+
+        ThemeManager.syncFromCloud(
+                getApplicationContext(),
+                () -> {
+
+                    Intent intent = new Intent(
+                            SignUpActivity.this,
+                            DashboardActivity.class
+                    );
+
+                    intent.setFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK |
+                                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    );
+
+                    startActivity(intent);
+                    finish();
+                }
+        );
+    }
+
+
+
     private void setLoading(boolean loading) {
         signupButton.setEnabled(!loading);
-        signupButton.setText(loading ? "Creating account..." : "Create Account");
+        googleButton.setEnabled(!loading);
+
+        googleButton.setAlpha(loading ? 0.5f : 1.0f);
+
+        signupButton.setText(
+                loading ? "Please wait..." : "Create Account"
+        );
     }
 }

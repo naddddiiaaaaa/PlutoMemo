@@ -1,5 +1,35 @@
 package com.example.plutomemo.login;
 
+import android.os.CancellationSignal;
+import android.view.View;
+import android.widget.LinearLayout;
+
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.Credential;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.NoCredentialException;
+
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
+
+import java.util.HashMap;
+import java.util.Map;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
@@ -26,6 +56,9 @@ public class LoginActivity extends AppCompatActivity {
     private EditText emailInput, passwordInput;
     private Button loginButton;
     private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
+    private LinearLayout googleButton;
+    private CredentialManager credentialManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +90,21 @@ public class LoginActivity extends AppCompatActivity {
         TextView forgotPassword = findViewById(R.id.forgotPassword);
 
         mAuth = FirebaseAuth.getInstance();
+
+        db = FirebaseFirestore.getInstance();
+        credentialManager = CredentialManager.create(this);
+        googleButton = findViewById(R.id.googleButton);
+        googleButton.setOnClickListener(v -> signInWithGoogle());
+
+        // Keep the form clear of the status / navigation bars (decorations stay behind them)
+        View scroll = findViewById(R.id.loginScroll);
+        ViewCompat.setOnApplyWindowInsetsListener(scroll, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
+
+        ViewCompat.requestApplyInsets(scroll);
 
         loginButton.setOnClickListener(v -> loginUser());
         forgotPassword.setOnClickListener(v -> resetPassword());
@@ -123,7 +171,134 @@ public class LoginActivity extends AppCompatActivity {
 
     private void setLoading(boolean loading, String buttonText) {
         loginButton.setEnabled(!loading);
+        googleButton.setEnabled(!loading);
+        googleButton.setAlpha(loading ? 0.6f : 1f);
         loginButton.setText(buttonText);
+    }
+
+    // ==========================================
+// GOOGLE SIGN-IN
+// ==========================================
+
+    private void signInWithGoogle() {
+
+        setLoading(true, "Please wait...");
+
+        GetSignInWithGoogleOption googleOption =
+                new GetSignInWithGoogleOption.Builder(getString(R.string.default_web_client_id))
+                        .build();
+
+        GetCredentialRequest request = new GetCredentialRequest.Builder()
+                .addCredentialOption(googleOption)
+                .build();
+
+        credentialManager.getCredentialAsync(
+                this,
+                request,
+                new CancellationSignal(),
+                ContextCompat.getMainExecutor(this),
+                new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+
+                    @Override
+                    public void onResult(GetCredentialResponse result) {
+                        handleGoogleCredential(result.getCredential());
+                    }
+
+                    @Override
+                    public void onError(GetCredentialException e) {
+                        setLoading(false, "Log In");
+
+                        // User just closed the Google sheet - say nothing
+                        if (e instanceof GetCredentialCancellationException) {
+                            return;
+                        }
+
+                        String message = (e instanceof NoCredentialException)
+                                ? "No Google account found on this device. Add one in your phone settings."
+                                : "Google sign-in failed. Please try again.";
+                        Toast.makeText(LoginActivity.this, message, Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void handleGoogleCredential(Credential credential) {
+
+        if (credential instanceof CustomCredential
+                && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                .equals(credential.getType())) {
+
+            GoogleIdTokenCredential googleCredential =
+                    GoogleIdTokenCredential.createFrom(credential.getData());
+
+            firebaseAuthWithGoogle(googleCredential.getIdToken());
+            return;
+        }
+
+        setLoading(false, "Log In");
+        Toast.makeText(this, "Unsupported sign-in type.", Toast.LENGTH_LONG).show();
+    }
+
+    private void firebaseAuthWithGoogle(String idToken) {
+
+        AuthCredential firebaseCredential = GoogleAuthProvider.getCredential(idToken, null);
+
+        mAuth.signInWithCredential(firebaseCredential)
+                .addOnCompleteListener(this, task -> {
+
+                    FirebaseUser user = mAuth.getCurrentUser();
+
+                    if (task.isSuccessful() && user != null) {
+                        // First Google login? Create their profile, then sync theme and go in
+                        ensureUserDocument(user, () ->
+                                ThemeManager.syncFromCloud(getApplicationContext(), this::goToDashboard));
+                    } else {
+                        setLoading(false, "Log In");
+                        Toast.makeText(this,
+                                AuthErrors.friendly(task.getException()),
+                                Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    /** Email sign-ups get a Firestore profile in SignUpActivity; Google users need one too. */
+    private void ensureUserDocument(FirebaseUser user, Runnable onDone) {
+
+        DocumentReference ref = db.collection("users").document(user.getUid());
+
+        ref.get().addOnCompleteListener(task -> {
+
+            if (!task.isSuccessful() || task.getResult() == null) {
+                onDone.run();   // offline etc. - don't overwrite anything
+                return;
+            }
+
+            boolean exists = task.getResult().exists();
+            String savedName = task.getResult().getString("username");
+
+            if (exists && savedName != null && !savedName.isEmpty()) {
+                onDone.run();   // returning user, profile already there
+                return;
+            }
+
+            String name = user.getDisplayName();
+            if (name == null || name.trim().isEmpty()) {
+                String email = user.getEmail() == null ? "Pluto" : user.getEmail();
+                name = email.split("@")[0];
+            }
+            if (name.length() > 30) {
+                name = name.substring(0, 30);   // Edit Profile limits usernames to 30
+            }
+
+            Map<String, Object> data = new HashMap<>();
+            data.put("username", name);
+            data.put("email", user.getEmail());
+            if (!exists) {
+                data.put("themeName", ThemeManager.PURPLE);
+                data.put("createdAt", FieldValue.serverTimestamp());
+            }
+
+            ref.set(data, SetOptions.merge()).addOnCompleteListener(t -> onDone.run());
+        });
     }
 
     private void resetPassword() {
