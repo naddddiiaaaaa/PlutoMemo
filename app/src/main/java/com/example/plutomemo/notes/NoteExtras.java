@@ -106,7 +106,7 @@ class NoteExtras {
 
         showAudio();
 
-        add("📎\uFE0E", v -> picker.launch(
+        add("📎", v -> picker.launch(
                 new String[]{"image/*", "application/pdf"}
         ));
 
