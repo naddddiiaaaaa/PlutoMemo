@@ -143,9 +143,10 @@ class NoteExtras {
                 inline.addView(view, new LinearLayout.LayoutParams(-1, -2));
             }
         }
-        float density = a.getResources().getDisplayMetrics().density;
-        ((EditText) a.findViewById(R.id.tvFullNoteContent))
-                .setMinHeight((int) ((inline.getChildCount() > 0 ? 80 : 400) * density));
+        EditText body = a.findViewById(R.id.tvFullNoteContent);
+        int min = dp(inline.getChildCount() > 0 ? 80 : 400);
+        body.setMinHeight(min);
+        body.setMinimumHeight(min); // XML minHeight also sets this one
     }
 
     /** Black card with the date, length and a Play button. */
@@ -291,7 +292,6 @@ class NoteExtras {
             toast("No app can open this file");
         }
     }
-
     private void draw(String item) {
         Bitmap old = item == null ? null
                 : BitmapFactory.decodeFile(Uri.parse(item.split("\n")[1]).getPath());
