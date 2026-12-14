@@ -97,6 +97,9 @@ class NoteExtras {
         // Audio recordings stay above the note body.
         parent.addView(top, 0);
 
+        // Lets a tap on an attachment reach this object.
+        body.setTag(this);
+
         registerLaunchers();
 
         restoreAttachments();
@@ -881,6 +884,28 @@ class NoteExtras {
     }
 
     // =================================================
+    // TAPPED ATTACHMENT: OPEN OR DELETE
+    // =================================================
+
+    private void options(NoteAttachment attachment) {
+
+        new AlertDialog.Builder(a)
+                .setTitle(attachment.getName())
+                .setItems(
+                        new String[]{"Open", "Delete"},
+                        (dialog, choice) -> {
+
+                            if (choice == 0) {
+                                open(Uri.parse(attachment.getUri()));
+                            } else {
+                                remove(attachment);
+                            }
+                        }
+                )
+                .show();
+    }
+
+    // =================================================
     // DELETE ATTACHMENT + UNDO
     // =================================================
 
@@ -918,7 +943,7 @@ class NoteExtras {
 
         Snackbar.make(
                 a.findViewById(R.id.fullNoteRoot),
-                "Attachment deleted",
+                "Deleted",
                 Snackbar.LENGTH_LONG
         ).setAction("UNDO", v -> {
 
@@ -1381,10 +1406,27 @@ class NoteExtras {
 
         try {
 
-            Intent intent = new Intent(
-                    Intent.ACTION_VIEW,
-                    uri
-            );
+            String mime;
+
+            if ("file".equals(uri.getScheme())) {
+
+                String path = uri.getPath();
+
+                mime = path.endsWith(".png") ? "image/png" : "*/*";
+
+                uri = FileProvider.getUriForFile(
+                        a,
+                        a.getPackageName() + ".files",
+                        new File(path)
+                );
+
+            } else {
+
+                mime = a.getContentResolver().getType(uri);
+            }
+
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(uri, mime);
 
             intent.addFlags(
                     Intent.FLAG_GRANT_READ_URI_PERMISSION
@@ -1429,8 +1471,6 @@ class NoteExtras {
         for (AttachmentSpan span :
                 text.getSpans(0, text.length(), AttachmentSpan.class)) {
 
-            if (!"pdf".equals(span.attachment.getType())) continue;
-
             int start = text.getSpanStart(span);
             int end = text.getSpanEnd(span);
 
@@ -1450,33 +1490,9 @@ class NoteExtras {
                 continue;
             }
 
-            try {
-
-                Uri uri = Uri.parse(span.attachment.getUri());
-
-                if ("file".equals(uri.getScheme())) {
-                    uri = FileProvider.getUriForFile(
-                            activity,
-                            activity.getPackageName() + ".files",
-                            new File(uri.getPath())
-                    );
-                }
-
-                Intent intent = new Intent(Intent.ACTION_VIEW);
-                intent.setDataAndType(uri, "application/pdf");
-                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-                activity.startActivity(intent);
-
-            } catch (ActivityNotFoundException e) {
-
-                Toast.makeText(activity, "No PDF app installed",
-                        Toast.LENGTH_SHORT).show();
-
-            } catch (Exception e) {
-
-                Toast.makeText(activity, "Cannot open PDF",
-                        Toast.LENGTH_SHORT).show();
+            if (editor.getTag() instanceof NoteExtras) {
+                ((NoteExtras) editor.getTag())
+                        .options(span.attachment);
             }
 
             return true;
