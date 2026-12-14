@@ -12,7 +12,20 @@
           "package_name": "com.example.plutomemo"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "437314674331-n7o5vlcg29a9jmuadp8b43jhjjfop9t1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.plutomemo",
+            "certificate_hash": "dc76123a44870e26b38e72875904bb0f2aa0f40d"
+          }
+        },
+        {
+          "client_id": "437314674331-n43lqqvosaf0cvvmiel7utckg9fbppdo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBqbsKbqn0oI75rMX_jx2NN29foP89Ofks"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "437314674331-n43lqqvosaf0cvvmiel7utckg9fbppdo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

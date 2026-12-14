@@ -1,64 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/plutoBackground">
 
+    <!-- Top-right decoration -->
     <ImageView
-        android:id="@+id/logo"
-        android:layout_width="180dp"
-        android:layout_height="180dp"
-        android:layout_marginTop="72dp"
-        android:contentDescription="PlutoMemo logo"
-        android:scaleType="fitCenter"
-        android:src="@drawable/plutomemo_logo"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="200dp"
+        android:layout_height="170dp"
+        android:layout_gravity="top|end"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/deco_login_top"/>
 
-    <TextView
-        android:id="@+id/tagline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Organise your life, one day at a time."
-        android:textColor="?attr/plutoCard"
-        android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/logo" />
+    <!-- Bottom-left decoration -->
+    <ImageView
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="bottom|start"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/deco_login_bottom"/>
 
-    <Button
-        android:id="@+id/welcomeLoginButton"
-        android:layout_width="321dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="40dp"
-        android:backgroundTint="?attr/plutoPrimary"
-        android:text="Log In"
-        android:textColor="?attr/plutoCard"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tagline" />
+    <!-- Main Welcome Content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="32dp">
 
-    <Button
-        android:id="@+id/welcomeSignupButton"
-        android:layout_width="308dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="12dp"
-        android:backgroundTint="?attr/plutoCard"
-        android:text="Create Account"
-        android:textColor="?attr/plutoPrimary"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.495"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/welcomeLoginButton"
-        app:layout_constraintVertical_bias="0.031" />
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/logo"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:contentDescription="PlutoMemo logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/plutomemo_logo"/>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Welcome Heading -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="Welcome to PlutoMemo!"
+            android:textColor="?attr/plutoText"
+            android:textSize="26sp"
+            android:textStyle="bold"/>
+
+        <!-- Tagline -->
+        <TextView
+            android:id="@+id/tagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:text="Organise your life, one day at a time."
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="14sp"/>
+
+        <!-- Buttons Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="42dp"
+            android:orientation="vertical">
+
+            <!-- Login Button -->
+            <Button
+                android:id="@+id/welcomeLoginButton"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:backgroundTint="?attr/plutoPrimary"
+                android:text="Log In"
+                android:textAllCaps="false"
+                android:textColor="?attr/plutoCard"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <!-- Signup Button -->
+            <Button
+                android:id="@+id/welcomeSignupButton"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="?attr/plutoCard"
+                android:text="Create Account"
+                android:textAllCaps="false"
+                android:textColor="?attr/plutoPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:gravity="center"
+            android:text="Your personal space, made simpler. ✨"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+
+</FrameLayout>
