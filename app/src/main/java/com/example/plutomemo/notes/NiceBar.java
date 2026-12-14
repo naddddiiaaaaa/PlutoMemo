@@ -30,31 +30,42 @@ class NiceBar {
 
         LinearLayout bar = a.findViewById(R.id.noteTools);
 
+        // Collect existing NoteTools and NoteExtras actions.
         for (int i = 0; i < bar.getChildCount(); i++) {
 
-            if (bar.getChildAt(i) instanceof TextView) {
+            View child = bar.getChildAt(i);
 
-                TextView t = (TextView) bar.getChildAt(i);
+            if (child instanceof TextView) {
 
-                tools.put(t.getText().toString(), t);
+                TextView t = (TextView) child;
+
+                tools.put(
+                        t.getText().toString(),
+                        t
+                );
             }
         }
 
+        // Rebuild toolbar.
         bar.removeAllViews();
 
         HorizontalScrollView scroll =
                 (HorizontalScrollView) bar.getParent();
 
         scroll.setFillViewport(true);
+        scroll.setHorizontalScrollBarEnabled(false);
 
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(8), 0, dp(8), 0);
         bar.setBackground(round(24));
 
+        // Formatting
         button(bar, "Aa", v -> format());
 
+        // Checklist
         button(bar, "☑", v -> run("☑"));
 
+        // Attachments
         button(bar, "📎", v -> menu(v, new String[][]{
                 {"Attach file", "📎"},
                 {"My attachments", "🗂"},
@@ -62,21 +73,27 @@ class NiceBar {
                 {"Record audio", "🎙"}
         }));
 
+        // Drawing
         button(bar, "✎", v -> run("✏️"));
 
+        // Undo
         button(bar, "↶", v -> run("↶"));
 
+        // More options
         button(bar, "⋯", v -> menu(v, new String[][]{
                 {"Find in note", "🔍"},
                 {"Pin / Unpin", "📌"},
-                {"Share as PDF", "📤"},
-                {"Delete Note", "DELETE"}
+                {"Share as PDF", "📤"}
         }));
 
-        ViewCompat.requestApplyInsets(
-                a.findViewById(R.id.fullNoteRoot)
-        );
+        View root = a.findViewById(R.id.fullNoteRoot);
+
+        ViewCompat.requestApplyInsets(root);
     }
+
+    // =========================================
+    // DP
+    // =========================================
 
     private int dp(int value) {
 
@@ -86,27 +103,50 @@ class NiceBar {
         );
     }
 
+    // =========================================
+    // THEME COLOUR
+    // =========================================
+
     private int attrColor(int attr) {
 
         TypedValue value = new TypedValue();
 
-        a.getTheme().resolveAttribute(attr, value, true);
+        a.getTheme().resolveAttribute(
+                attr,
+                value,
+                true
+        );
 
         return value.resourceId != 0
                 ? ContextCompat.getColor(a, value.resourceId)
                 : value.data;
     }
 
+    // =========================================
+    // ROUNDED BACKGROUND
+    // =========================================
+
     private GradientDrawable round(int radius) {
 
         GradientDrawable bg = new GradientDrawable();
 
-        bg.setColor(attrColor(R.attr.plutoCard));
+        bg.setColor(
+                attrColor(R.attr.plutoCard)
+        );
+
         bg.setCornerRadius(dp(radius));
-        bg.setStroke(dp(1), attrColor(R.attr.plutoBorder));
+
+        bg.setStroke(
+                dp(1),
+                attrColor(R.attr.plutoBorder)
+        );
 
         return bg;
     }
+
+    // =========================================
+    // TOOLBAR BUTTON
+    // =========================================
 
     private void button(
             LinearLayout row,
@@ -117,9 +157,17 @@ class NiceBar {
         TextView t = new TextView(a);
 
         t.setText(label);
-        t.setTextSize(label.length() > 3 ? 14 : 20);
+
+        t.setTextSize(
+                label.length() > 3 ? 14 : 20
+        );
+
         t.setMaxLines(1);
-        t.setTextColor(attrColor(R.attr.plutoText));
+
+        t.setTextColor(
+                attrColor(R.attr.plutoText)
+        );
+
         t.setGravity(Gravity.CENTER);
 
         TypedValue ripple = new TypedValue();
@@ -130,7 +178,9 @@ class NiceBar {
                 true
         );
 
-        t.setBackgroundResource(ripple.resourceId);
+        if (ripple.resourceId != 0) {
+            t.setBackgroundResource(ripple.resourceId);
+        }
 
         t.setOnClickListener(action);
 
@@ -144,32 +194,49 @@ class NiceBar {
         );
     }
 
+    // =========================================
+    // RUN EXISTING TOOL
+    // =========================================
+
     private void run(String key) {
 
         View tool = tools.get(key);
 
         if (tool != null) {
+
             tool.performClick();
+
+        } else {
+
+            android.widget.Toast.makeText(
+                    a,
+                    "Tool unavailable: " + key,
+                    android.widget.Toast.LENGTH_SHORT
+            ).show();
         }
     }
 
-    private void menu(View anchor, String[][] items) {
+    // =========================================
+    // POPUP MENU
+    // =========================================
+
+    private void menu(
+            View anchor,
+            String[][] items
+    ) {
 
         LinearLayout box = new LinearLayout(a);
 
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(0, dp(6), 0, dp(6));
 
-        GradientDrawable bg = round(16);
-
-        bg.setColor(
-                androidx.core.graphics.ColorUtils.compositeColors(
-                        attrColor(R.attr.plutoCard),
-                        attrColor(R.attr.plutoBackground)
-                )
+        box.setPadding(
+                0,
+                dp(6),
+                0,
+                dp(6)
         );
 
-        box.setBackground(bg);
+        box.setBackground(round(16));
 
         android.widget.PopupWindow popup =
                 new android.widget.PopupWindow(
@@ -179,41 +246,42 @@ class NiceBar {
                         true
                 );
 
+        popup.setBackgroundDrawable(round(16));
+
         popup.setElevation(dp(8));
+
+        popup.setOutsideTouchable(true);
 
         for (String[] item : items) {
 
             TextView t = new TextView(a);
 
             t.setText(item[0]);
+
             t.setTextSize(16);
 
             t.setTextColor(
-                    item[1].equals("DELETE")
-                            ? 0xFFFF5252
-                            : attrColor(R.attr.plutoText)
+                    attrColor(R.attr.plutoText)
             );
 
             t.setGravity(Gravity.CENTER_VERTICAL);
 
-            t.setPadding(dp(18), 0, dp(18), 0);
+            t.setPadding(
+                    dp(18),
+                    0,
+                    dp(18),
+                    0
+            );
+
+            t.setBackgroundResource(
+                    android.R.drawable.list_selector_background
+            );
 
             t.setOnClickListener(v -> {
 
                 popup.dismiss();
 
-                if (item[1].equals("DELETE")) {
-
-                    if (a instanceof FullNoteActivity) {
-
-                        ((FullNoteActivity) a)
-                                .confirmDeleteNote();
-                    }
-
-                } else {
-
-                    run(item[1]);
-                }
+                run(item[1]);
             });
 
             box.addView(
@@ -233,9 +301,14 @@ class NiceBar {
         );
     }
 
+    // =========================================
+    // FORMAT BOTTOM SHEET
+    // =========================================
+
     private void format() {
 
-        BottomSheetDialog sheet = new BottomSheetDialog(a);
+        BottomSheetDialog sheet =
+                new BottomSheetDialog(a);
 
         LinearLayout box = new LinearLayout(a);
 
@@ -253,15 +326,27 @@ class NiceBar {
         TextView heading = new TextView(a);
 
         heading.setText("Format");
+
         heading.setTextSize(19);
-        heading.setTextColor(attrColor(R.attr.plutoText));
+
+        heading.setTypeface(
+                heading.getTypeface(),
+                android.graphics.Typeface.BOLD
+        );
+
+        heading.setTextColor(
+                attrColor(R.attr.plutoText)
+        );
 
         box.addView(heading);
 
+        // Heading styles
         row(box, "Heading", "Subheading", "Body");
 
+        // Text formatting
         row(box, "B", "I", "U", "S", "🖍");
 
+        // Lists and indentation
         row(box, "☑", "•", "–", "1.", "←", "→");
 
         sheet.setContentView(box);
@@ -269,15 +354,28 @@ class NiceBar {
         sheet.show();
     }
 
-    private void row(LinearLayout box, String... keys) {
+    // =========================================
+    // FORMAT ROW
+    // =========================================
+
+    private void row(
+            LinearLayout box,
+            String... keys
+    ) {
 
         LinearLayout row = new LinearLayout(a);
+
+        row.setGravity(Gravity.CENTER_VERTICAL);
 
         row.setBackground(round(14));
 
         for (String key : keys) {
 
-            button(row, key, v -> run(key));
+            button(
+                    row,
+                    key,
+                    v -> run(key)
+            );
         }
 
         LinearLayout.LayoutParams lp =
