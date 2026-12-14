@@ -239,7 +239,11 @@
                 android:background="@drawable/bg_card"
                 android:padding="18dp"
                 android:layout_marginTop="12dp"
-                android:elevation="2dp">
+                android:elevation="2dp"
+                android:id="@+id/todayRemindersCard"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
 
                 <TextView
                     android:id="@+id/todayReminderSummary"
@@ -313,6 +317,10 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/bg_card"
+                android:id="@+id/monthlyExpensesCard"
+                android:foreground="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
                 android:padding="19dp"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="20dp"

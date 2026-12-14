@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.inputmethod.EditorInfo;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -106,6 +107,9 @@ public class DashboardActivity extends AppCompatActivity {
         Button notesButton = findViewById(R.id.notesButton);
         Button financeButton = findViewById(R.id.financeButton);
         Button calendarButton = findViewById(R.id.calendarButton);
+        // Dashboard summary cards
+        View todayRemindersCard = findViewById(R.id.todayRemindersCard);
+        View monthlyExpensesCard = findViewById(R.id.monthlyExpensesCard);
 
         ImageButton calendarHeaderButton =
                 findViewById(R.id.calendarHeaderButton);
@@ -188,6 +192,26 @@ public class DashboardActivity extends AppCompatActivity {
         calendarButton.setOnClickListener(v ->
                 startActivity(
                         new Intent(DashboardActivity.this, ReminderActivity.class)
+                )
+        );
+
+        // ==========================================
+// OPEN REMINDERS FROM DASHBOARD CARD
+// ==========================================
+
+        todayRemindersCard.setOnClickListener(v ->
+                startActivity(
+                        new Intent(DashboardActivity.this, ReminderActivity.class)
+                )
+        );
+
+// ==========================================
+// OPEN BUDGET FROM DASHBOARD CARD
+// ==========================================
+
+        monthlyExpensesCard.setOnClickListener(v ->
+                startActivity(
+                        new Intent(DashboardActivity.this, BudgetActivity.class)
                 )
         );
 
