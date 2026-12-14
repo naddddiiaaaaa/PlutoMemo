@@ -291,6 +291,7 @@ class NoteExtras {
             toast("No app can open this file");
         }
     }
+
     private void draw(String item) {
         Bitmap old = item == null ? null
                 : BitmapFactory.decodeFile(Uri.parse(item.split("\n")[1]).getPath());
