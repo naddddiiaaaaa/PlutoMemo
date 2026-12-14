@@ -103,13 +103,37 @@
                 android:textStyle="bold"/>
 
             <TextView
-                android:id="@+id/currentThemeName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Pluto Purple"
+                android:text="Make PlutoMemo yours! Pick a theme and explore its colours."
                 android:textColor="?attr/plutoTextSecondary"
                 android:textSize="13sp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Current Theme: "
+                    android:textColor="?attr/plutoTextSecondary"
+                    android:textSize="13sp"/>
+
+                <TextView
+                    android:id="@+id/currentThemeName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pluto Purple"
+                    android:textColor="?attr/plutoPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Notifications Section -->

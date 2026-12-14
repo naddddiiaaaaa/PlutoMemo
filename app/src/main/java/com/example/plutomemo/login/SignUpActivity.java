@@ -336,6 +336,7 @@ public class SignUpActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(snapshot -> {
 
+                    boolean isNewGoogleUser = !snapshot.exists();
                     if (!snapshot.exists()) {
 
                         // New Google user
@@ -376,10 +377,19 @@ public class SignUpActivity extends AppCompatActivity {
                             .addOnCompleteListener(saveTask -> {
 
                                 if (!saveTask.isSuccessful()) {
+
                                     Toast.makeText(
                                             this,
-                                            "Signed in, but some profile details could not be saved.",
+                                            "Account created, but your profile could not be saved.",
                                             Toast.LENGTH_LONG
+                                    ).show();
+
+                                } else if (isNewGoogleUser) {
+
+                                    Toast.makeText(
+                                            this,
+                                            "Account created successfully!",
+                                            Toast.LENGTH_SHORT
                                     ).show();
                                 }
 

@@ -41,7 +41,7 @@
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="Theme"
+                android:text="Themes"
                 android:textColor="?attr/plutoText"
                 android:textSize="24sp"
                 android:textStyle="bold"/>
@@ -52,7 +52,7 @@
             android:layout_height="wrap_content"
             android:paddingStart="4dp"
             android:paddingBottom="12dp"
-            android:text="13 looks - the dots preview main, background and accent colours"
+            android:text="Choose a look you love. The dots preview main, background and accent colours"
             android:textColor="?attr/plutoTextSecondary"
             android:textSize="13sp"/>
 
