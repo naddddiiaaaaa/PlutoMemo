@@ -695,20 +695,17 @@ class NoteExtras {
 
             } else {
 
-                paint.setTextSize(paint.getTextSize());
+                float size = paint.getTextSize();
 
                 String label =
                         "📄  " + attachment.getName();
 
                 width = (int) Math.min(
-                        maxWidth,
-                        Math.max(
-                                150,
-                                paint.measureText(label) + 32
-                        )
+                        Math.min(maxWidth, size * 22),
+                        paint.measureText(label) + size * 1.6f
                 );
 
-                height = 42;
+                height = (int) (size * 2.4f);
             }
 
             if (fm != null) {
@@ -756,10 +753,7 @@ class NoteExtras {
 
             } else {
 
-                Paint background =
-                        new Paint(Paint.ANTI_ALIAS_FLAG);
-
-                background.setColor(0xFFE5E1E8);
+                float size = paint.getTextSize();
 
                 int width = getSize(
                         paint,
@@ -769,30 +763,46 @@ class NoteExtras {
                         null
                 );
 
-                RectF rectangle = new RectF(
+                RectF card = new RectF(
                         x,
-                        y - 34,
+                        y - size * 2.2f,
                         x + width,
-                        y + 4
+                        y
                 );
 
+                Paint background =
+                        new Paint(Paint.ANTI_ALIAS_FLAG);
+
+                background.setColor(0xFFE5E1E8);
+
                 canvas.drawRoundRect(
-                        rectangle,
-                        12,
-                        12,
+                        card,
+                        size * 0.6f,
+                        size * 0.6f,
                         background
                 );
 
-                Paint textPaint =
-                        new Paint(Paint.ANTI_ALIAS_FLAG);
+                TextPaint textPaint =
+                        new TextPaint(paint);
 
                 textPaint.setColor(0xFF352A45);
-                textPaint.setTextSize(paint.getTextSize());
+
+                // Long names end with "…" so they stay inside the card.
+                String label = android.text.TextUtils.ellipsize(
+                        "📄  " + attachment.getName(),
+                        textPaint,
+                        width - size * 1.4f,
+                        android.text.TextUtils.TruncateAt.MIDDLE
+                ).toString();
+
+                Paint.FontMetrics metrics =
+                        textPaint.getFontMetrics();
 
                 canvas.drawText(
-                        "📄 " + attachment.getName(),
-                        x + 12,
-                        y - 10,
+                        label,
+                        x + size * 0.7f,
+                        card.centerY()
+                                - (metrics.ascent + metrics.descent) / 2f,
                         textPaint
                 );
             }
