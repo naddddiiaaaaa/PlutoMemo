@@ -284,6 +284,7 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         }
     }
 
+
     private void addExpenseCategoryRow(
             String category,
             double amount,
@@ -332,6 +333,15 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         LinearLayout details = new LinearLayout(this);
         details.setOrientation(LinearLayout.VERTICAL);
         details.setGravity(Gravity.END);
+        details.setMinimumWidth(dp(110));
+
+        LinearLayout.LayoutParams detailsParams =
+                new LinearLayout.LayoutParams(
+                        dp(110),
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        details.setLayoutParams(detailsParams);
 
         TextView amountText = new TextView(this);
         amountText.setText(String.format(
@@ -342,6 +352,8 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         amountText.setTextColor(themeColor(R.attr.plutoText));
         amountText.setTextSize(13);
         amountText.setTypeface(null, Typeface.BOLD);
+        amountText.setSingleLine(true);
+        amountText.setGravity(Gravity.END);
 
         TextView percentageText = new TextView(this);
         percentageText.setText(String.format(
@@ -352,6 +364,7 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         percentageText.setTextColor(color);
         percentageText.setTextSize(12);
         percentageText.setTypeface(null, Typeface.BOLD);
+        percentageText.setGravity(Gravity.END);
 
         details.addView(amountText);
 
@@ -363,9 +376,16 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         percentageParams.topMargin = dp(3);
 
         details.addView(percentageText, percentageParams);
+
         row.addView(details);
 
-        expenseCategoryList.addView(row);
+        expenseCategoryList.addView(
+                row,
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+        );
 
         View divider = new View(this);
         divider.setBackgroundColor(themeColor(R.attr.plutoBorder));
@@ -378,6 +398,7 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
                 )
         );
     }
+
 
     private class ExpensePieChartView extends View {
 

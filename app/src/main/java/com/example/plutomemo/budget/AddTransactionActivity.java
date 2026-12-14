@@ -12,6 +12,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.GridLayout;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.RadioGroup;
@@ -45,6 +46,8 @@ public class AddTransactionActivity extends AppCompatActivity {
     private TextView btnClose;
     private TextView tvPageTitle;
     private TextView tvPageSubtitle;
+
+    private ImageButton btnDateCalendar;
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
@@ -82,6 +85,17 @@ public class AddTransactionActivity extends AppCompatActivity {
     private final HashMap<String, String> defaultCategoryNames =
             new HashMap<>();
 
+    private final HashMap<String, String> customCategoryEmojis =
+            new HashMap<>();
+
+    private final String[] availableCategoryEmojis = {
+            "✨", "⚽", "📚", "🎮",
+            "🛍️", "🛒", "🏠", "🎨",
+            "🎵", "🐾", "✈️", "💻",
+            "🎬", "🏋️", "❤️", "💡",
+            "🍔", "☕", "🚗", "🎁"
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -97,14 +111,21 @@ public class AddTransactionActivity extends AppCompatActivity {
         etAmount = findViewById(R.id.etAmount);
         etDescription = findViewById(R.id.etDescription);
         etDate = findViewById(R.id.etDate);
+
         btnSaveTransaction = findViewById(R.id.btnSaveTransaction);
         categoryGrid = findViewById(R.id.categoryGrid);
+
         btnClose = findViewById(R.id.btnClose);
         tvPageTitle = findViewById(R.id.tvPageTitle);
         tvPageSubtitle = findViewById(R.id.tvPageSubtitle);
 
+        btnDateCalendar = findViewById(R.id.btnDateCalendar);
+        btnDateCalendar.setOnClickListener(v -> openDatePicker());
+
         btnClose.setOnClickListener(v -> finish());
+
         etDate.setOnClickListener(v -> openDatePicker());
+
 
         isEditMode = getIntent().getBooleanExtra("edit_mode", false);
 
@@ -218,7 +239,9 @@ public class AddTransactionActivity extends AppCompatActivity {
     // -----------------------------------------
 
     private void loadAllCategories() {
+
         loadCustomCategories();
+        loadCustomCategoryEmojis();
         loadHiddenCategories();
         loadDefaultCategoryNames();
     }
@@ -237,6 +260,7 @@ public class AddTransactionActivity extends AppCompatActivity {
         String savedCategories = preferences.getString(key, "[]");
 
         try {
+
             JSONArray array = new JSONArray(savedCategories);
 
             for (int i = 0; i < array.length(); i++) {
@@ -268,6 +292,84 @@ public class AddTransactionActivity extends AppCompatActivity {
                 .apply();
     }
 
+    // -----------------------------------------
+    // CUSTOM CATEGORY EMOJIS
+    // -----------------------------------------
+
+    private void loadCustomCategoryEmojis() {
+
+        customCategoryEmojis.clear();
+
+        SharedPreferences preferences =
+                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
+
+        String key = transactionType.equals("Expense")
+                ? "expense_category_emojis"
+                : "income_category_emojis";
+
+        String savedEmojis = preferences.getString(key, "{}");
+
+        try {
+
+            JSONObject object = new JSONObject(savedEmojis);
+
+            java.util.Iterator<String> keys = object.keys();
+
+            while (keys.hasNext()) {
+
+                String category = keys.next();
+
+                customCategoryEmojis.put(
+                        category,
+                        object.getString(category)
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void saveCustomCategoryEmojis() {
+
+        SharedPreferences preferences =
+                getSharedPreferences("BudgetCategories", MODE_PRIVATE);
+
+        String key = transactionType.equals("Expense")
+                ? "expense_category_emojis"
+                : "income_category_emojis";
+
+        JSONObject object = new JSONObject();
+
+        try {
+
+            for (Map.Entry<String, String> entry
+                    : customCategoryEmojis.entrySet()) {
+
+                object.put(entry.getKey(), entry.getValue());
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        preferences.edit()
+                .putString(key, object.toString())
+                .apply();
+    }
+
+    private String getCustomCategoryEmoji(String category) {
+
+        return customCategoryEmojis.getOrDefault(
+                category,
+                "✨"
+        );
+    }
+
+    // -----------------------------------------
+    // HIDDEN CATEGORIES
+    // -----------------------------------------
+
     private void loadHiddenCategories() {
 
         hiddenCategories.clear();
@@ -282,6 +384,7 @@ public class AddTransactionActivity extends AppCompatActivity {
         String savedCategories = preferences.getString(key, "[]");
 
         try {
+
             JSONArray array = new JSONArray(savedCategories);
 
             for (int i = 0; i < array.length(); i++) {
@@ -313,6 +416,10 @@ public class AddTransactionActivity extends AppCompatActivity {
                 .apply();
     }
 
+    // -----------------------------------------
+    // DEFAULT CATEGORY NAMES
+    // -----------------------------------------
+
     private void loadDefaultCategoryNames() {
 
         defaultCategoryNames.clear();
@@ -327,6 +434,7 @@ public class AddTransactionActivity extends AppCompatActivity {
         String savedNames = preferences.getString(key, "{}");
 
         try {
+
             JSONObject object = new JSONObject(savedNames);
 
             java.util.Iterator<String> keys = object.keys();
@@ -401,6 +509,7 @@ public class AddTransactionActivity extends AppCompatActivity {
             icons = incomeIcons;
         }
 
+        // Default categories
         for (int i = 0; i < names.length; i++) {
 
             String originalName = names[i];
@@ -417,10 +526,20 @@ public class AddTransactionActivity extends AppCompatActivity {
             }
         }
 
+        // Custom categories with their own saved emojis
         for (String category : customCategories) {
-            addCategoryCard(category, "✨", false, null);
+
+            String emoji = getCustomCategoryEmoji(category);
+
+            addCategoryCard(
+                    category,
+                    emoji,
+                    false,
+                    null
+            );
         }
 
+        // Keep selected category visible if necessary
         if (!selectedCategory.isEmpty()
                 && !categoryIsCurrentlyDisplayed(selectedCategory)) {
 
@@ -435,6 +554,7 @@ public class AddTransactionActivity extends AppCompatActivity {
             );
         }
 
+        // Add category button
         addCategoryCard("Add Category", "＋", true, null);
     }
 
@@ -502,7 +622,7 @@ public class AddTransactionActivity extends AppCompatActivity {
                 createCardBackground(isSelected, isAddButton)
         );
 
-        // Three-dot menu for normal categories.
+        // Three-dot menu
         if (!isAddButton) {
 
             TextView menuButton = new TextView(this);
@@ -569,8 +689,9 @@ public class AddTransactionActivity extends AppCompatActivity {
             });
         }
 
-        // Category icon.
+        // Category icon
         TextView iconView = new TextView(this);
+
         iconView.setText(icon);
         iconView.setTextSize(isAddButton ? 25 : 23);
         iconView.setGravity(Gravity.CENTER);
@@ -582,14 +703,17 @@ public class AddTransactionActivity extends AppCompatActivity {
                 );
 
         iconParams.bottomMargin = dp(4);
+
         card.addView(iconView, iconParams);
 
-        // Category name.
+        // Category name
         TextView nameView = new TextView(this);
+
         nameView.setText(category);
         nameView.setTextSize(11);
         nameView.setGravity(Gravity.CENTER);
         nameView.setMaxLines(2);
+
         nameView.setTypeface(
                 null,
                 isSelected || isAddButton
@@ -605,20 +729,25 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         card.addView(nameView);
 
-        // Selected status only. Add Category has no extra label.
+        // Selected status
         if (!isAddButton) {
 
             TextView statusView = new TextView(this);
+
             statusView.setGravity(Gravity.CENTER);
             statusView.setTextSize(8);
             statusView.setTypeface(null, Typeface.BOLD);
 
             if (isSelected) {
+
                 statusView.setText("✓ SELECTED");
+
                 statusView.setTextColor(
                         themeColor(R.attr.plutoPrimary)
                 );
+
             } else {
+
                 statusView.setText("");
             }
 
@@ -629,10 +758,11 @@ public class AddTransactionActivity extends AppCompatActivity {
                     );
 
             statusParams.topMargin = dp(2);
+
             card.addView(statusView, statusParams);
         }
 
-        // Grid positioning.
+        // Grid positioning
         GridLayout.LayoutParams params =
                 new GridLayout.LayoutParams();
 
@@ -659,7 +789,7 @@ public class AddTransactionActivity extends AppCompatActivity {
                         : category + (isSelected ? ", selected" : "")
         );
 
-        // Tap to select or add category.
+        // Tap to select or add
         card.setOnClickListener(v -> {
 
             if (isAddButton) {
@@ -677,56 +807,133 @@ public class AddTransactionActivity extends AppCompatActivity {
     }
 
     // -----------------------------------------
-    // EDIT / DELETE CATEGORY
+    // EMOJI PICKER
     // -----------------------------------------
 
-    private void showCategoryOptions(
-            String category,
-            String originalDefaultName) {
+    private void showEmojiPicker(
+            TextView emojiPreview,
+            String[] emojis) {
 
-        // Kept for compatibility; category actions now use the three-dot menu.
-        String[] options = {
-                "Edit Category",
-                "Delete Category",
-                "Cancel"
-        };
+        String currentEmoji = emojiPreview.getText().toString();
+
+        int selectedIndex = 0;
+
+        for (int i = 0; i < emojis.length; i++) {
+
+            if (emojis[i].equals(currentEmoji)) {
+                selectedIndex = i;
+                break;
+            }
+        }
+
+        final int[] chosenIndex = {selectedIndex};
 
         new AlertDialog.Builder(this)
-                .setTitle(category)
-                .setItems(options, (dialog, which) -> {
+                .setTitle("Choose an Emoji")
+                .setSingleChoiceItems(
+                        emojis,
+                        selectedIndex,
+                        (dialog, which) -> {
+                            chosenIndex[0] = which;
+                        }
+                )
+                .setPositiveButton("Select", (dialog, which) -> {
 
-                    if (which == 0) {
-
-                        showEditCategoryDialog(
-                                category,
-                                originalDefaultName
-                        );
-
-                    } else if (which == 1) {
-
-                        showDeleteCategoryConfirmation(
-                                category,
-                                originalDefaultName
-                        );
-                    }
+                    emojiPreview.setText(
+                            emojis[chosenIndex[0]]
+                    );
                 })
+                .setNegativeButton("Cancel", null)
                 .show();
     }
+
+    // -----------------------------------------
+    // EDIT CATEGORY
+    // -----------------------------------------
 
     private void showEditCategoryDialog(
             String oldCategory,
             String originalDefaultName) {
 
+        LinearLayout layout = new LinearLayout(this);
+
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(dp(20), dp(8), dp(20), dp(8));
+
         EditText input = new EditText(this);
+
         input.setSingleLine(true);
         input.setText(oldCategory);
         input.setSelection(input.getText().length());
         input.setPadding(dp(14), dp(10), dp(14), dp(10));
 
+        layout.addView(input);
+
+        boolean isCustomCategory = originalDefaultName == null;
+
+        TextView emojiPreview = null;
+
+        if (isCustomCategory) {
+
+            emojiPreview = new TextView(this);
+
+            emojiPreview.setText(
+                    getCustomCategoryEmoji(oldCategory)
+            );
+
+            emojiPreview.setTextSize(28);
+            emojiPreview.setGravity(Gravity.CENTER);
+
+            emojiPreview.setPadding(
+                    dp(12), dp(12), dp(12), dp(12)
+            );
+
+            emojiPreview.setBackground(
+                    createCardBackground(false, false)
+            );
+
+            LinearLayout.LayoutParams emojiParams =
+                    new LinearLayout.LayoutParams(dp(75), dp(65));
+
+            emojiParams.topMargin = dp(14);
+
+            layout.addView(emojiPreview, emojiParams);
+
+            TextView chooseEmoji = new TextView(this);
+
+            chooseEmoji.setText("Tap to change emoji");
+            chooseEmoji.setTextSize(12);
+
+            chooseEmoji.setTextColor(
+                    themeColor(R.attr.plutoPrimary)
+            );
+
+            chooseEmoji.setPadding(0, dp(8), 0, dp(4));
+
+            layout.addView(chooseEmoji);
+
+            TextView finalEmojiPreview = emojiPreview;
+
+            View.OnClickListener emojiClickListener = v ->
+                    showEmojiPicker(
+                            finalEmojiPreview,
+                            availableCategoryEmojis
+                    );
+
+            emojiPreview.setOnClickListener(emojiClickListener);
+            chooseEmoji.setOnClickListener(emojiClickListener);
+        }
+
+        TextView finalEmojiPreview = emojiPreview;
+
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Edit Category")
-                .setMessage("Enter the new category name.")
-                .setView(input)
+                .setMessage(
+                        isCustomCategory
+                                ? "Update your category name or emoji."
+                                : "Enter the new category name."
+                )
+                .setView(layout)
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Save", null)
                 .create();
@@ -740,13 +947,17 @@ public class AddTransactionActivity extends AppCompatActivity {
                                 .toString().trim();
 
                         if (newCategory.isEmpty()) {
+
                             input.setError(
                                     "Please enter a category name"
                             );
+
                             return;
                         }
 
-                        if (newCategory.equalsIgnoreCase(oldCategory)) {
+                        if (newCategory.equalsIgnoreCase(oldCategory)
+                                && !isCustomCategory) {
+
                             dialog.dismiss();
                             return;
                         }
@@ -759,11 +970,13 @@ public class AddTransactionActivity extends AppCompatActivity {
                             input.setError(
                                     "This category already exists"
                             );
+
                             return;
                         }
 
                         if (originalDefaultName != null) {
 
+                            // Rename default category
                             defaultCategoryNames.put(
                                     originalDefaultName,
                                     newCategory
@@ -773,6 +986,7 @@ public class AddTransactionActivity extends AppCompatActivity {
 
                         } else {
 
+                            // Rename custom category
                             int index =
                                     customCategories.indexOf(oldCategory);
 
@@ -781,19 +995,36 @@ public class AddTransactionActivity extends AppCompatActivity {
                             }
 
                             customCategories.set(index, newCategory);
+
+                            String chosenEmoji =
+                                    finalEmojiPreview.getText().toString();
+
+                            customCategoryEmojis.remove(oldCategory);
+
+                            customCategoryEmojis.put(
+                                    newCategory,
+                                    chosenEmoji
+                            );
+
                             saveCustomCategories();
+                            saveCustomCategoryEmojis();
                         }
 
                         if (selectedCategory.equals(oldCategory)) {
                             selectedCategory = newCategory;
                         }
 
-                        updateTransactionCategoryInFirebase(
-                                oldCategory,
-                                newCategory
-                        );
+                        // Update Firebase only if the category name changed
+                        if (!oldCategory.equals(newCategory)) {
+
+                            updateTransactionCategoryInFirebase(
+                                    oldCategory,
+                                    newCategory
+                            );
+                        }
 
                         displayCategories();
+
                         dialog.dismiss();
 
                         Toast.makeText(
@@ -806,6 +1037,10 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         dialog.show();
     }
+
+    // -----------------------------------------
+    // DELETE CATEGORY
+    // -----------------------------------------
 
     private void showDeleteCategoryConfirmation(
             String category,
@@ -832,7 +1067,11 @@ public class AddTransactionActivity extends AppCompatActivity {
                     } else {
 
                         customCategories.remove(category);
+
+                        customCategoryEmojis.remove(category);
+
                         saveCustomCategories();
+                        saveCustomCategoryEmojis();
                     }
 
                     if (selectedCategory.equals(category)) {
@@ -849,6 +1088,10 @@ public class AddTransactionActivity extends AppCompatActivity {
                 })
                 .show();
     }
+
+    // -----------------------------------------
+    // CHECK DUPLICATE CATEGORY
+    // -----------------------------------------
 
     private boolean categoryExistsExcept(
             String newCategory,
@@ -890,11 +1133,13 @@ public class AddTransactionActivity extends AppCompatActivity {
         FirebaseUser user = mAuth.getCurrentUser();
 
         if (user == null) {
+
             Toast.makeText(
                     this,
                     "Please log in again to update saved transactions.",
                     Toast.LENGTH_LONG
             ).show();
+
             return;
         }
 
@@ -1009,6 +1254,11 @@ public class AddTransactionActivity extends AppCompatActivity {
 
     private void showAddCategoryDialog() {
 
+        LinearLayout layout = new LinearLayout(this);
+
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(dp(20), dp(8), dp(20), dp(8));
+
         EditText input = new EditText(this);
 
         if (transactionType.equals("Income")) {
@@ -1020,10 +1270,55 @@ public class AddTransactionActivity extends AppCompatActivity {
         input.setSingleLine(true);
         input.setPadding(dp(14), dp(10), dp(14), dp(10));
 
+        layout.addView(input);
+
+        TextView emojiPreview = new TextView(this);
+
+        emojiPreview.setText("✨");
+        emojiPreview.setTextSize(28);
+        emojiPreview.setGravity(Gravity.CENTER);
+
+        emojiPreview.setPadding(
+                dp(12), dp(12), dp(12), dp(12)
+        );
+
+        emojiPreview.setBackground(
+                createCardBackground(false, false)
+        );
+
+        LinearLayout.LayoutParams emojiParams =
+                new LinearLayout.LayoutParams(dp(75), dp(65));
+
+        emojiParams.topMargin = dp(14);
+
+        layout.addView(emojiPreview, emojiParams);
+
+        TextView chooseEmoji = new TextView(this);
+
+        chooseEmoji.setText("Tap to choose an emoji");
+        chooseEmoji.setTextSize(12);
+
+        chooseEmoji.setTextColor(
+                themeColor(R.attr.plutoPrimary)
+        );
+
+        chooseEmoji.setPadding(0, dp(8), 0, dp(4));
+
+        layout.addView(chooseEmoji);
+
+        View.OnClickListener emojiClickListener = v ->
+                showEmojiPicker(
+                        emojiPreview,
+                        availableCategoryEmojis
+                );
+
+        emojiPreview.setOnClickListener(emojiClickListener);
+        chooseEmoji.setOnClickListener(emojiClickListener);
+
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Create New Category")
-                .setMessage("Enter a name for your new category.")
-                .setView(input)
+                .setMessage("Enter a category name and choose an emoji.")
+                .setView(layout)
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Add", null)
                 .create();
@@ -1037,23 +1332,38 @@ public class AddTransactionActivity extends AppCompatActivity {
                                 .toString().trim();
 
                         if (newCategory.isEmpty()) {
+
                             input.setError(
                                     "Please enter a category name"
                             );
+
                             return;
                         }
 
                         if (categoryExistsExcept(newCategory, "")) {
+
                             input.setError(
                                     "This category already exists"
                             );
+
                             return;
                         }
 
+                        String chosenEmoji =
+                                emojiPreview.getText().toString();
+
                         customCategories.add(newCategory);
+
+                        customCategoryEmojis.put(
+                                newCategory,
+                                chosenEmoji
+                        );
+
                         selectedCategory = newCategory;
 
                         saveCustomCategories();
+                        saveCustomCategoryEmojis();
+
                         displayCategories();
 
                         dialog.dismiss();
@@ -1117,53 +1427,67 @@ public class AddTransactionActivity extends AppCompatActivity {
                 etDescription.getText().toString().trim();
 
         if (amountText.isEmpty()) {
+
             etAmount.setError("Please enter an amount");
             etAmount.requestFocus();
+
             return;
         }
 
         double amount;
 
         try {
+
             amount = Double.parseDouble(amountText);
+
         } catch (NumberFormatException e) {
+
             etAmount.setError("Please enter a valid amount");
             etAmount.requestFocus();
+
             return;
         }
 
         if (amount <= 0) {
+
             etAmount.setError("Amount must be greater than zero");
             etAmount.requestFocus();
+
             return;
         }
 
         if (selectedCategory.isEmpty()) {
+
             Toast.makeText(
                     this,
                     "Please select a category",
                     Toast.LENGTH_SHORT
             ).show();
+
             return;
         }
 
         if (selectedDate == null || selectedDate.trim().isEmpty()) {
+
             Toast.makeText(
                     this,
                     "Please select a transaction date",
                     Toast.LENGTH_SHORT
             ).show();
+
             return;
         }
 
         FirebaseUser user = mAuth.getCurrentUser();
 
         if (user == null) {
+
             Toast.makeText(
                     this,
                     "Your session has expired. Please log in again.",
                     Toast.LENGTH_LONG
             ).show();
+
             return;
         }
 

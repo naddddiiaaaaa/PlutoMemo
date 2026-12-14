@@ -6,32 +6,33 @@
     android:layout_height="match_parent"
     android:background="?attr/plutoBackground">
 
+
     <!-- HEADER -->
     <LinearLayout
         android:id="@+id/breakdownHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="?attr/plutoPrimary"
+        android:background="@android:color/transparent"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="18dp"
-        android:paddingTop="18dp"
+        android:paddingTop="32dp"
         android:paddingEnd="20dp"
-        android:paddingBottom="22dp"
+        android:paddingBottom="12dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <ImageButton
             android:id="@+id/btnBreakdownBack"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back to budget"
-            android:padding="10dp"
+            android:padding="9dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_back"
-            android:tint="?attr/plutoCard" />
+            android:tint="?attr/plutoText" />
 
         <TextView
             android:layout_width="0dp"
@@ -39,8 +40,8 @@
             android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:text="Expense Breakdown"
-            android:textColor="?attr/plutoCard"
-            android:textSize="24sp"
+            android:textColor="?attr/plutoText"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
     </LinearLayout>
