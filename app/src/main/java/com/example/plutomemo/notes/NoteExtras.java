@@ -91,12 +91,54 @@ class NoteExtras {
         showInline();
     }
 
+
     private void remove(String item) {
+
         Set<String> set = items();
+
+        if (!set.contains(item)) return;
+
+        // Remove attachment temporarily
         set.remove(item);
-        prefs.edit().putStringSet(key, set).apply();
+
+        prefs.edit()
+                .putStringSet(key, set)
+                .apply();
+
         showInline();
+
+        // Show Undo notification
+        com.google.android.material.snackbar.Snackbar snackbar =
+                com.google.android.material.snackbar.Snackbar.make(
+                        a.findViewById(R.id.fullNoteRoot),
+                        "Attachment deleted",
+                        com.google.android.material.snackbar.Snackbar.LENGTH_LONG
+                );
+
+        snackbar.setAction("UNDO", v -> {
+
+            Set<String> restored = items();
+
+            restored.add(item);
+
+            prefs.edit()
+                    .putStringSet(key, restored)
+                    .apply();
+
+            showInline();
+
+        });
+
+        snackbar.setActionTextColor(
+                androidx.core.content.ContextCompat.getColor(
+                        a,
+                        R.color.primary
+                )
+        );
+
+        snackbar.show();
     }
+
 
     private void showInline() {
         inline.removeAllViews();

@@ -21,6 +21,8 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
+import com.google.android.material.snackbar.Snackbar;
+
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -346,4 +348,83 @@ public class FullNoteActivity extends AppCompatActivity {
                 .setNegativeButton("Cancel", null)
                 .show();
     }
+
+    public void confirmDeleteNote() {
+
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Note?")
+                .setMessage("Are you sure you want to delete this note?")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Delete", (dialog, which) -> {
+                    deleteNoteWithUndo();
+                })
+                .show();
+    }
+
+    private void deleteNoteWithUndo() {
+
+        DocumentReference ref = user()
+                .collection("notes")
+                .document(note.getId());
+
+        View root = findViewById(R.id.fullNoteRoot);
+
+        ref.delete()
+                .addOnSuccessListener(unused -> {
+
+                    Snackbar snackbar = Snackbar.make(
+                            root,
+                            "Note deleted",
+                            Snackbar.LENGTH_LONG
+                    );
+
+                    snackbar.setAction("UNDO", v -> {
+
+                        ref.set(note)
+                                .addOnSuccessListener(done -> {
+                                    Toast.makeText(
+                                            this,
+                                            "Note restored",
+                                            Toast.LENGTH_SHORT
+                                    ).show();
+
+                                    finish();
+                                })
+                                .addOnFailureListener(e ->
+                                        Toast.makeText(
+                                                this,
+                                                "Restore failed: " + e.getMessage(),
+                                                Toast.LENGTH_LONG
+                                        ).show()
+                                );
+                    });
+
+                    snackbar.addCallback(
+                            new Snackbar.Callback() {
+
+                                @Override
+                                public void onDismissed(
+                                        Snackbar bar,
+                                        int event
+                                ) {
+                                    super.onDismissed(bar, event);
+
+                                    if (event != DISMISS_EVENT_ACTION) {
+                                        finish();
+                                    }
+                                }
+                            }
+                    );
+
+                    snackbar.show();
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(
+                                this,
+                                "Delete failed: " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show()
+                );
+    }
+
 }
