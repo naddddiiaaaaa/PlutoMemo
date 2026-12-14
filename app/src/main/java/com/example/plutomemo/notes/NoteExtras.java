@@ -1,4 +1,3 @@
-
 package com.example.plutomemo.notes;
 
 import android.content.ActivityNotFoundException;
@@ -601,6 +600,11 @@ class NoteExtras {
                                 float scale = Math.min(
                                         1f,
                                         1200f / Math.max(width, height)
+                                );
+
+                                // PDF canvas cannot draw hardware bitmaps.
+                                decoder.setAllocator(
+                                        ImageDecoder.ALLOCATOR_SOFTWARE
                                 );
 
                                 decoder.setTargetSize(
@@ -1396,5 +1400,88 @@ class NoteExtras {
 
             toast("Cannot open attachment");
         }
+    }
+
+    // =================================================
+    // TAP PDF TO OPEN
+    // =================================================
+
+    static boolean openTappedPdf(
+            AppCompatActivity activity,
+            EditText editor,
+            android.view.MotionEvent event
+    ) {
+
+        Layout layout = editor.getLayout();
+
+        if (layout == null) return false;
+
+        Editable text = editor.getText();
+
+        float x = event.getX()
+                - editor.getTotalPaddingLeft()
+                + editor.getScrollX();
+
+        float y = event.getY()
+                - editor.getTotalPaddingTop()
+                + editor.getScrollY();
+
+        for (AttachmentSpan span :
+                text.getSpans(0, text.length(), AttachmentSpan.class)) {
+
+            if (!"pdf".equals(span.attachment.getType())) continue;
+
+            int start = text.getSpanStart(span);
+            int end = text.getSpanEnd(span);
+
+            if (start < 0 || end <= start) continue;
+
+            int line = layout.getLineForOffset(start);
+            float left = layout.getPrimaryHorizontal(start);
+
+            int width = span.getSize(
+                    editor.getPaint(), text, start, end, null
+            );
+
+            if (y < layout.getLineTop(line)
+                    || y > layout.getLineBottom(line)
+                    || x < left
+                    || x > left + width) {
+                continue;
+            }
+
+            try {
+
+                Uri uri = Uri.parse(span.attachment.getUri());
+
+                if ("file".equals(uri.getScheme())) {
+                    uri = FileProvider.getUriForFile(
+                            activity,
+                            activity.getPackageName() + ".files",
+                            new File(uri.getPath())
+                    );
+                }
+
+                Intent intent = new Intent(Intent.ACTION_VIEW);
+                intent.setDataAndType(uri, "application/pdf");
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                activity.startActivity(intent);
+
+            } catch (ActivityNotFoundException e) {
+
+                Toast.makeText(activity, "No PDF app installed",
+                        Toast.LENGTH_SHORT).show();
+
+            } catch (Exception e) {
+
+                Toast.makeText(activity, "Cannot open PDF",
+                        Toast.LENGTH_SHORT).show();
+            }
+
+            return true;
+        }
+
+        return false;
     }
 }

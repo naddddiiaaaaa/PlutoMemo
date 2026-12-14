@@ -1,4 +1,3 @@
-
 package com.example.plutomemo.notes;
 
 import android.app.Activity;
@@ -146,11 +145,60 @@ class NotePdfExporter {
                         .setIncludePad(true)
                         .build();
 
+        // Resize inline images so they fit the PDF page.
+        android.text.SpannableStringBuilder printable =
+                new android.text.SpannableStringBuilder(safeContent);
+
+        for (NoteExtras.AttachmentSpan span :
+                printable.getSpans(
+                        0,
+                        printable.length(),
+                        NoteExtras.AttachmentSpan.class
+                )) {
+
+            Bitmap image = span.getBitmap();
+
+            if (image == null) continue;
+
+            float scale = Math.min(
+                    1f,
+                    Math.min(
+                            (float) (PAGE_WIDTH - MARGIN * 2) / image.getWidth(),
+                            360f / image.getHeight()
+                    )
+            );
+
+            android.graphics.drawable.BitmapDrawable drawable =
+                    new android.graphics.drawable.BitmapDrawable(
+                            activity.getResources(),
+                            image
+                    );
+
+            drawable.setBounds(
+                    0,
+                    0,
+                    Math.max(1, (int) (image.getWidth() * scale)),
+                    Math.max(1, (int) (image.getHeight() * scale))
+            );
+
+            int start = printable.getSpanStart(span);
+            int end = printable.getSpanEnd(span);
+
+            printable.removeSpan(span);
+
+            printable.setSpan(
+                    new android.text.style.ImageSpan(drawable),
+                    start,
+                    end,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+        }
+
         StaticLayout bodyLayout =
                 StaticLayout.Builder.obtain(
-                                safeContent,
+                                printable,
                                 0,
-                                safeContent.length(),
+                                printable.length(),
                                 bodyPaint,
                                 PAGE_WIDTH - MARGIN * 2
                         )

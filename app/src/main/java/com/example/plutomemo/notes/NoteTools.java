@@ -1,4 +1,3 @@
-
 package com.example.plutomemo.notes;
 
 import android.graphics.Color;
@@ -464,6 +463,11 @@ class NoteTools {
 
             if (event.getAction() != MotionEvent.ACTION_UP) {
                 return false;
+            }
+
+            // Tap a PDF attachment to open it.
+            if (NoteExtras.openTappedPdf(activity, content, event)) {
+                return true;
             }
 
             int offset = content.getOffsetForPosition(
