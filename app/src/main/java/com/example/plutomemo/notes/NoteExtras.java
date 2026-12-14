@@ -1,4 +1,3 @@
-
 package com.example.plutomemo.notes;
 
 import android.content.ActivityNotFoundException;
@@ -97,6 +96,9 @@ class NoteExtras {
 
         // Audio recordings stay above the note body.
         parent.addView(top, 0);
+
+        // Lets a tap on an attachment reach this object.
+        body.setTag(this);
 
         registerLaunchers();
 
@@ -603,6 +605,11 @@ class NoteExtras {
                                         1200f / Math.max(width, height)
                                 );
 
+                                // PDF canvas cannot draw hardware bitmaps.
+                                decoder.setAllocator(
+                                        ImageDecoder.ALLOCATOR_SOFTWARE
+                                );
+
                                 decoder.setTargetSize(
                                         Math.max(1, (int) (width * scale)),
                                         Math.max(1, (int) (height * scale))
@@ -688,20 +695,17 @@ class NoteExtras {
 
             } else {
 
-                paint.setTextSize(paint.getTextSize());
+                float size = paint.getTextSize();
 
                 String label =
                         "📄  " + attachment.getName();
 
                 width = (int) Math.min(
-                        maxWidth,
-                        Math.max(
-                                150,
-                                paint.measureText(label) + 32
-                        )
+                        Math.min(maxWidth, size * 22),
+                        paint.measureText(label) + size * 1.6f
                 );
 
-                height = 42;
+                height = (int) (size * 2.4f);
             }
 
             if (fm != null) {
@@ -749,10 +753,7 @@ class NoteExtras {
 
             } else {
 
-                Paint background =
-                        new Paint(Paint.ANTI_ALIAS_FLAG);
-
-                background.setColor(0xFFE5E1E8);
+                float size = paint.getTextSize();
 
                 int width = getSize(
                         paint,
@@ -762,30 +763,46 @@ class NoteExtras {
                         null
                 );
 
-                RectF rectangle = new RectF(
+                RectF card = new RectF(
                         x,
-                        y - 34,
+                        y - size * 2.2f,
                         x + width,
-                        y + 4
+                        y
                 );
 
+                Paint background =
+                        new Paint(Paint.ANTI_ALIAS_FLAG);
+
+                background.setColor(0xFFE5E1E8);
+
                 canvas.drawRoundRect(
-                        rectangle,
-                        12,
-                        12,
+                        card,
+                        size * 0.6f,
+                        size * 0.6f,
                         background
                 );
 
-                Paint textPaint =
-                        new Paint(Paint.ANTI_ALIAS_FLAG);
+                TextPaint textPaint =
+                        new TextPaint(paint);
 
                 textPaint.setColor(0xFF352A45);
-                textPaint.setTextSize(paint.getTextSize());
+
+                // Long names end with "…" so they stay inside the card.
+                String label = android.text.TextUtils.ellipsize(
+                        "📄  " + attachment.getName(),
+                        textPaint,
+                        width - size * 1.4f,
+                        android.text.TextUtils.TruncateAt.MIDDLE
+                ).toString();
+
+                Paint.FontMetrics metrics =
+                        textPaint.getFontMetrics();
 
                 canvas.drawText(
-                        "📄 " + attachment.getName(),
-                        x + 12,
-                        y - 10,
+                        label,
+                        x + size * 0.7f,
+                        card.centerY()
+                                - (metrics.ascent + metrics.descent) / 2f,
                         textPaint
                 );
             }
@@ -877,6 +894,28 @@ class NoteExtras {
     }
 
     // =================================================
+    // TAPPED ATTACHMENT: OPEN OR DELETE
+    // =================================================
+
+    private void options(NoteAttachment attachment) {
+
+        new AlertDialog.Builder(a)
+                .setTitle(attachment.getName())
+                .setItems(
+                        new String[]{"Open", "Delete"},
+                        (dialog, choice) -> {
+
+                            if (choice == 0) {
+                                open(Uri.parse(attachment.getUri()));
+                            } else {
+                                remove(attachment);
+                            }
+                        }
+                )
+                .show();
+    }
+
+    // =================================================
     // DELETE ATTACHMENT + UNDO
     // =================================================
 
@@ -914,7 +953,7 @@ class NoteExtras {
 
         Snackbar.make(
                 a.findViewById(R.id.fullNoteRoot),
-                "Attachment deleted",
+                "Deleted",
                 Snackbar.LENGTH_LONG
         ).setAction("UNDO", v -> {
 
@@ -1377,10 +1416,27 @@ class NoteExtras {
 
         try {
 
-            Intent intent = new Intent(
-                    Intent.ACTION_VIEW,
-                    uri
-            );
+            String mime;
+
+            if ("file".equals(uri.getScheme())) {
+
+                String path = uri.getPath();
+
+                mime = path.endsWith(".png") ? "image/png" : "*/*";
+
+                uri = FileProvider.getUriForFile(
+                        a,
+                        a.getPackageName() + ".files",
+                        new File(path)
+                );
+
+            } else {
+
+                mime = a.getContentResolver().getType(uri);
+            }
+
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(uri, mime);
 
             intent.addFlags(
                     Intent.FLAG_GRANT_READ_URI_PERMISSION
@@ -1396,5 +1452,62 @@ class NoteExtras {
 
             toast("Cannot open attachment");
         }
+    }
+
+    // =================================================
+    // TAP PDF TO OPEN
+    // =================================================
+
+    static boolean openTappedPdf(
+            AppCompatActivity activity,
+            EditText editor,
+            android.view.MotionEvent event
+    ) {
+
+        Layout layout = editor.getLayout();
+
+        if (layout == null) return false;
+
+        Editable text = editor.getText();
+
+        float x = event.getX()
+                - editor.getTotalPaddingLeft()
+                + editor.getScrollX();
+
+        float y = event.getY()
+                - editor.getTotalPaddingTop()
+                + editor.getScrollY();
+
+        for (AttachmentSpan span :
+                text.getSpans(0, text.length(), AttachmentSpan.class)) {
+
+            int start = text.getSpanStart(span);
+            int end = text.getSpanEnd(span);
+
+            if (start < 0 || end <= start) continue;
+
+            int line = layout.getLineForOffset(start);
+            float left = layout.getPrimaryHorizontal(start);
+
+            int width = span.getSize(
+                    editor.getPaint(), text, start, end, null
+            );
+
+            if (y < layout.getLineTop(line)
+                    || y > layout.getLineBottom(line)
+                    || x < left
+                    || x > left + width) {
+                continue;
+            }
+
+            if (editor.getTag() instanceof NoteExtras) {
+                ((NoteExtras) editor.getTag())
+                        .options(span.attachment);
+            }
+
+            return true;
+        }
+
+        return false;
     }
 }
