@@ -20,6 +20,7 @@ class NoteExtras {
     private final SharedPreferences prefs;
     private final String key;
     private final LinearLayout inline;
+    private final LinearLayout top; // recordings sit at the top of the note
 
     NoteExtras(AppCompatActivity activity, Note note) {
         a = activity;
@@ -28,6 +29,9 @@ class NoteExtras {
         inline = new LinearLayout(a);
         inline.setOrientation(LinearLayout.VERTICAL);
         ((LinearLayout) a.findViewById(R.id.tvFullNoteContent).getParent()).addView(inline);
+        top = new LinearLayout(a);
+        top.setOrientation(LinearLayout.VERTICAL);
+        ((LinearLayout) a.findViewById(R.id.tvFullNoteContent).getParent()).addView(top, 0);
         showInline();
 
         ActivityResultLauncher<String[]> picker = a.getActivityResultRegistry().register(
@@ -96,16 +100,14 @@ class NoteExtras {
 
     private void showInline() {
         inline.removeAllViews();
+        top.removeAllViews();
         List<String> all = new ArrayList<>(items());
         Collections.sort(all);
         for (String item : all) {
             Uri uri = Uri.parse(item.split("\n")[1]);
             View view;
             if (uri.toString().endsWith(".m4a")) {
-                Button b = new Button(a);
-                b.setText("▶ Play recording");
-                b.setOnClickListener(v -> play(uri));
-                view = b;
+                view = recordingCard(uri);
             } else {
                 String type = a.getContentResolver().getType(uri);
                 if ("application/pdf".equals(type)) {
@@ -133,11 +135,78 @@ class NoteExtras {
                         .setNegativeButton("Cancel", null).show();
                 return true;
             });
-            inline.addView(view, new LinearLayout.LayoutParams(-1, -2));
+            if (uri.toString().endsWith(".m4a")) {
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+                lp.bottomMargin = dp(10);
+                top.addView(view, lp);
+            } else {
+                inline.addView(view, new LinearLayout.LayoutParams(-1, -2));
+            }
         }
-        float density = a.getResources().getDisplayMetrics().density;
-        ((EditText) a.findViewById(R.id.tvFullNoteContent))
-                .setMinHeight((int) ((inline.getChildCount() > 0 ? 80 : 400) * density));
+        EditText body = a.findViewById(R.id.tvFullNoteContent);
+        int min = dp(inline.getChildCount() > 0 ? 80 : 400);
+        body.setMinHeight(min);
+        body.setMinimumHeight(min); // XML minHeight also sets this one
+    }
+
+    /** Black card with the date, length and a Play button. */
+    private View recordingCard(Uri uri) {
+        File f = new File(uri.getPath());
+        long seconds = 0;
+        android.media.MediaMetadataRetriever meta = new android.media.MediaMetadataRetriever();
+        try {
+            meta.setDataSource(f.getAbsolutePath());
+            seconds = Long.parseLong(meta.extractMetadata(
+                    android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)) / 1000;
+        } catch (Exception ignored) {
+            // Length unknown: show 0s
+        }
+        try {
+            meta.release();
+        } catch (Exception ignored) {
+        }
+
+        LinearLayout card = new LinearLayout(a);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(16), dp(12), dp(14), dp(12));
+        card.setBackground(rounded(0xFF1C1C1E, 18));
+
+        LinearLayout info = new LinearLayout(a);
+        info.setOrientation(LinearLayout.VERTICAL);
+        TextView title = text("New Recording", 15, Color.WHITE);
+        title.setTypeface(title.getTypeface(), Typeface.BOLD);
+        info.addView(title);
+        info.addView(text(new java.text.SimpleDateFormat("d MMM yyyy 'at' h:mm a", Locale.ENGLISH)
+                .format(new Date(f.lastModified())), 12, 0xFF98989F));
+        info.addView(text("Audio · " + seconds + "s", 12, 0xFF98989F));
+        card.addView(info, new LinearLayout.LayoutParams(0, -2, 1));
+
+        TextView playButton = text("▶  Play", 14, Color.WHITE);
+        playButton.setGravity(Gravity.CENTER);
+        playButton.setPadding(dp(18), dp(9), dp(18), dp(9));
+        playButton.setBackground(rounded(Color.BLACK, 20));
+        playButton.setOnClickListener(v -> play(uri));
+        card.addView(playButton);
+        return card;
+    }
+
+    private TextView text(String value, int size, int color) {
+        TextView t = new TextView(a);
+        t.setText(value);
+        t.setTextSize(size);
+        t.setTextColor(color);
+        return t;
+    }
+
+    private android.graphics.drawable.GradientDrawable rounded(int color, int radius) {
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(color);
+        bg.setCornerRadius(dp(radius));
+        return bg;
+    }
+
+    private int dp(int value) {
+        return (int) (value * a.getResources().getDisplayMetrics().density);
     }
 
     /** Loads a scaled-down picture so large photos do not crash the app. */

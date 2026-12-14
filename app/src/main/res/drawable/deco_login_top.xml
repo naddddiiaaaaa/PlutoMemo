@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="170dp"
+    android:viewportWidth="200"
+    android:viewportHeight="170">
+    <path android:fillColor="?attr/plutoDeco1" android:fillAlpha="0.55"
+        android:pathData="M70,20 a100,100 0 1,0 200,0 a100,100 0 1,0 -200,0"/>
+    <path android:fillColor="?attr/plutoDeco2" android:fillAlpha="0.8"
+        android:pathData="M142,60 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0"/>
+    <path android:fillColor="?attr/plutoDeco3" android:fillAlpha="0.9"
+        android:pathData="M86,112 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0"/>
+    <path android:fillColor="?attr/plutoCard" android:fillAlpha="0.7"
+        android:pathData="M134,140 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0"/>
+</vector>

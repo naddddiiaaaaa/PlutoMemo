@@ -1,173 +1,287 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/signupRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/plutoBackground"
-    android:fillViewport="true">
+    android:background="?attr/plutoBackground">
 
-    <LinearLayout
+    <!-- Top-right decoration -->
+    <ImageView
+        android:layout_width="200dp"
+        android:layout_height="170dp"
+        android:layout_gravity="top|end"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/deco_login_top"/>
+
+    <!-- Bottom-left decoration -->
+    <ImageView
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="bottom|start"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/deco_login_bottom"/>
+
+    <ScrollView
+        android:id="@+id/signupScroll"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="28dp">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
-        <!-- PlutoMemo Logo -->
-        <ImageView
-            android:layout_width="115dp"
-            android:layout_height="115dp"
-            android:src="@drawable/plutomemo_mascot"
-            android:contentDescription="PlutoMemo mascot"
-            android:scaleType="fitCenter"
-            android:layout_marginTop="20dp"/>
-
-        <!-- Page Title -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Create Account"
-            android:textSize="27sp"
-            android:textStyle="bold"
-            android:textColor="?attr/plutoText"
-            android:layout_marginTop="12dp"/>
-
-        <!-- Subtitle -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Start organising your life with PlutoMemo."
-            android:textSize="13sp"
-            android:textColor="?attr/plutoTextSecondary"
-            android:gravity="center"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="25dp"/>
-
-        <!-- Username -->
-        <EditText
-            android:id="@+id/usernameInput"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Full Name"
-            android:inputType="textPersonName"
-            android:maxLines="1"
-            android:imeOptions="actionNext"
-            android:padding="15dp"
-            android:backgroundTint="?attr/plutoPrimary"/>
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="24dp">
 
-        <!-- Email -->
-        <EditText
-            android:id="@+id/emailInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Email Address"
-            android:inputType="textEmailAddress"
-            android:maxLines="1"
-            android:imeOptions="actionNext"
-            android:padding="15dp"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="?attr/plutoPrimary"/>
+            <!-- PlutoMemo Logo -->
+            <ImageView
+                android:layout_width="120dp"
+                android:layout_height="122dp"
+                android:layout_marginTop="12dp"
+                android:contentDescription="PlutoMemo Logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/plutomemo_logo"/>
 
-        <!-- Password with eye visibility toggle -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
+            <!-- Page Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Create Your Account"
+                android:textColor="?attr/plutoText"
+                android:textSize="25sp"
+                android:textStyle="bold"/>
 
-            <EditText
-                android:id="@+id/passwordInput"
+            <!-- Subtitle -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Start organising your life with PlutoMemo."
+                android:textColor="?attr/plutoTextSecondary"
+                android:textSize="14sp"/>
+
+            <!-- Form Card -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Password"
-                android:inputType="textPassword"
-                android:maxLines="1"
-                android:imeOptions="actionNext"
-                android:paddingStart="15dp"
-                android:paddingEnd="52dp"
-                android:paddingTop="15dp"
-                android:paddingBottom="15dp"
-                android:backgroundTint="?attr/plutoPrimary"/>
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_card"
+                android:elevation="3dp"
+                android:orientation="vertical"
+                android:padding="20dp">
 
-            <ImageButton
-                android:id="@+id/togglePasswordVisibility"
-                android:layout_width="48dp"
-                android:layout_height="match_parent"
-                android:layout_gravity="end|center_vertical"
-                android:src="@drawable/ic_eye_closed"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Show password"
-                android:padding="12dp"
-                android:scaleType="centerInside"
-                android:tint="?attr/plutoTextSecondary"/>
-        </FrameLayout>
+                <!-- Username -->
+                <EditText
+                    android:id="@+id/usernameInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="Full name"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPersonName"
+                    android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textColor="?attr/plutoText"
+                    android:textColorHint="?attr/plutoTextSecondary"
+                    android:textSize="15sp"/>
 
-        <!-- Confirm password with eye visibility toggle -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
+                <!-- Email -->
+                <EditText
+                    android:id="@+id/emailInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="Email address"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textColor="?attr/plutoText"
+                    android:textColorHint="?attr/plutoTextSecondary"
+                    android:textSize="15sp"/>
 
-            <EditText
-                android:id="@+id/confirmPasswordInput"
-                android:layout_width="match_parent"
+                <!-- Password -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="14dp">
+
+                    <EditText
+                        android:id="@+id/passwordInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_input"
+                        android:hint="Password"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="52dp"
+                        android:textColor="?attr/plutoText"
+                        android:textColorHint="?attr/plutoTextSecondary"
+                        android:textSize="15sp"/>
+
+                    <ImageButton
+                        android:id="@+id/togglePasswordVisibility"
+                        android:layout_width="48dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Show password"
+                        android:padding="12dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_eye_closed"
+                        android:tint="?attr/plutoTextSecondary"/>
+
+                </FrameLayout>
+
+                <!-- Confirm Password -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="14dp">
+
+                    <EditText
+                        android:id="@+id/confirmPasswordInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_input"
+                        android:hint="Confirm password"
+                        android:imeOptions="actionDone"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="52dp"
+                        android:textColor="?attr/plutoText"
+                        android:textColorHint="?attr/plutoTextSecondary"
+                        android:textSize="15sp"/>
+
+                    <ImageButton
+                        android:id="@+id/toggleConfirmPasswordVisibility"
+                        android:layout_width="48dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Show confirm password"
+                        android:padding="12dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_eye_closed"
+                        android:tint="?attr/plutoTextSecondary"/>
+
+                </FrameLayout>
+
+                <!-- Create Account Button -->
+                <Button
+                    android:id="@+id/signupButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="22dp"
+                    android:backgroundTint="?attr/plutoPrimary"
+                    android:text="Create Account"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/plutoCard"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <!-- Divider -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:background="?attr/plutoBorder"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="or continue with"
+                        android:textColor="?attr/plutoTextSecondary"
+                        android:textSize="12sp"/>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:background="?attr/plutoBorder"/>
+
+                </LinearLayout>
+
+                <!-- Google Sign-Up -->
+                <LinearLayout
+                    android:id="@+id/googleButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_google_button"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_google"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="Continue with Google"
+                        android:textColor="?attr/plutoText"
+                        android:textSize="15sp"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Login Navigation -->
+            <TextView
+                android:id="@+id/goToLogin"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="Confirm Password"
-                android:inputType="textPassword"
-                android:maxLines="1"
-                android:imeOptions="actionDone"
-                android:paddingStart="15dp"
-                android:paddingEnd="52dp"
-                android:paddingTop="15dp"
-                android:paddingBottom="15dp"
-                android:backgroundTint="?attr/plutoPrimary"/>
-
-            <ImageButton
-                android:id="@+id/toggleConfirmPasswordVisibility"
-                android:layout_width="48dp"
-                android:layout_height="match_parent"
-                android:layout_gravity="end|center_vertical"
-                android:src="@drawable/ic_eye_closed"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Show confirm password"
+                android:layout_marginTop="12dp"
                 android:padding="12dp"
-                android:scaleType="centerInside"
-                android:tint="?attr/plutoTextSecondary"/>
-        </FrameLayout>
+                android:text="Already have an account? Log In"
+                android:textColor="?attr/plutoPrimary"
+                android:textSize="14sp"/>
 
-        <!-- Sign Up Button -->
-        <Button
-            android:id="@+id/signupButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Create Account"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="?attr/plutoCard"
-            android:backgroundTint="?attr/plutoPrimary"
-            android:layout_marginTop="25dp"
-            android:padding="12dp"/>
+            <!-- Footer -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:text="Organise your life, one day at a time. ✨"
+                android:textColor="?attr/plutoTextSecondary"
+                android:textSize="12sp"/>
 
-        <!-- Login Navigation -->
-        <TextView
-            android:id="@+id/goToLogin"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Already have an account? Login"
-            android:textColor="?attr/plutoPrimary"
-            android:textSize="14sp"
-            android:padding="12dp"
-            android:layout_marginTop="20dp"/>
+        </LinearLayout>
 
-        <!-- Footer -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Organise your life, one day at a time. ✨"
-            android:textSize="12sp"
-            android:textColor="?attr/plutoTextSecondary"
-            android:layout_marginTop="25dp"
-            android:layout_marginBottom="20dp"/>
+    </ScrollView>
 
-    </LinearLayout>
-
-</ScrollView>
+</FrameLayout>
