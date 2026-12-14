@@ -1,5 +1,6 @@
 package com.example.plutomemo.login;
 
+import android.util.Log;
 import android.os.CancellationSignal;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -59,6 +60,7 @@ public class LoginActivity extends AppCompatActivity {
     private FirebaseFirestore db;
     private LinearLayout googleButton;
     private CredentialManager credentialManager;
+    private static final String TAG = "PlutoGoogleLogin";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -221,22 +223,47 @@ public class LoginActivity extends AppCompatActivity {
                 });
     }
 
+
     private void handleGoogleCredential(Credential credential) {
+
+        Log.d(TAG, "Google credential received.");
+        Log.d(TAG, "Credential type: " + credential.getType());
 
         if (credential instanceof CustomCredential
                 && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
                 .equals(credential.getType())) {
 
-            GoogleIdTokenCredential googleCredential =
-                    GoogleIdTokenCredential.createFrom(credential.getData());
+            try {
+                GoogleIdTokenCredential googleCredential =
+                        GoogleIdTokenCredential.createFrom(credential.getData());
 
-            firebaseAuthWithGoogle(googleCredential.getIdToken());
+                Log.d(TAG, "Google ID token extracted successfully.");
+
+                firebaseAuthWithGoogle(googleCredential.getIdToken());
+
+            } catch (Exception e) {
+
+                Log.e(TAG, "Failed to extract Google ID token.", e);
+
+                setLoading(false, "Log In");
+
+                Toast.makeText(this,
+                        "Unable to process Google account. Please try again.",
+                        Toast.LENGTH_LONG).show();
+            }
+
             return;
         }
 
+        Log.e(TAG, "Unsupported Google credential: " + credential.getType());
+
         setLoading(false, "Log In");
-        Toast.makeText(this, "Unsupported sign-in type.", Toast.LENGTH_LONG).show();
+
+        Toast.makeText(this,
+                "Unsupported sign-in type.",
+                Toast.LENGTH_LONG).show();
     }
+
 
     private void firebaseAuthWithGoogle(String idToken) {
 
@@ -248,10 +275,19 @@ public class LoginActivity extends AppCompatActivity {
                     FirebaseUser user = mAuth.getCurrentUser();
 
                     if (task.isSuccessful() && user != null) {
-                        // First Google login? Create their profile, then sync theme and go in
+
+                        Log.d(TAG, "Firebase Google authentication successful.");
+
                         ensureUserDocument(user, () ->
-                                ThemeManager.syncFromCloud(getApplicationContext(), this::goToDashboard));
+                                ThemeManager.syncFromCloud(
+                                        getApplicationContext(),
+                                        this::goToDashboard
+                                ));
+
                     } else {
+
+                        Log.e(TAG, "Firebase Google authentication failed.",
+                                task.getException());
                         setLoading(false, "Log In");
                         Toast.makeText(this,
                                 AuthErrors.friendly(task.getException()),
