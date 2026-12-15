@@ -1,6 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Base theme = Pluto Purple (default). Light parent so text is always readable. -->
+    <!--  Base theme = Pluto Purple (default). Light parent so text is always readable.  -->
     <style name="Base.Theme.PlutoMemo" parent="Theme.Material3.Light.NoActionBar">
         <item name="plutoBackground">#DCDAFD</item>
         <item name="plutoCard">#FFFFFF</item>
@@ -15,7 +16,6 @@
         <item name="plutoAccent1">#F6E8F2</item>
         <item name="plutoAccent2">#E8EFFB</item>
         <item name="plutoAccent3">#FFF3DC</item>
-
         <item name="colorPrimary">#8465B5</item>
         <item name="colorSurface">#FFFFFF</item>
         <item name="colorOnSurface">#352A45</item>
@@ -39,12 +39,10 @@
         <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Pluto.HeadlineMedium</item>
         <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Pluto.HeadlineSmall</item>
     </style>
+    <style name="Theme.PlutoMemo" parent="Base.Theme.PlutoMemo"/>
 
-    <style name="Theme.PlutoMemo" parent="Base.Theme.PlutoMemo" />
-
-    <!-- The four user-selectable themes -->
-    <style name="Theme.PlutoMemo.Purple" parent="Theme.PlutoMemo" />
-
+    <!--  The four user-selectable themes  -->
+    <style name="Theme.PlutoMemo.Purple" parent="Theme.PlutoMemo"/>
     <style name="Theme.PlutoMemo.Pink" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#FFF7FA</item>
         <item name="plutoCard">#FFFFFF</item>
@@ -59,7 +57,6 @@
         <item name="plutoAccent1">#FCE4EE</item>
         <item name="plutoAccent2">#F3E8F8</item>
         <item name="plutoAccent3">#FFF0E0</item>
-
         <item name="colorPrimary">#C6437C</item>
         <item name="colorOnSurface">#4A2B3A</item>
         <item name="android:windowBackground">#FFF7FA</item>
@@ -83,7 +80,6 @@
         <item name="plutoAccent1">#E3EEF9</item>
         <item name="plutoAccent2">#E0F2F1</item>
         <item name="plutoAccent3">#FFF3DC</item>
-
         <item name="colorPrimary">#4578A6</item>
         <item name="colorOnSurface">#1F3347</item>
         <item name="android:windowBackground">#F4F8FC</item>
@@ -107,7 +103,6 @@
         <item name="plutoAccent1">#3B3350</item>
         <item name="plutoAccent2">#2F3B52</item>
         <item name="plutoAccent3">#4A4033</item>
-
         <item name="colorPrimary">#A58BDB</item>
         <item name="colorSurface">#2D3045</item>
         <item name="colorOnSurface">#F2F0FA</item>
@@ -119,7 +114,7 @@
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <!-- Fresh Mint (light, green) -->
+    <!--  Fresh Mint (light, green)  -->
     <style name="Theme.PlutoMemo.Mint" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#F1FAF6</item>
         <item name="plutoCard">#FFFFFF</item>
@@ -134,7 +129,6 @@
         <item name="plutoAccent1">#DDF3EA</item>
         <item name="plutoAccent2">#E3F1FB</item>
         <item name="plutoAccent3">#FFF3DC</item>
-
         <item name="colorPrimary">#298263</item>
         <item name="colorOnSurface">#1E3A32</item>
         <item name="android:windowBackground">#F1FAF6</item>
@@ -144,7 +138,7 @@
         <item name="android:textColorHint">#95B0A4</item>
     </style>
 
-    <!-- Teal Lagoon (light, teal) -->
+    <!--  Teal Lagoon (light, teal)  -->
     <style name="Theme.PlutoMemo.Teal" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#EFF9F9</item>
         <item name="plutoCard">#FFFFFF</item>
@@ -159,7 +153,6 @@
         <item name="plutoAccent1">#DAF1F2</item>
         <item name="plutoAccent2">#E8F0FB</item>
         <item name="plutoAccent3">#FFF3DC</item>
-
         <item name="colorPrimary">#1D808E</item>
         <item name="colorOnSurface">#17343A</item>
         <item name="android:windowBackground">#EFF9F9</item>
@@ -169,7 +162,7 @@
         <item name="android:textColorHint">#92AEB2</item>
     </style>
 
-    <!-- Berry Rose (light, magenta) -->
+    <!--  Berry Rose (light, magenta)  -->
     <style name="Theme.PlutoMemo.Berry" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#FFF5F8</item>
         <item name="plutoCard">#FFFFFF</item>
@@ -184,7 +177,6 @@
         <item name="plutoAccent1">#FBE1EC</item>
         <item name="plutoAccent2">#F1E6F8</item>
         <item name="plutoAccent3">#FFF0DC</item>
-
         <item name="colorPrimary">#C23B7A</item>
         <item name="colorOnSurface">#4A1F33</item>
         <item name="android:windowBackground">#FFF5F8</item>
@@ -194,7 +186,7 @@
         <item name="android:textColorHint">#BA9AAB</item>
     </style>
 
-    <!-- Sunset Peach (light, warm orange) -->
+    <!--  Sunset Peach (light, warm orange)  -->
     <style name="Theme.PlutoMemo.Sunset" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#FFF6F0</item>
         <item name="plutoCard">#FFFFFF</item>
@@ -209,7 +201,6 @@
         <item name="plutoAccent1">#FFE5D6</item>
         <item name="plutoAccent2">#FBE9F0</item>
         <item name="plutoAccent3">#FFF3DC</item>
-
         <item name="colorPrimary">#C15323</item>
         <item name="colorOnSurface">#4A2E22</item>
         <item name="android:windowBackground">#FFF6F0</item>
@@ -219,7 +210,7 @@
         <item name="android:textColorHint">#BBA396</item>
     </style>
 
-    <!-- Golden Sun (light, honey yellow) -->
+    <!--  Golden Sun (light, honey yellow)  -->
     <style name="Theme.PlutoMemo.Gold" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#FFFAEB</item>
         <item name="plutoCard">#FFFFFF</item>
@@ -234,7 +225,6 @@
         <item name="plutoAccent1">#FFF0C2</item>
         <item name="plutoAccent2">#FDEBD8</item>
         <item name="plutoAccent3">#E8F4E0</item>
-
         <item name="colorPrimary">#9E6900</item>
         <item name="colorOnSurface">#3F3416</item>
         <item name="android:windowBackground">#FFFAEB</item>
@@ -244,7 +234,7 @@
         <item name="android:textColorHint">#BDB088</item>
     </style>
 
-    <!-- Warm Latte (light, coffee brown) -->
+    <!--  Warm Latte (light, coffee brown)  -->
     <style name="Theme.PlutoMemo.Latte" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#F8F3EC</item>
         <item name="plutoCard">#FFFFFF</item>
@@ -259,7 +249,6 @@
         <item name="plutoAccent1">#F1E4D3</item>
         <item name="plutoAccent2">#E9EEE3</item>
         <item name="plutoAccent3">#FFF3DC</item>
-
         <item name="colorPrimary">#8B5E3C</item>
         <item name="colorOnSurface">#3E2F25</item>
         <item name="android:windowBackground">#F8F3EC</item>
@@ -269,7 +258,7 @@
         <item name="android:textColorHint">#B3A394</item>
     </style>
 
-    <!-- Forest Night (dark, green) -->
+    <!--  Forest Night (dark, green)  -->
     <style name="Theme.PlutoMemo.Forest" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#14211C</item>
         <item name="plutoCard">#1F2F28</item>
@@ -284,7 +273,6 @@
         <item name="plutoAccent1">#24382F</item>
         <item name="plutoAccent2">#22343A</item>
         <item name="plutoAccent3">#3B3A27</item>
-
         <item name="colorPrimary">#3DAA7D</item>
         <item name="colorSurface">#1F2F28</item>
         <item name="colorOnSurface">#E8F3EC</item>
@@ -296,7 +284,7 @@
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <!-- Deep Ocean (dark, blue) -->
+    <!--  Deep Ocean (dark, blue)  -->
     <style name="Theme.PlutoMemo.Ocean" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#0E1A2B</item>
         <item name="plutoCard">#17283F</item>
@@ -311,7 +299,6 @@
         <item name="plutoAccent1">#1B3150</item>
         <item name="plutoAccent2">#1A3A3F</item>
         <item name="plutoAccent3">#3A3526</item>
-
         <item name="colorPrimary">#4C9BE8</item>
         <item name="colorSurface">#17283F</item>
         <item name="colorOnSurface">#E6EEF8</item>
@@ -323,7 +310,7 @@
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <!-- Graphite (dark, charcoal + orange) -->
+    <!--  Graphite (dark, charcoal + orange)  -->
     <style name="Theme.PlutoMemo.Graphite" parent="Theme.PlutoMemo">
         <item name="plutoBackground">#181818</item>
         <item name="plutoCard">#242424</item>
@@ -338,7 +325,6 @@
         <item name="plutoAccent1">#33281A</item>
         <item name="plutoAccent2">#2A2A33</item>
         <item name="plutoAccent3">#33301F</item>
-
         <item name="colorPrimary">#D9822B</item>
         <item name="colorSurface">#242424</item>
         <item name="colorOnSurface">#F1F1F1</item>
@@ -349,7 +335,8 @@
         <item name="android:textColorHint">#7C7C7C</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
-    <!-- Rounded popups that follow the selected theme -->
+
+    <!--  Rounded popups that follow the selected theme  -->
     <style name="Dialog.Pluto" parent="ThemeOverlay.Material3.Dialog.Alert">
         <item name="android:windowBackground">@drawable/bg_dialog</item>
         <item name="colorSurface">?attr/plutoCard</item>
@@ -392,5 +379,19 @@
         <item name="android:colorBackgroundFloating">?attr/plutoCard</item>
         <item name="android:textColorPrimary">?attr/plutoText</item>
         <item name="android:textColorSecondary">?attr/plutoTextSecondary</item>
+    </style>
+
+    <style name="PlutoClockDark" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">?attr/plutoPrimary</item>
+        <item name="android:textColorPrimary">?attr/plutoText</item>
+        <item name="android:textColorSecondary">?attr/plutoTextSecondary</item>
+        <item name="android:colorBackgroundFloating">?attr/plutoCard</item>
+    </style>
+
+    <style name="PlutoClockLight" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">?attr/plutoPrimary</item>
+        <item name="android:textColorPrimary">?attr/plutoText</item>
+        <item name="android:textColorSecondary">?attr/plutoTextSecondary</item>
+        <item name="android:colorBackgroundFloating">?attr/plutoCard</item>
     </style>
 </resources>

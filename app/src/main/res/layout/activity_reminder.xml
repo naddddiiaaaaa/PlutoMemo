@@ -1,20 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/reminderRoot"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="?attr/plutoBackground">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/reminderRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?attr/plutoBackground">
 
-    <!-- SHARED PLUTOMEMO HEADER -->
+    <!--  SHARED PLUTOMEMO HEADER  -->
     <include
-        android:id="@+id/sharedAppHeader"
-        layout="@layout/shared_subpage_header"
+        android:id="@+id/sharedAppHeader" layout="@layout/shared_subpage_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
 
-    <!-- MAIN CONTENT -->
+    <!--  MAIN CONTENT  -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -27,7 +20,7 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- PAGE HEADER -->
+            <!--  PAGE HEADER  -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -49,13 +42,13 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
-                    android:text="My Reminders"
+                    android:text="Reminders"
                     android:textColor="?attr/plutoText"
                     android:textStyle="bold"
                     android:textSize="26sp"/>
             </LinearLayout>
 
-            <!-- PAGE SUBTITLE -->
+            <!--  PAGE SUBTITLE  -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,7 +58,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="18dp"/>
 
-            <!-- CALENDAR CARD -->
+            <!--  CALENDAR CARD  -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -73,7 +66,7 @@
                 android:padding="12dp"
                 android:background="@drawable/bg_card">
 
-                <!-- MONTH NAVIGATION -->
+                <!--  MONTH NAVIGATION  -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -92,6 +85,10 @@
 
                     <TextView
                         android:id="@+id/reminderMonth"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackground"
+                        android:contentDescription="Choose month and year"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -112,7 +109,7 @@
                         android:textColor="?attr/plutoText"/>
                 </LinearLayout>
 
-                <!-- WEEKDAYS -->
+                <!--  WEEKDAYS  -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -183,14 +180,14 @@
                         android:textColor="?attr/plutoTextSecondary"/>
                 </LinearLayout>
 
-                <!-- CALENDAR DAYS -->
+                <!--  CALENDAR DAYS  -->
                 <LinearLayout
                     android:id="@+id/reminderDays"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"/>
 
-                <!-- CALENDAR LEGEND AND TODAY BUTTON -->
+                <!--  CALENDAR LEGEND AND TODAY BUTTON  -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -214,7 +211,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- REMINDERS LIST -->
+            <!--  REMINDERS LIST  -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -224,7 +221,7 @@
                 android:textSize="21sp"
                 android:layout_marginTop="24dp"/>
 
-            <!-- SELECTED DATE -->
+            <!--  SELECTED DATE  -->
             <TextView
                 android:id="@+id/reminderDate"
                 android:layout_width="match_parent"
@@ -233,7 +230,7 @@
                 android:textSize="14sp"
                 android:layout_marginTop="4dp"/>
 
-            <!-- ADD EVENT BUTTON -->
+            <!--  ADD EVENT BUTTON  -->
             <Button
                 android:id="@+id/reminderAdd"
                 android:layout_width="match_parent"
@@ -243,7 +240,7 @@
                 android:textColor="?attr/plutoCard"
                 android:layout_marginTop="12dp"/>
 
-            <!-- REMINDER STATUS -->
+            <!--  REMINDER STATUS  -->
             <TextView
                 android:id="@+id/reminderStatus"
                 android:layout_width="match_parent"
@@ -251,7 +248,7 @@
                 android:textColor="?attr/plutoTextSecondary"
                 android:textSize="12sp"/>
 
-            <!-- REMINDER EVENTS -->
+            <!--  REMINDER EVENTS  -->
             <LinearLayout
                 android:id="@+id/reminderEvents"
                 android:layout_width="match_parent"
@@ -261,10 +258,8 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- BOTTOM NAVIGATION -->
-    <include
-        layout="@layout/shared_bottom_nav"
+    <!--  BOTTOM NAVIGATION  -->
+    <include layout="@layout/shared_bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
-
 </LinearLayout>

@@ -1,18 +1,103 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/bottomNav" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/plutoCard" android:elevation="12dp" android:orientation="horizontal" android:paddingTop="10dp" android:paddingBottom="10dp">
-    <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="?attr/selectableItemBackgroundBorderless" android:gravity="center" android:orientation="vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏠" android:textSize="22sp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Home" android:textColor="?attr/plutoTextSecondary" android:textSize="11sp"/>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/plutoCard"
+    android:elevation="12dp"
+    android:orientation="horizontal"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:id="@+id/navHome"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏠"
+            android:textSize="22sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Home"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="11sp"/>
     </LinearLayout>
-    <LinearLayout android:id="@+id/navNotes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📝" android:textSize="22sp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Notes" android:textColor="?attr/plutoTextSecondary" android:textSize="11sp"/>
+
+    <LinearLayout
+        android:id="@+id/navNotes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📝"
+            android:textSize="22sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Notes"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="11sp"/>
     </LinearLayout>
-    <LinearLayout android:id="@+id/navExpense" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="?attr/selectableItemBackgroundBorderless" android:gravity="center" android:orientation="vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💰" android:textSize="22sp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Expense" android:textColor="?attr/plutoTextSecondary" android:textSize="11sp"/>
+
+    <LinearLayout
+        android:id="@+id/navExpense"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="💰"
+            android:textSize="22sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Expense"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="11sp"/>
     </LinearLayout>
-    <LinearLayout android:id="@+id/navReminder" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="?attr/selectableItemBackgroundBorderless" android:gravity="center" android:orientation="vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔔" android:textSize="22sp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Reminder" android:textColor="?attr/plutoTextSecondary" android:textSize="11sp"/>
+
+    <LinearLayout
+        android:id="@+id/navReminder"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔔"
+            android:textSize="22sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reminder"
+            android:textColor="?attr/plutoTextSecondary"
+            android:textSize="11sp"/>
+
     </LinearLayout>
 </LinearLayout>

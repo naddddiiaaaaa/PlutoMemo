@@ -8,7 +8,9 @@
         android:name="android.permission.INTERNET"/>
     <uses-permission
         android:name="android.permission.VIBRATE"/>
-    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission
+        android:name="android.permission.RECORD_AUDIO"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -22,19 +24,24 @@
         <activity
             android:name=".notes.FullNoteActivity"
             android:exported="false"/>
+
         <activity
             android:name=".budget.AddTransactionActivity"
             android:exported="false"/>
+
         <activity
             android:name=".budget.BudgetActivity"
             android:exported="false"/>
+
         <activity
             android:name=".budget.ExpenseBreakdownActivity"
-            android:exported="false" />
+            android:exported="false"/>
+
         <activity
             android:name=".login.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+
             <intent-filter>
                 <action
                     android:name="android.intent.action.MAIN"/>
@@ -42,44 +49,61 @@
                     android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+
         <activity
             android:name=".login.SignUpActivity"
             android:exported="false"/>
+
         <activity
             android:name=".login.LoginActivity"
             android:exported="false"/>
+
         <activity
             android:name=".login.DashboardActivity"
             android:exported="false"/>
+
         <activity
             android:name=".login.ProfileActivity"
             android:exported="false"/>
+
         <activity
             android:name=".login.NotificationPreferencesActivity"
             android:exported="false"/>
+
         <activity
             android:name=".login.SettingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"/>
+
         <activity
             android:name=".login.ThemeActivity"
             android:exported="false"/>
+
         <activity
             android:name=".notes.NotesActivity"
             android:exported="false"/>
+
         <activity
             android:name=".reminder.ReminderActivity"
             android:exported="false"/>
+
         <receiver
             android:name=".reminder.ReminderAlertReceiver"
             android:exported="false"/>
-        <provider android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.files" android:exported="false"
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
             android:grantUriPermissions="true">
-            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
         </provider>
+
         <activity
             android:name=".calendar.CalendarActivity"
-            android:exported="false" />
+            android:exported="false"/>
     </application>
 </manifest>

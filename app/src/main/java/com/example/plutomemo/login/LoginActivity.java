@@ -71,10 +71,11 @@ public class LoginActivity extends AppCompatActivity {
         emailInput = findViewById(R.id.emailInput);
         passwordInput = findViewById(R.id.passwordInput);
         ImageButton togglePasswordVisibility = findViewById(R.id.togglePasswordVisibility);
+
         togglePasswordVisibility.setOnClickListener(v -> {
-            boolean isHidden = passwordInput.getTransformationMethod()
-                    instanceof PasswordTransformationMethod;
+            boolean isHidden = passwordInput.getTransformationMethod() instanceof PasswordTransformationMethod;
             int cursor = passwordInput.getSelectionStart();
+
             if (isHidden) {
                 passwordInput.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
                 togglePasswordVisibility.setImageResource(R.drawable.ic_eye_open);
@@ -86,6 +87,7 @@ public class LoginActivity extends AppCompatActivity {
             }
             passwordInput.setSelection(Math.max(cursor, 0));
         });
+        
         loginButton = findViewById(R.id.loginButton);
 
         TextView goToSignup = findViewById(R.id.goToSignup);

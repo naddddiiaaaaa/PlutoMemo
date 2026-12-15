@@ -70,9 +70,7 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_expense_breakdown);
 
-        getWindow().setStatusBarColor(
-                themeColor(R.attr.plutoPrimary)
-        );
+        getWindow().setStatusBarColor(themeColor(R.attr.plutoPrimary));
 
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
@@ -97,11 +95,7 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         FirebaseUser user = mAuth.getCurrentUser();
 
         if (user == null) {
-            Toast.makeText(
-                    this,
-                    "Please log in to view your expenses.",
-                    Toast.LENGTH_LONG
-            ).show();
+            Toast.makeText(this, "Please log in to view your expenses.", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -116,33 +110,23 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
                             new ArrayList<>();
 
                     for (QueryDocumentSnapshot document : snapshot) {
-
-                        Transaction transaction =
-                                document.toObject(Transaction.class);
-
+                        Transaction transaction = document.toObject(Transaction.class);
                         transaction.setDocumentId(document.getId());
 
-                        if ("Expense".equalsIgnoreCase(
-                                transaction.getType())) {
+                        if ("Expense".equalsIgnoreCase(transaction.getType())) {
                             expenseTransactions.add(transaction);
                         }
                     }
-
                     displayExpenseBreakdown(expenseTransactions);
                 })
                 .addOnFailureListener(e -> {
 
-                    Toast.makeText(
-                            this,
-                            "Unable to load expenses: " + e.getMessage(),
-                            Toast.LENGTH_LONG
-                    ).show();
+                    Toast.makeText(this, "Unable to load expenses: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
     }
 
     private void updateMonthLabel() {
-        tvSelectedMonth.setText(
-                monthFormat.format(selectedMonth.getTime()) + " ▼"
+        tvSelectedMonth.setText(monthFormat.format(selectedMonth.getTime()) + " ▼"
         );
     }
 
@@ -167,12 +151,10 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         picker.show();
     }
 
-    private boolean isTransactionInSelectedMonth(
-            Transaction transaction) {
+    private boolean isTransactionInSelectedMonth(Transaction transaction) {
 
         try {
-            Date transactionDate =
-                    transactionDateFormat.parse(transaction.getDate());
+            Date transactionDate = transactionDateFormat.parse(transaction.getDate());
 
             if (transactionDate == null) {
                 return false;
@@ -181,10 +163,8 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
             Calendar transactionCalendar = Calendar.getInstance();
             transactionCalendar.setTime(transactionDate);
 
-            return transactionCalendar.get(Calendar.MONTH)
-                    == selectedMonth.get(Calendar.MONTH)
-                    && transactionCalendar.get(Calendar.YEAR)
-                    == selectedMonth.get(Calendar.YEAR);
+            return transactionCalendar.get(Calendar.MONTH) == selectedMonth.get(Calendar.MONTH)
+                    && transactionCalendar.get(Calendar.YEAR) == selectedMonth.get(Calendar.YEAR);
 
         } catch (Exception e) {
             return false;
@@ -213,19 +193,11 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
 
             double amount = transaction.getAmount();
 
-            categoryTotals.put(
-                    category,
-                    categoryTotals.getOrDefault(category, 0.0) + amount
-            );
-
+            categoryTotals.put(category, categoryTotals.getOrDefault(category, 0.0) + amount);
             totalExpenses += amount;
         }
 
-        tvTotalExpenses.setText(String.format(
-                Locale.getDefault(),
-                "RM %.2f",
-                totalExpenses
-        ));
+        tvTotalExpenses.setText(String.format(Locale.getDefault(), "RM %.2f", totalExpenses));
 
         pieChartContainer.removeAllViews();
         expenseCategoryList.removeAllViews();
@@ -233,13 +205,8 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
         if (categoryTotals.isEmpty() || totalExpenses <= 0) {
 
             TextView emptyMessage = new TextView(this);
-            emptyMessage.setText(
-                    "No expenses recorded for this month yet.\\n"
-                            + "Add a transaction to see your spending breakdown."
-            );
-            emptyMessage.setTextColor(
-                    themeColor(R.attr.plutoTextSecondary)
-            );
+            emptyMessage.setText("No expenses recorded for this month yet.\\n" + "Add a transaction to see your spending breakdown.");
+            emptyMessage.setTextColor(themeColor(R.attr.plutoTextSecondary));
             emptyMessage.setTextSize(14);
             emptyMessage.setGravity(Gravity.CENTER);
             emptyMessage.setPadding(dp(20), dp(45), dp(20), dp(45));
@@ -252,35 +219,22 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
                 new ArrayList<>(categoryTotals.entrySet());
 
         categories.sort((a, b) ->
-                Double.compare(b.getValue(), a.getValue())
-        );
+                Double.compare(b.getValue(), a.getValue()));
 
-        ExpensePieChartView chart = new ExpensePieChartView(
-                categories,
-                totalExpenses
-        );
+        ExpensePieChartView chart = new ExpensePieChartView(categories, totalExpenses);
 
-        pieChartContainer.addView(
-                chart,
-                new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        dp(270)
-                )
-        );
+        pieChartContainer.addView(chart, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(270)));
 
         for (int i = 0; i < categories.size(); i++) {
-
             Map.Entry<String, Double> entry = categories.get(i);
 
-            double percentage =
-                    (entry.getValue() / totalExpenses) * 100;
+            double percentage = (entry.getValue() / totalExpenses) * 100;
 
             addExpenseCategoryRow(
                     entry.getKey(),
                     entry.getValue(),
                     percentage,
-                    chartColors[i % chartColors.length]
-            );
+                    chartColors[i % chartColors.length]);
         }
     }
 
@@ -306,8 +260,7 @@ public class ExpenseBreakdownActivity extends AppCompatActivity {
                 35,
                 Color.red(color),
                 Color.green(color),
-                Color.blue(color)
-        ));
+                Color.blue(color)));
         iconBackground.setCornerRadius(dp(14));
         icon.setBackground(iconBackground);
 

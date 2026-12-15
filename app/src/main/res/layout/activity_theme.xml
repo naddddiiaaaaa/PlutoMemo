@@ -263,8 +263,6 @@
                     android:textSize="15sp"/>
 
             </RadioGroup>
-
         </LinearLayout>
-
     </LinearLayout>
 </ScrollView>
