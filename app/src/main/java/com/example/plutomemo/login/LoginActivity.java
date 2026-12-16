@@ -212,6 +212,9 @@ public class LoginActivity extends AppCompatActivity {
                     public void onError(GetCredentialException e) {
                         setLoading(false, "Log In");
 
+                        Log.e(TAG, "Google Credential Manager error: "
+                                + e.getClass().getSimpleName(), e);
+
                         // User just closed the Google sheet - say nothing
                         if (e instanceof GetCredentialCancellationException) {
                             return;
