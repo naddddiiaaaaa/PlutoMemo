@@ -422,6 +422,8 @@ public class ReminderActivity extends AppCompatActivity {
 
                         eventDate.set(Calendar.HOUR_OF_DAY, hour);
                         eventDate.set(Calendar.MINUTE, minute);
+                        eventDate.set(Calendar.SECOND, 0);
+                        eventDate.set(Calendar.MILLISECOND, 0);
 
                         time.setText(format(eventDate, "HH:mm"));
 
@@ -448,6 +450,8 @@ public class ReminderActivity extends AppCompatActivity {
             String categoryValue = category.getSelectedItemPosition() == 4 ? customCategory.getText().toString().trim() : category.getSelectedItem().toString();
             if (categoryValue.isEmpty()) { customCategory.setError("Enter a category"); return; }
             int minutes = ALERT_MINUTES[alert.getSelectedItemPosition()];
+            eventDate.set(Calendar.SECOND, 0);
+            eventDate.set(Calendar.MILLISECOND, 0);
             long alertAt = eventDate.getTimeInMillis() - minutes * 60000L;
 
             if (minutes >= 0 && alertAt <= System.currentTimeMillis()) {

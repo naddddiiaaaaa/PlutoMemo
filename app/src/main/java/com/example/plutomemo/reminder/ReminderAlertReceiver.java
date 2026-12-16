@@ -61,6 +61,17 @@ public class ReminderAlertReceiver extends BroadcastReceiver {
         return true;
     }
 
+    // Both the system alarm and the foreground timer use the same delivery record.
+    // The scheduled timestamp also allows a reminder edited to a new time to alert again.
+    static void deliverOnce(Context c, String uid, String id, String title, long at) {
+        if (at <= 0 || uid == null || id == null) return;
+        android.content.SharedPreferences sent = c.getSharedPreferences("pluto_alert_sent_" + uid, Context.MODE_PRIVATE);
+        if (sent.getLong(id, 0) == at) return;
+        if (showNotification(c, id, title)) {
+            sent.edit().putLong(id, at).apply();
+        }
+    }
+
     private static Intent alarmIntent(Context c, String uid, String id) {
         return new Intent(c, ReminderAlertReceiver.class)
                 .setData(Uri.parse("plutomemo://reminders/" + Uri.encode(uid) + "/" + Uri.encode(id)))
@@ -78,7 +89,7 @@ public class ReminderAlertReceiver extends BroadcastReceiver {
         if (at <= System.currentTimeMillis())
             return;
 
-        PendingIntent p = PendingIntent.getBroadcast(c, 0, alarmIntent(c,uid,id).putExtra("title",title), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent p = PendingIntent.getBroadcast(c, 0, alarmIntent(c,uid,id).putExtra("title",title).putExtra("alertAt", at), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         AlarmManager manager = c.getSystemService(AlarmManager.class);
 
         try {
@@ -96,6 +107,12 @@ public class ReminderAlertReceiver extends BroadcastReceiver {
         if (user == null || !user.getUid().equals(intent.getStringExtra("uid")))
             return;
 
-        showNotification(c, intent.getStringExtra("id"), intent.getStringExtra("title"));
+        long at = intent.getLongExtra("alertAt", 0);
+        if (at > 0) {
+            deliverOnce(c, user.getUid(), intent.getStringExtra("id"), intent.getStringExtra("title"), at);
+        } else {
+            // Compatibility with pending alarms created by an older app version.
+            showNotification(c, intent.getStringExtra("id"), intent.getStringExtra("title"));
+        }
     }
 }
